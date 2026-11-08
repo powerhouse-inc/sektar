@@ -3,6 +3,7 @@ import {
   setPreferredEditorOnNode,
   useDrives,
 } from "@powerhousedao/reactor-browser";
+import { useAiGateway } from "@powerhousedao/reactor-browser/ai";
 import {
   createFileRoute,
   Link,
@@ -30,6 +31,11 @@ import {
 } from "../../../editors/sektar/kit/ui.js";
 import { findDrive } from "../../../processors/drives/index.js";
 import { AssistantChatHolder } from "./-shared/assistant-chat.js";
+import {
+  AiGatewayContext,
+  AssistantSection,
+  NARROW,
+} from "./-shared/assistant-section.js";
 import { ProductSwitch } from "./-shared/product-switch.js";
 import {
   driveFor,
@@ -53,8 +59,9 @@ import { UserNamePrompt } from "./-shared/user-name-prompt.js";
 // content beside it. Under 1064px (264px of sidebar + 800px for a three-pane
 // workspace; app.css carries the same number) the
 // sidebar becomes a drawer behind the top bar's menu button, as in the design
-// system's phone dashboard. Core routes (the drive at /d/sektar, settings)
-// render inside the same shell.
+// system's phone dashboard. The assistant is the shell's third column, opened
+// by the speech bubble in the top bar (a page of its own on a phone). Core
+// routes (the drive at /d/sektar, settings) render inside the same shell.
 export const Route = createFileRoute("/_app")({
   // The main page opens the default product (Productivity Center).
   beforeLoad: ({ location }) => {
@@ -129,6 +136,30 @@ function Shell() {
   }, [product.id, lastProduct]);
   const [drawer, setDrawer] = useState(false);
   useBindDriveApps();
+  // The assistant: one gateway for the shell (the section reads it, Settings ›
+  // Assistant sets it up), and whether its section is open. Remembered per
+  // browser on a desktop; a phone always starts with it closed.
+  const gateway = useAiGateway();
+  const [assistant, setAssistant] = useState(() => {
+    try {
+      return (
+        !window.matchMedia(NARROW).matches &&
+        localStorage.getItem("sk:assistant") === "open"
+      );
+    } catch {
+      return false;
+    }
+  });
+  const setAssistantOpen = (open: boolean) => {
+    setAssistant(open);
+    try {
+      if (!window.matchMedia(NARROW).matches) {
+        localStorage.setItem("sk:assistant", open ? "open" : "closed");
+      }
+    } catch {
+      // remembered only when storage is available
+    }
+  };
   // Desktop: the menu button collapses the sidebar to the design system's
   // 72px icon rail (and back); the choice is remembered per browser.
   const [rail, setRail] = useState(() => {
@@ -154,8 +185,20 @@ function Shell() {
   };
 
   // A navigation closes the drawer; so does Escape, and growing past the
-  // phone breakpoint (the grid sidebar is back).
-  useEffect(() => setDrawer(false), [pathname]);
+  // phone breakpoint (the grid sidebar is back). On a phone a navigation
+  // closes the assistant too: its page covers the one just opened.
+  useEffect(() => {
+    setDrawer(false);
+    if (window.matchMedia(NARROW).matches) setAssistant(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (!assistant) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAssistantOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  });
   useEffect(() => {
     if (!drawer) return;
     const onKey = (e: KeyboardEvent) => {
@@ -176,11 +219,13 @@ function Shell() {
   return (
     <SearchContext.Provider value={search}>
       <AssistantChatHolder>
+        <AiGatewayContext.Provider value={gateway}>
         <div
           className={cx(
             "sk-app sk-shell",
             rail && "sk-shell--rail",
             drawer && "is-drawer-open",
+            assistant && "is-assistant-open",
           )}
         >
           <Sprite />
@@ -188,8 +233,9 @@ function Shell() {
           <div className="sk-shell__main">
             <TopBar
               title={pageTitle(pathname, product)}
-              product={product}
               onMenu={toggleMenu}
+              assistant={assistant}
+              onAssistant={() => setAssistantOpen(!assistant)}
             />
             {/* Flush: the content area carries no padding of its own. Routed
                 pages (.sk-page) bring the design system's page padding; drive
@@ -200,6 +246,11 @@ function Shell() {
               </Suspense>
             </main>
           </div>
+          <AssistantSection
+            gateway={gateway}
+            open={assistant}
+            onClose={() => setAssistantOpen(false)}
+          />
           <div className="sk-drawer" aria-hidden={!drawer}>
             <div
               className="sk-drawer__scrim"
@@ -213,6 +264,7 @@ function Shell() {
           </div>
           <UserNamePrompt />
         </div>
+        </AiGatewayContext.Provider>
       </AssistantChatHolder>
     </SearchContext.Provider>
   );
@@ -363,12 +415,15 @@ function NavLink({
 
 function TopBar({
   title,
-  product,
   onMenu,
+  assistant,
+  onAssistant,
 }: {
   title: string;
-  product: Product;
   onMenu: () => void;
+  /** Whether the assistant's section is open; the speech bubble shows it pressed */
+  assistant: boolean;
+  onAssistant: () => void;
 }) {
   const [searching, setSearching] = useState(false);
   return (
@@ -399,12 +454,17 @@ function TopBar({
         <Suspense fallback={null}>
           <SyncStatus />
         </Suspense>
+        {/* The assistant's toggle, attached to the right edge of the screen
+            (design system: the tab); pressed while the section is open */}
         <button
           type="button"
-          className="sk-btn sk-btn--ghost sk-btn--icon"
-          aria-label="Notifications"
+          className="sk-btn sk-btn--icon sk-btn--ghost sk-topbar__assistant"
+          aria-label="Assistant"
+          aria-expanded={assistant}
+          title="Open or close the assistant"
+          onClick={onAssistant}
         >
-          <Icon name="bell" />
+          <Icon name="chat" />
         </button>
         {/* The sidebar (and its footer) is a drawer on small screens, so the
             sign-in / user chip surfaces here too. */}

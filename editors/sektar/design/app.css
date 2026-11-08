@@ -2666,120 +2666,69 @@ html { touch-action: manipulation; }
 .sk-app .sk-integration-grid { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
 .sk-app .sk-integration-grid > .sk-integration { max-width: 630px; }
 
-/* --------------------------------------------------------------------------
-   Welcome page, for an admin: the design system's panes filling what the top
-   bar leaves. The shell takes the visible height (100dvh, which follows a
-   phone's URL bar and keyboard) rather than growing with its content, so the
-   page has nothing to scroll: only the messages and the side pane do. No
-   measuring, and no minimum height: a keyboard on a short phone must shrink
-   the list, not push the input off the screen.
-   -------------------------------------------------------------------------- */
-.sk-app .sk-shell__main:has(.sk-assistant-page) {
-  height: 100dvh;
-  min-height: 0;
-}
-.sk-app .sk-shell__content--flush:has(> .sk-assistant-page) {
-  min-height: 0;
-}
-.sk-app .sk-shell__content--flush > .sk-assistant-page {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.sk-app .sk-assistant-page > .sk-pane {
-  min-height: 0;
-  /* a column under 960px, but only ever one pane: no hairline under the top bar */
-  border-top: 0;
-}
-.sk-app .sk-assistant-page > .sk-assistant-page__side {
-  flex: 0 0 360px;
-  border-left: 1px solid var(--sk-border-subtle);
-}
-.sk-app .sk-assistant-page__side > .sk-pane__body {
-  padding: var(--sk-space-4);
-  overscroll-behavior: contain;
-  touch-action: pan-y;
-  scrollbar-width: thin;
-  scrollbar-color: var(--sk-border-strong) transparent;
-}
-/* The same sidebar as a sheet: the side pane's width, leaving the backdrop in
-   view as the design system's drawer does (a full-width panel has none to
-   tap). Its last box clears the home indicator. */
-.sk-app .sk-panel:has(.sk-assistant-side) {
-  width: min(84%, 360px);
-}
-.sk-app .sk-panel:has(.sk-assistant-side) > .sk-panel__header {
-  padding: var(--sk-space-4);
-}
-.sk-app .sk-panel:has(.sk-assistant-side) > .sk-panel__body {
-  padding: var(--sk-space-4);
-}
-.sk-app .sk-panel .sk-assistant-side {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.sk-app .sk-panel:focus {
-  outline: none;
-}
-/* Under the pane's title: a size smaller, and a compact card's closer header */
-.sk-app .sk-assistant-side .sk-card__title {
-  font-size: var(--sk-text-lg);
-}
-.sk-app .sk-assistant-side .sk-card__header {
-  margin-bottom: var(--sk-space-3);
-}
-.sk-app .sk-assistant-side__kinds {
-  margin-top: var(--sk-space-1);
-}
-.sk-app .sk-assistant-side .sk-integration__row:first-of-type {
-  padding-top: 0;
-  border-top: 0;
-}
-.sk-app .sk-assistant-side .sk-integration__row + .sk-integration__row {
-  margin-top: var(--sk-space-3);
-}
-.sk-app .sk-assistant-side .sk-integration__label {
-  overflow-wrap: anywhere;
-}
-.sk-app .sk-assistant-side .sk-progress-row__value {
-  min-width: 5ch;
-}
 
 /* --------------------------------------------------------------------------
-   Assistant (welcome page): the design system has no chat pattern yet, so this
-   dresses reactor-browser's ChatPanel, through its ph-chat-* hooks, in the
-   tokens the rest of the app uses. Two classes on purpose: they outrank the
-   Tailwind utilities the panel carries for Connect.
+   Assistant: the design system's section (components.css: .sk-assistant, the
+   shell's third column) holding reactor-browser's ChatPanel, dressed through
+   its ph-chat-* hooks in the tokens the rest of the app uses and laid out as
+   the design system's .sk-chat (text left, send and attach stacked right).
+   Two classes on purpose: they outrank the Tailwind utilities the panel
+   carries for Connect.
    -------------------------------------------------------------------------- */
+/* Like the sidebar: the section stays while the page scrolls; only its list scrolls */
+.sk-app.sk-shell > .sk-assistant {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+}
+/* On a phone the design system makes it a page over the shell; the shell lives
+   in a scrolling container, so the page is fixed to the viewport, above the
+   sticky bars, like the drawer */
+@media (max-width: 1063px) {
+  .sk-app.sk-shell > .sk-assistant {
+    position: fixed;
+    top: 0;
+    height: 100dvh;
+    max-height: none;
+    z-index: var(--sk-z-modal);
+  }
+}
 .sk-assistant {
-  width: 100%;
-  max-width: 760px;
-  text-align: left;
-}
-.sk-assistant__model {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.sk-assistant.sk-assistant__conversation {
-  /* Messages and input keep a reading width however wide the pane gets */
-  --sk-assistant-gutter: max(var(--sk-space-5), calc((100% - 800px) / 2));
-  width: auto;
-  max-width: none;
-}
-.sk-assistant__conversation > .sk-pane__body {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  --sk-assistant-gutter: var(--sk-space-4);
 }
 /* The shell holds the conversation (assistant-chat.tsx); its wrappers around
-   the Clear button and the panel leave them to the pane's own layout. */
+   the Clear button and the panel leave them to the section's own layout. */
 .sk-assistant__held {
   display: contents;
 }
-.sk-assistant__conversation > .sk-pane__body > .sk-empty {
-  max-width: calc(100% - 2 * var(--sk-space-4));
-  margin: auto;
+/* Settings › Assistant: the key card, the accounts to connect, the backfills */
+.sk-assistant-settings {
+  max-width: 720px;
+}
+.sk-assistant-settings .sk-card__title {
+  font-size: var(--sk-text-lg);
+}
+.sk-assistant-settings .sk-card__header {
+  margin-bottom: var(--sk-space-3);
+}
+.sk-assistant-settings__kinds {
+  margin-top: var(--sk-space-1);
+}
+.sk-assistant-settings .sk-integration__row:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+.sk-assistant-settings .sk-integration__row + .sk-integration__row {
+  margin-top: var(--sk-space-3);
+}
+.sk-assistant-settings .sk-integration__label {
+  overflow-wrap: anywhere;
+}
+.sk-assistant-settings .sk-progress-row__value {
+  min-width: 5ch;
 }
 .sk-assistant .ph-chat {
   display: flex;
@@ -2962,17 +2911,25 @@ html { touch-action: manipulation; }
   font-size: var(--sk-text-sm);
   color: var(--sk-danger-text);
 }
+/* The composer is the bottom of the section, not a box in it: one hairline
+   above, the surface colour while typing, and three areas, the text on the
+   left and, stacked on the right, send (stop while the assistant works) and
+   attach. The panel's own order is attach, text, send; the grid places them. */
 .sk-assistant .ph-chat-composer {
   flex: none;
-  padding: var(--sk-space-3) var(--sk-assistant-gutter)
-    calc(var(--sk-space-3) + env(safe-area-inset-bottom));
+  padding: 0 0 env(safe-area-inset-bottom);
   border-top: 1px solid var(--sk-border-subtle);
+  background: var(--sk-bg);
+  transition: background-color var(--sk-duration-fast);
+}
+.sk-assistant .ph-chat-composer:focus-within {
+  background: var(--sk-surface);
 }
 .sk-assistant .ph-chat-attachments {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sk-space-2);
-  margin-bottom: var(--sk-space-2);
+  padding: var(--sk-space-3) var(--sk-space-4) 0;
 }
 .sk-assistant .ph-chat-attachment {
   position: relative;
@@ -2997,46 +2954,64 @@ html { touch-action: manipulation; }
   color: var(--sk-text);
 }
 .sk-assistant .ph-chat-compose-row {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--sk-space-2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 0;
 }
 .sk-assistant .ph-chat-input {
-  flex: 1;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: block;
+  width: 100%;
   min-width: 0;
-  min-height: 40px;
-  max-height: 128px;
-  padding: var(--sk-space-2) var(--sk-space-3);
-  border: 1px solid var(--sk-input-border);
-  border-radius: var(--sk-radius-md);
-  background: var(--sk-input-bg);
+  min-height: 76px;
+  max-height: 220px;
+  margin: 0;
+  padding: var(--sk-space-3) var(--sk-space-4);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   font-size: var(--sk-text-md);
+  line-height: 1.5;
   color: var(--sk-text);
   resize: none;
 }
 .sk-assistant .ph-chat-input::placeholder {
-  color: var(--sk-input-placeholder);
+  color: var(--sk-text-muted);
 }
 .sk-assistant .ph-chat-input:focus {
   outline: none;
-  border-color: var(--sk-sage-500);
-  box-shadow: var(--sk-shadow-focus);
+  border: 0;
+  box-shadow: none;
 }
 .sk-assistant .ph-chat-attach,
 .sk-assistant .ph-chat-send {
+  grid-column: 2;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--sk-border);
-  border-radius: var(--sk-radius-md);
-  background: var(--sk-surface);
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--sk-radius-sm);
+  background: transparent;
   color: var(--sk-text-secondary);
 }
+.sk-assistant .ph-chat-send {
+  grid-row: 1;
+  margin: var(--sk-space-3) var(--sk-space-3) 2px 0;
+}
+.sk-assistant .ph-chat-attach {
+  grid-row: 2;
+  margin: 2px var(--sk-space-3) var(--sk-space-3) 0;
+}
 .sk-assistant .ph-chat-attach:hover {
-  background: var(--sk-surface-2);
+  background: var(--sk-bg-subtle);
+  color: var(--sk-text);
 }
 .sk-assistant .ph-chat-send {
   border-color: var(--sk-primary);
@@ -3077,11 +3052,33 @@ html { touch-action: manipulation; }
     font-size: 16px;
   }
 }
-@container dash (max-width: 640px) {
-  .sk-assistant.sk-assistant__conversation {
-    --sk-assistant-gutter: var(--sk-space-4);
-  }
-  .sk-assistant__model {
-    display: none;
-  }
-}
+
+
+/* --------------------------------------------------------------------------
+   Legacy: the product switch. The design system dropped it on 2026-11-08
+   (the add-ons are sections of one sidebar there); the app keeps it until the
+   sidebar restructure, so its rules live here for now. Delete with it.
+   -------------------------------------------------------------------------- */
+.sk-drawer .sk-product-switch { padding-right: 24px; }
+.sk-drawer .sk-product-switch__btn { max-width: 100%; }
+.sk-product-switch { position: relative; }
+.sk-product-switch__btn { display: inline-flex; align-items: center; gap: var(--sk-space-1); max-width: calc(100% + var(--sk-space-4)); min-width: 0; padding: var(--sk-space-1) var(--sk-space-2); margin: calc(-1 * var(--sk-space-1)) calc(-1 * var(--sk-space-2)); border: 0; border-radius: var(--sk-radius-sm); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.sk-product-switch__btn:hover { background: var(--sk-bg-subtle); }
+.sk-product-switch__btn .sk-lockup { pointer-events: none; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.sk-product-switch__btn .sk-lockup__tagline { overflow: hidden; text-overflow: ellipsis; }
+.sk-product-switch__chevron { width: 16px; height: 16px; flex: none; align-self: center; --sk-icon-1: var(--sk-text-muted); --sk-icon-2: var(--sk-text-muted); --sk-icon-3: var(--sk-text-muted); transition: transform var(--sk-duration-fast); }
+.sk-product-switch.is-open .sk-product-switch__chevron { transform: rotate(180deg); }
+.sk-product-switch__menu { position: absolute; z-index: 60; top: calc(100% + 10px); left: calc(-1 * var(--sk-space-2)); width: max(100%, 300px); max-width: 360px; padding: var(--sk-space-1); background: var(--sk-surface); border: 1px solid var(--sk-border); border-radius: var(--sk-radius-sm); box-shadow: var(--sk-shadow-md); display: none; }
+.sk-product-switch.is-open .sk-product-switch__menu { display: block; }
+.sk-product-switch__eyebrow { padding: var(--sk-space-2) var(--sk-space-3) var(--sk-space-1); margin: 0; }
+.sk-product-switch__menu .sk-selector--list .sk-selector__tile { border-bottom: 0; border-radius: var(--sk-radius-sm); padding: var(--sk-space-2) var(--sk-space-3); gap: var(--sk-space-3); }
+.sk-product-switch__menu .sk-selector--list .sk-selector__tile::after { display: none; }
+.sk-product-switch__menu .sk-selector__meta { white-space: normal; }
+.sk-product-switch__check { flex: none; visibility: hidden; --sk-icon-1: var(--sk-text-brand); --sk-icon-2: var(--sk-text-brand); --sk-icon-3: var(--sk-text-brand); }
+.sk-selector__tile.is-active .sk-product-switch__check { visibility: visible; }
+.sk-app-icon { width: 32px; height: 32px; flex: none; border-radius: 7px; overflow: hidden; display: block; }
+.sk-app-icon img { width: 100%; height: 100%; display: block; }
+.sk-app-icon .sk-logo-swap__light { display: var(--sk-show-light); }
+.sk-app-icon .sk-logo-swap__dark { display: var(--sk-show-dark); }
+.sk-sidebar:has(.sk-product-switch.is-open) { overflow: visible !important; }
+.sk-drawer > .sk-sidebar:has(.sk-product-switch.is-open) { overflow: visible; }

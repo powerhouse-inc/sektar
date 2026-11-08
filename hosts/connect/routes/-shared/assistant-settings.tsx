@@ -1,7 +1,3 @@
-import type {
-  AiGatewayStatus,
-  UseAiGatewayResult,
-} from "@powerhousedao/reactor-browser/ai";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Suspense } from "react";
 import {
@@ -31,24 +27,46 @@ import {
   missingKinds,
   unfinishedBackfills,
 } from "../../../../editors/sektar/kit/welcome-status.js";
-import { KeyCard } from "./assistant.js";
+import { AssistantUnavailable, KeyCard } from "./assistant.js";
+import { useShellAiGateway } from "./assistant-section.js";
 
 /**
- * What sits beside the conversation: a side pane on a wide screen, the sheet
- * behind the three dots on a narrow one. Everything but the key comes from
- * the integration index, polled by the same hooks as the Integrations and
- * Backfills pages; until the index has answered, those boxes show nothing.
+ * Settings › Assistant (design system: Settings, the first tab under
+ * Automation): what the assistant runs on and may do, from the key card; the
+ * accounts it can see, with the missing ones to connect; and the backfills
+ * still running. Everything but the key comes from the integration index,
+ * polled by the same hooks as the Integrations and Backfills pages; until the
+ * index has answered, those boxes show nothing. The gateway is the shell's,
+ * so a key saved here starts the conversation in the assistant's section.
  */
-export function AssistantSidebar({
-  status,
-  gateway,
-}: {
-  status: AiGatewayStatus;
-  gateway: UseAiGatewayResult;
-}) {
+export function AssistantSettings() {
+  const gateway = useShellAiGateway();
+  const state = gateway.gateway;
+  if (state === undefined) {
+    return <div className="sk-assistant-settings" aria-busy="true" />;
+  }
+  if (state.access === "error") {
+    return (
+      <div className="sk-assistant-settings">
+        <AssistantUnavailable message={state.message} />
+      </div>
+    );
+  }
+  if (state.access === "none") {
+    return (
+      <div className="sk-assistant-settings">
+        <Card compact title="Assistant">
+          <p>
+            The assistant works for an admin of this Sektar. Sign in to set it
+            up.
+          </p>
+        </Card>
+      </div>
+    );
+  }
   return (
-    <div className="sk-assistant-side sk-stack sk-stack--4">
-      <KeyCard status={status} gateway={gateway} />
+    <div className="sk-assistant-settings sk-stack sk-stack--4">
+      <KeyCard status={state.status} gateway={gateway} />
       <Suspense fallback={null}>
         <SetupCard />
         <BackfillsCard />
@@ -69,7 +87,7 @@ function SetupCard() {
       <p className="sk-small sk-text-muted">
         Your mail, bank accounts and calendars, kept up to date in Sektar.
       </p>
-      <ul className="sk-list sk-assistant-side__kinds">
+      <ul className="sk-list sk-assistant-settings__kinds">
         {missing.map((kind) => {
           const info = kindInfo(kind);
           if (!info) return null;

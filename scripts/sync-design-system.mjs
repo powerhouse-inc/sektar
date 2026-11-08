@@ -23,6 +23,7 @@
 //
 // Fonts: Fraunces stays on Google Fonts (index.html); the self-hosted TTFs
 // (css/fonts.css, assets/fonts/) are deliberately not vendored.
+import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -152,13 +153,23 @@ for (const dir of ["logos", "shapes", "app-icons"]) {
   }
 }
 
-// 5. Snapshot
+// 5. Snapshot (with the design system's commit, so "which design system does the app ship" has an answer)
+function designSystemCommit() {
+  try {
+    const sha = execSync("git rev-parse --short HEAD", { cwd: src, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    const dirty = execSync("git status --porcelain -- .", { cwd: src, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    return dirty ? `${sha} (with uncommitted changes)` : sha;
+  } catch {
+    return "unknown (not a git checkout)";
+  }
+}
 snapshot.sort((a, b) => a.rel.localeCompare(b.rel));
 const lines = [
   "# Vendored design system",
   "",
   `Source: \`${path.relative(root, src).replaceAll("\\", "/")}\``,
   `Synced: ${new Date().toISOString()} by \`scripts/sync-design-system.mjs\``,
+  `Design system commit: \`${designSystemCommit()}\``,
   "",
   "Not vendored on purpose: `css/fonts.css` and `assets/fonts/` (Fraunces stays on Google Fonts), `css/docs.css`, `js/`, photos, stucco shape variants.",
   "`base.css` is vendored for reference only; `app.css` carries its typography scoped to `.sk-page` / `.sk-app`.",

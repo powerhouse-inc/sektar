@@ -74,7 +74,29 @@ export type IconName =
   | "menu"
   | "info"
   | "check-circle"
-  | "copy";
+  | "copy"
+  | "home"
+  | "chat"
+  | "robot"
+  | "office"
+  | "folder-sync"
+  | "stop"
+  | "plane"
+  | "train"
+  | "car"
+  | "taxi"
+  | "bus"
+  | "ferry"
+  | "metro"
+  | "parking"
+  | "bed"
+  | "meal"
+  | "coffee"
+  | "ticket"
+  | "desk"
+  | "signal"
+  | "passport"
+  | "bag";
 
 function inject(id: string, svg: string) {
   if (document.getElementById(id)) return;

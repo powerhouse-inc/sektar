@@ -1,7 +1,8 @@
 # Vendored design system
 
 Source: `../sektar-design-elements/design-system`
-Synced: 2026-10-28T12:46:04.946Z by `scripts/sync-design-system.mjs`
+Synced: 2026-11-08T15:03:39.874Z by `scripts/sync-design-system.mjs`
+Design system commit: `a9452cb`
 
 Not vendored on purpose: `css/fonts.css` and `assets/fonts/` (Fraunces stays on Google Fonts), `css/docs.css`, `js/`, photos, stucco shape variants.
 `base.css` is vendored for reference only; `app.css` carries its typography scoped to `.sk-page` / `.sk-app`.
@@ -15,7 +16,7 @@ Not vendored on purpose: `css/fonts.css` and `assets/fonts/` (Fraunces stays on 
 | assets/app-icons/sektar-app-icon-sage-dark.svg | 2026-10-31T15:22:13.441Z | 724aa683f254 |
 | assets/app-icons/sektar-app-icon-sage-light.svg | 2026-10-31T15:22:13.441Z | 872186606803 |
 | assets/favicon.svg | 2026-10-18T11:45:08.149Z | e1fe1fda7cf9 |
-| assets/icons.svg | 2026-10-28T12:37:53.943Z | eb0fe12ac647 |
+| assets/icons.svg | 2026-11-08T12:35:13.892Z | 0cd0ade562a1 |
 | assets/logos/sektar-logo-horizontal-dark.svg | 2026-10-17T13:42:08.412Z | 1a90a04b302e |
 | assets/logos/sektar-logo-horizontal-light.svg | 2026-10-18T11:57:12.576Z | f52038c13f0c |
 | assets/logos/sektar-symbol-dark.svg | 2026-10-17T13:42:08.477Z | 1375330474ff |
@@ -34,6 +35,6 @@ Not vendored on purpose: `css/fonts.css` and `assets/fonts/` (Fraunces stays on 
 | assets/shapes/sektar-pattern-repeat-dark.svg | 2026-10-17T13:42:09.039Z | 665366309842 |
 | assets/shapes/sektar-pattern-repeat-light.svg | 2026-10-17T13:42:09.044Z | 4047ea229312 |
 | css/base.css | 2026-10-18T15:32:34.788Z | 83c54b31ce2d |
-| css/components.css | 2026-10-28T12:42:36.738Z | d5e1d2dcef22 |
-| css/tokens.css | 2026-10-28T12:26:07.125Z | 46a1885e0a1e |
+| css/components.css | 2026-11-08T15:03:39.656Z | f5d5f2f5afa2 |
+| css/tokens.css | 2026-11-08T14:10:26.653Z | dbd312e153dc |
 | css/utilities.css | 2026-10-17T13:49:03.104Z | fdf2aa06bd05 |

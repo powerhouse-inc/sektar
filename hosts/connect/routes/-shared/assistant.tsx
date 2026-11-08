@@ -40,10 +40,10 @@ const SUGGESTIONS = [
   "What is on my calendar this week?",
 ];
 
-/** Under the welcome, when the gateway could not say who is asking. */
+/** In the assistant's section and under Settings, when the gateway could not say who is asking. */
 export function AssistantUnavailable({ message }: { message: string }) {
   return (
-    <div className="sk-assistant">
+    <div className="sk-assistant-note">
       <Alert tone="warning" title="The assistant is not available">
         {message}
       </Alert>

@@ -144,6 +144,8 @@
 
   /* Elevation — soft, slightly green-tinted shadows */
   --sk-shadow-color: 26 36 33;
+  --sk-edge-shade: rgb(26 36 33 / 0.08);   /* the assistant panel's soft edge on the page */
+  --sk-edge-lift: 0 1px 2px rgb(26 36 33 / 0.10), 0 3px 5px -2px rgb(26 36 33 / 0.16);   /* what the pressed assistant tab casts onto the top bar */
   --sk-shadow-xs: 0 1px 2px rgb(var(--sk-shadow-color) / 0.05);
   --sk-shadow-sm: 0 1px 2px rgb(var(--sk-shadow-color) / 0.05), 0 2px 6px rgb(var(--sk-shadow-color) / 0.05);
   --sk-shadow-md: 0 2px 4px rgb(var(--sk-shadow-color) / 0.05), 0 8px 20px -4px rgb(var(--sk-shadow-color) / 0.10);
@@ -364,6 +366,8 @@
   --sk-cal-tint: 28%; --sk-cal-tint-hover: 38%; --sk-cal-tint-selected: 46%;
 
   --sk-shadow-color: 0 0 0;
+  --sk-edge-shade: rgb(0 0 0 / 0.38);   /* the assistant panel's soft edge on the page: deeper, a dark page swallows a light shade */
+  --sk-edge-lift: 0 1px 2px rgb(0 0 0 / 0.35), 0 3px 5px -2px rgb(0 0 0 / 0.45);
   --sk-nav-active-bg:  #1F2D25;
   --sk-nav-active-text: var(--sk-mint-200);
   --sk-input-bg:       #111A15;
@@ -460,6 +464,8 @@
     --sk-cal-tint: 28%; --sk-cal-tint-hover: 38%; --sk-cal-tint-selected: 46%;
 
     --sk-shadow-color: 0 0 0;
+    --sk-edge-shade: rgb(0 0 0 / 0.38);   /* the assistant panel's soft edge on the page: deeper, a dark page swallows a light shade */
+    --sk-edge-lift: 0 1px 2px rgb(0 0 0 / 0.35), 0 3px 5px -2px rgb(0 0 0 / 0.45);
     --sk-nav-active-bg:  #1F2D25;
     --sk-nav-active-text: var(--sk-mint-200);
     --sk-input-bg:       #111A15;
@@ -543,6 +549,8 @@
   /* Calendar events: how much of the calendar colour goes into an event tint (rest, hover, selected) */
   --sk-cal-tint: 16%; --sk-cal-tint-hover: 26%; --sk-cal-tint-selected: 32%;
   --sk-shadow-color: 26 36 33;
+  --sk-edge-shade: rgb(26 36 33 / 0.08);   /* the assistant panel's soft edge on the page */
+  --sk-edge-lift: 0 1px 2px rgb(26 36 33 / 0.10), 0 3px 5px -2px rgb(26 36 33 / 0.16);   /* what the pressed assistant tab casts onto the top bar */
   --sk-nav-active-bg: var(--sk-neutral-200);
   --sk-nav-active-text: var(--sk-forest);
   --sk-input-bg: var(--sk-surface);

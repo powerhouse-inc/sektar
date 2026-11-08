@@ -38,7 +38,6 @@
 .sk-icon-tile--lg { width: 56px; height: 56px; border-radius: var(--sk-radius-lg); }
 .sk-icon-tile--round { border-radius: var(--sk-radius-full); }
 .sk-icon-tile--forest { background: var(--sk-forest); --sk-icon-1: var(--sk-cream); --sk-icon-2: var(--sk-mint-300); --sk-icon-3: var(--sk-sage-400); }
-.sk-icon-tile--outline { background: transparent; border: 1px solid var(--sk-border); }
 
 /* -----------------------------------------------------------------------------
    Buttons
@@ -428,7 +427,6 @@
 .sk-stat__foot { grid-column: 1 / -1; font-size: var(--sk-text-sm); color: var(--sk-text-muted); }
 .sk-stat__spark { grid-column: 1 / -1; height: 44px; width: 100%; }
 .sk-stat__spark svg { width: 100%; height: 100%; overflow: visible; }
-.sk-stat--stacked { grid-template-columns: 1fr; }
 
 /* -----------------------------------------------------------------------------
    Navigation — sidebar
@@ -440,6 +438,7 @@
   padding: var(--sk-space-6) var(--sk-space-4);
   display: flex; flex-direction: column; gap: var(--sk-space-6);
   min-height: 100%;
+  overflow-y: auto; overscroll-behavior: contain;   /* a long navigation scrolls inside the sidebar, not the page */
 }
 .sk-sidebar__brand { padding: 0 var(--sk-space-3); }
 .sk-sidebar__footer { margin-top: auto; }
@@ -466,11 +465,43 @@
 .sk-nav__item:not(.is-active):not([aria-current="page"]) .sk-icon { --sk-icon-1: var(--sk-text-secondary); --sk-icon-2: var(--sk-sage-400); --sk-icon-3: var(--sk-icon-3-soft); }
 .sk-nav__badge { margin-left: auto; }
 
+/* Sections — the sidebar groups its items by add-on under a small tracked
+   heading. One Sektar: a section is a label, with no icon or colour of its own.
+   A heading that is a button ([data-sk-nav-section]) folds its list; the
+   section takes is-collapsed, the button aria-expanded, the chevron turns.
+   In a rail the heading is a hairline between the icon clusters. */
+.sk-nav__section { margin-top: var(--sk-space-3); }
+.sk-nav__section:first-child { margin-top: 0; }
+.sk-nav__heading {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sk-space-2);
+  width: 100%; min-height: 32px; margin: 0; padding: var(--sk-space-1) var(--sk-space-3);
+  border: 0; border-radius: var(--sk-radius-sm); background: transparent;
+  color: var(--sk-text-muted);
+  font: inherit; font-size: var(--sk-text-2xs); font-weight: var(--sk-weight-semibold);
+  letter-spacing: var(--sk-tracking-eyebrow); text-transform: uppercase; text-align: left; line-height: 1.4;
+  transition: background-color var(--sk-duration-fast) var(--sk-ease-out), color var(--sk-duration-fast);
+}
+button.sk-nav__heading { cursor: pointer; }
+button.sk-nav__heading:hover { background: var(--sk-bg-subtle); color: var(--sk-text); }
+button.sk-nav__heading:focus-visible { outline: 2px solid var(--sk-primary); outline-offset: -2px; }
+.sk-nav__chevron { width: 16px; height: 16px; flex: none; opacity: 0.7; --sk-icon-1: currentColor; --sk-icon-2: currentColor; --sk-icon-3: currentColor; transition: transform var(--sk-duration-base) var(--sk-ease-out), opacity var(--sk-duration-fast); }
+button.sk-nav__heading:hover .sk-nav__chevron { opacity: 1; }
+.sk-nav__section.is-collapsed .sk-nav__chevron { transform: rotate(-90deg); }
+/* the list folds by animating its single grid row; the nested .sk-nav keeps the item layout */
+.sk-nav__list { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--sk-duration-base) var(--sk-ease-out); }
+.sk-nav__list > .sk-nav { min-height: 0; overflow: hidden; }
+.sk-nav__section.is-collapsed > .sk-nav__list { grid-template-rows: 0fr; }
+.sk-nav__section.is-collapsed > .sk-nav__list > .sk-nav { visibility: hidden; transition: visibility 0s var(--sk-duration-base); }
+@media (prefers-reduced-motion: reduce) { .sk-nav__list, .sk-nav__chevron { transition: none; } .sk-nav__section.is-collapsed > .sk-nav__list > .sk-nav { transition: none; } }
+/* the footer holds what is one for the whole of Sektar: Settings, Help, the account */
+.sk-sidebar__footer > .sk-nav + * { margin-top: var(--sk-space-4); }
+
 /* Top bar */
 .sk-topbar {
   display: flex; align-items: center; gap: var(--sk-space-4);
-  min-height: var(--sk-topbar-h);
-  padding: var(--sk-space-3) var(--sk-space-6);
+  --sk-topbar-pad: var(--sk-space-6);
+  height: var(--sk-topbar-h); box-sizing: border-box;   /* a fixed height: the assistant's header matches it, hairline to hairline */
+  padding: var(--sk-space-3) var(--sk-topbar-pad);
   background: color-mix(in srgb, var(--sk-bg) 85%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -599,7 +630,6 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 }
 .sk-progress__bar { height: 100%; background: var(--sk-sage-500); border-radius: inherit; transition: width var(--sk-duration-slow) var(--sk-ease-out); }
 .sk-progress--forest .sk-progress__bar { background: var(--sk-forest); }
-.sk-progress--mint .sk-progress__bar { background: var(--sk-mint-400); }
 
 .sk-ring {
   --sk-ring-value: 72;
@@ -667,8 +697,6 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 
 .sk-spark-line { fill: none; stroke: var(--sk-chart-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .sk-spark-area { fill: url(#sk-spark-fill); }
-.sk-chart-grid-line { stroke: var(--sk-chart-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.sk-chart-dot { fill: var(--sk-surface); stroke: var(--sk-chart-line); stroke-width: 2; }
 
 /* -----------------------------------------------------------------------------
    Feedback — alerts, toasts, empty state, skeleton
@@ -746,6 +774,55 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 .sk-menu__item .sk-icon { width: 18px; height: 18px; }
 .sk-menu__sep { height: 1px; background: var(--sk-border-subtle); margin: var(--sk-space-2) 0; }
 .sk-menu__item--danger { color: var(--sk-danger-text); }
+button.sk-menu__item { border: 0; background: transparent; font: inherit; cursor: pointer; }   /* weaker than the hover and active rules */
+.sk-menu .sk-menu__item.is-active, .sk-menu .sk-menu__item.is-active:hover { background: var(--sk-bg-subtle); color: var(--sk-text-brand); }
+/* groups: a quiet heading over each, the separator between */
+.sk-menu__heading { display: block; padding: var(--sk-space-2) var(--sk-space-3) var(--sk-space-1); font-size: var(--sk-text-2xs); font-weight: var(--sk-weight-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sk-text-muted); }
+.sk-menu__group > .sk-menu__sep { margin: var(--sk-space-1) 0; border: 0; }
+.sk-menu__item kbd { margin-left: auto; color: var(--sk-text-muted); }
+/* a menu that opens from a button: wrap both in .sk-menu-host; --start / --end pick the edge it hangs from */
+.sk-menu-host { position: relative; flex: none; }
+.sk-menu--popover { position: absolute; top: calc(100% + 4px); z-index: 40; white-space: nowrap; }
+.sk-menu--end { right: 0; }
+.sk-menu--start { left: 0; }
+/* search results under the top-bar search: groups of rows, a kbd hint at the end of a row */
+.sk-search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; max-height: 70vh; overflow-y: auto; z-index: var(--sk-z-overlay); padding: var(--sk-space-2); }
+.sk-search-results__group { padding: var(--sk-space-2) var(--sk-space-3) var(--sk-space-1); }
+.sk-search-results__list { list-style: none; margin: 0; padding: 0; }
+.sk-search-results kbd { margin-left: auto; color: var(--sk-text-muted); }
+.sk-search-results .sk-tabular { white-space: nowrap; flex: none; }
+
+/* User menu — the account: a chip that is a button, a panel with the name and address, the account's
+   actions, a Theme row and Sign out. Signed out it is a small primary Sign in button. It lives in the
+   sidebar footer (panel opens upward, as wide as the footer) and, when the sidebar is a drawer, in the top bar. */
+.sk-user-menu { position: relative; display: flex; align-items: center; gap: var(--sk-space-2); }
+.sk-user--button { padding: var(--sk-space-1) var(--sk-space-2); border: 0; border-radius: var(--sk-radius-md); background: transparent; font: inherit; color: inherit; cursor: pointer; max-width: 260px; text-align: left; }
+.sk-user--button:hover, .sk-user--button[aria-expanded="true"] { background: var(--sk-bg-subtle); }
+.sk-user__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; text-align: left; }
+.sk-user--button .sk-user__name, .sk-user--button .sk-user__meta { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sk-user-menu__panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: var(--sk-z-overlay); min-width: 260px; max-width: min(360px, calc(100vw - 2 * var(--sk-space-4))); }
+.sk-user-menu__head { padding: var(--sk-space-2) var(--sk-space-3); }
+.sk-user-menu__theme { display: flex; align-items: center; justify-content: space-between; gap: var(--sk-space-3); padding: var(--sk-space-1) var(--sk-space-3); }
+.sk-user-menu__theme .sk-segmented__item { padding: 4px 8px; display: inline-flex; }
+.sk-user-menu__theme .sk-segmented__item .sk-icon { width: 16px; height: 16px; }
+.sk-user-menu--static .sk-user-menu__panel { position: static; margin-top: var(--sk-space-2); max-width: none; }   /* docs: shown open, in the flow */
+.sk-sidebar .sk-user-menu { width: 100%; }
+.sk-sidebar .sk-user--button { width: 100%; max-width: none; margin-inline: calc(-1 * var(--sk-space-2)); width: calc(100% + 2 * var(--sk-space-2)); }
+.sk-sidebar .sk-user--button .sk-icon:last-child { margin-left: auto; }
+.sk-sidebar .sk-user-menu > .sk-btn { width: 100%; justify-content: center; }
+.sk-sidebar .sk-user-menu__panel { left: 0; right: auto; top: auto; bottom: calc(100% + 6px); width: 100%; min-width: 0; max-width: none; }   /* exactly the footer's width: the sidebar scrolls, a wider panel would be clipped */
+.sk-sidebar__footer > * + .sk-user-menu { margin-top: var(--sk-space-4); }
+
+/* Side panel — a record's detail over the page, from the right, with an overlay behind it */
+.sk-overlay { position: fixed; inset: 0; background: var(--sk-overlay); z-index: var(--sk-z-overlay); }
+.sk-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--sk-surface); box-shadow: var(--sk-shadow-lg); z-index: var(--sk-z-modal); display: flex; flex-direction: column; overflow-y: auto; }
+.sk-panel__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sk-space-4); padding: var(--sk-space-6) var(--sk-space-6) var(--sk-space-4); border-bottom: 1px solid var(--sk-border-subtle); }
+.sk-panel__header--slim { align-items: center; padding: var(--sk-space-3) var(--sk-space-4) var(--sk-space-3) var(--sk-space-6); }   /* an eyebrow and the close button, when the body opens with a detail header */
+.sk-panel__body { padding: var(--sk-space-6); display: flex; flex-direction: column; gap: var(--sk-space-5); }
+.sk-panel__footer { margin-top: auto; padding: var(--sk-space-4) var(--sk-space-6); border-top: 1px solid var(--sk-border-subtle); display: flex; justify-content: flex-end; gap: var(--sk-space-2); }
+.sk-panel:focus { outline: none; }
+.sk-panel--static { position: relative; inset: auto; width: 100%; height: 100%; max-height: 520px; box-shadow: none; border-left: 1px solid var(--sk-border-subtle); }   /* docs: in the flow */
+a.sk-btn--link { color: var(--sk-text-link); }
 
 /* Modal (static shell) */
 .sk-modal {
@@ -762,7 +839,6 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
    ----------------------------------------------------------------------------- */
 .sk-logo { display: inline-block; height: 32px; width: auto; }
 .sk-logo img, .sk-logo svg { height: 100%; width: auto; }
-.sk-logo--sm { height: 24px; }
 .sk-logo--lg { height: 48px; }
 
 /* Theme-aware asset swap: show one image in light, the other in dark.
@@ -788,21 +864,27 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 /* Photo treatment */
 .sk-photo { border-radius: var(--sk-radius-lg); overflow: hidden; aspect-ratio: 16 / 9; background: var(--sk-bg-subtle); }
 .sk-photo img { width: 100%; height: 100%; object-fit: cover; }
-.sk-photo--square { aspect-ratio: 1; }
-.sk-photo--portrait { aspect-ratio: 3 / 4; }
-.sk-photo--tint { position: relative; }
-.sk-photo--tint::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(18 42 30 / 0.55)); }
 
 /* -----------------------------------------------------------------------------
    App shell layout
    ----------------------------------------------------------------------------- */
-.sk-shell { display: grid; grid-template-columns: var(--sk-sidebar-w) 1fr; min-height: 100dvh; }
+.sk-shell { --sk-assistant-w: 400px; display: grid; grid-template-columns: var(--sk-sidebar-w) minmax(0, 1fr) 0px; min-height: 100dvh; transition: grid-template-columns var(--sk-duration-slow, 320ms) var(--sk-ease-out, ease-out); }   /* the third track is the assistant; it opens to --sk-assistant-w */
+.sk-shell.is-assistant-open { grid-template-columns: var(--sk-sidebar-w) minmax(0, 1fr) var(--sk-assistant-w); }
 .sk-shell { position: relative; background: var(--sk-bg); color: var(--sk-text); }   /* the shell paints its own theme, so a flipped frame never shows the page behind it */
 .sk-shell__main { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; container-name: dash; }
 .sk-shell__content { padding: var(--sk-space-6); flex: 1; }
-@media (max-width: 960px) {
-  .sk-shell { grid-template-columns: 1fr; }
-  .sk-sidebar { display: none; }
+/* The sidebar becomes a drawer under 1064px (not 960): the 264px sidebar gives way exactly where a
+   three-pane workspace would otherwise drop under 800px, so narrowing a window moves through one
+   transition (sidebar → drawer) instead of panes → stack → panes → stack. The rail is a desktop state,
+   remembered per browser (localStorage "sk:sidebar"); in drawer mode the grid has one column regardless. */
+@media (max-width: 1063px) {
+  .sk-shell, .sk-shell--rail, .sk-shell.is-assistant-open, .sk-shell--rail.is-assistant-open { grid-template-columns: minmax(0, 1fr); --sk-topbar-h: 64px; }
+  .sk-shell > .sk-sidebar { display: none; }
+  .sk-topbar__user { display: inline-flex; }
+  .sk-shell > .sk-assistant { position: absolute; inset: 0; z-index: 60; width: auto; transform: translateX(100%); visibility: hidden; transition: transform var(--sk-duration-slow, 320ms) var(--sk-ease-out, ease-out), visibility 0s var(--sk-duration-slow, 320ms); }
+  .sk-shell.is-assistant-open > .sk-assistant { transform: none; visibility: visible; transition: transform var(--sk-duration-slow, 320ms) var(--sk-ease-out, ease-out); }
+  .sk-shell > .sk-assistant .sk-assistant__frame { width: 100%; }
+  .sk-shell .sk-assistant__close { display: inline-flex; }   /* outranks the later display: none */
 }
 
 /* -----------------------------------------------------------------------------
@@ -886,18 +968,20 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
   line-height: 1.65;
 }
 
-/* Product: for app chrome (sidebar, top bar, login) where the wordmark is small —
-   the tagline becomes a single-line product label at a legible size (0.2 h) */
-.sk-lockup--product {
-  --sk-lockup-tagline-size: calc(var(--sk-lockup-h) * 0.252);   /* "Productivity Center", the longest product line, ends under the r of Sektar */
-  --sk-lockup-tagline-tracking: 0.1em;
+/* App: for app chrome (sidebar, top bar, login) where the wordmark is small.
+   The brand tagline stays, on one line at a legible size (0.22 h, tracked 0.18em:
+   "Smarter every day" ends under the r of Sektar), and the symbol spans both
+   lines. .sk-lockup--product is the old name of the same variant. */
+.sk-lockup--app, .sk-lockup--product {
+  --sk-lockup-tagline-size: calc(var(--sk-lockup-h) * 0.22);
+  --sk-lockup-tagline-tracking: 0.18em;
   column-gap: calc(var(--sk-lockup-h) * 0.38);
 }
-.sk-lockup--product .sk-lockup__symbol { height: calc(var(--sk-lockup-h) * 2.1); }   /* symbol spans wordmark + product line */
-.sk-lockup--product .sk-lockup__wordmark { margin-top: calc(var(--sk-lockup-h) * 0.31); }
-.sk-lockup--product .sk-lockup__tagline {
-  margin-top: calc(var(--sk-lockup-h) * 0.25);
-  padding-left: 0;
+:is(.sk-lockup--app, .sk-lockup--product) .sk-lockup__symbol { height: calc(var(--sk-lockup-h) * 2.1); }   /* symbol spans wordmark + tagline */
+:is(.sk-lockup--app, .sk-lockup--product) .sk-lockup__wordmark { margin-top: calc(var(--sk-lockup-h) * 0.31); }
+:is(.sk-lockup--app, .sk-lockup--product) .sk-lockup__tagline {
+  margin-top: calc(var(--sk-lockup-h) * 0.24);
+  padding-left: calc(var(--sk-lockup-h) * 0.03);
   max-width: none;
   line-height: 1.3;
   white-space: nowrap;
@@ -966,7 +1050,6 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 .sk-slide__grow { flex: 1; min-height: 0; }
 .sk-slide__grow--bottom { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 72px; }
 .sk-slide__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 112px; align-items: center; flex: 1; min-height: 0; }
-.sk-slide__cols--wide-left { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .sk-slide__cols > * { min-width: 0; }
 .sk-slide__grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; align-items: stretch; }
 .sk-slide__grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; align-items: stretch; }
@@ -1227,11 +1310,20 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 .sk-sidebar--rail { width: 72px; padding: var(--sk-space-5) var(--sk-space-3); align-items: center; }
 .sk-sidebar--rail .sk-sidebar__brand { padding: 0; }
 .sk-sidebar--rail .sk-nav { align-items: center; }
+.sk-sidebar--rail .sk-nav__list { justify-items: center; }
 .sk-sidebar--rail .sk-nav__item { justify-content: center; width: 44px; height: 44px; padding: 0; }
-.sk-sidebar--rail .sk-nav__label, .sk-sidebar--rail .sk-nav__badge { display: none; }
+.sk-sidebar--rail .sk-nav__label, .sk-sidebar--rail .sk-nav__badge, .sk-sidebar--rail .sk-sidebar__footer > :not(.sk-nav) { display: none; }
+.sk-sidebar--rail .sk-sidebar__footer, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-sidebar__footer { width: 100%; }
+.sk-sidebar--rail .sk-nav__heading, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__heading { font-size: 0; min-height: 0; height: 1px; width: 24px; padding: 0; margin: var(--sk-space-2) auto; border-radius: 0; background: var(--sk-border); pointer-events: none; }
+.sk-sidebar--rail .sk-nav__chevron, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__chevron { display: none; }
+.sk-sidebar--rail .sk-nav__section, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__section { margin-top: 0; }
+.sk-sidebar--rail .sk-nav__section > .sk-nav__list, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__section > .sk-nav__list { grid-template-rows: 1fr; }
+.sk-sidebar--rail .sk-nav__section > .sk-nav__list > .sk-nav, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__section > .sk-nav__list > .sk-nav { visibility: visible; }
 /* Rail shell: the sidebar is a 72px icon rail and expands to the full sidebar (is-sidebar-expanded, toggled by the top bar's menu button) */
-.sk-shell--rail { grid-template-columns: 72px 1fr; transition: grid-template-columns var(--sk-duration-slow, 320ms) var(--sk-ease-out, ease-out); }
-.sk-shell--rail.is-sidebar-expanded { grid-template-columns: var(--sk-sidebar-w) 1fr; }
+.sk-shell--rail { grid-template-columns: 72px minmax(0, 1fr) 0px; }
+.sk-shell--rail.is-sidebar-expanded { grid-template-columns: var(--sk-sidebar-w) minmax(0, 1fr) 0px; }
+.sk-shell--rail.is-assistant-open { grid-template-columns: 72px minmax(0, 1fr) var(--sk-assistant-w); }
+.sk-shell--rail.is-sidebar-expanded.is-assistant-open { grid-template-columns: var(--sk-sidebar-w) minmax(0, 1fr) var(--sk-assistant-w); }
 .sk-shell--rail > .sk-sidebar { overflow: hidden; }
 .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar { width: 72px; padding: var(--sk-space-5) var(--sk-space-3); align-items: center; }
 .sk-shell--rail.is-sidebar-expanded > .sk-sidebar { width: var(--sk-sidebar-w); }
@@ -1240,10 +1332,11 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-lockup .sk-lockup__symbol { height: 34px; }   /* the inline --sk-lockup-h would win otherwise */
 .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-lockup__wordmark, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-lockup__tagline { display: none; }
 .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav { align-items: center; }
+.sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__list { justify-items: center; }
 .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__item { justify-content: center; width: 44px; height: 44px; padding: 0; }
-.sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__label, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__badge, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-sidebar__footer { display: none; }
+.sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__label, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-nav__badge, .sk-shell--rail:not(.is-sidebar-expanded) > .sk-sidebar .sk-sidebar__footer > :not(.sk-nav) { display: none; }   /* the footer keeps its icons (Integrations, Settings); the promo and the account go */
 .sk-shell--rail > .sk-sidebar .sk-nav__item { white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .sk-shell--rail { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sk-shell, .sk-shell--rail { transition: none; } }
 
 /* Preview panel (documents) */
 .sk-preview { display: flex; flex-direction: column; gap: var(--sk-space-3); min-width: 0; }
@@ -1298,8 +1391,6 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
    the rows inside stay square and the corners simply clip them */
 .sk-pane--framed { border: 0; box-shadow: inset 0 0 0 1px var(--sk-border-subtle); border-radius: var(--sk-radius-lg); overflow: hidden; }   /* hairline drawn inside, so a selected row's edge sits on the pane edge at any zoom */
 /* page bar — title, lead and actions as a flush row above panes */
-.sk-pagebar { padding: var(--sk-space-5) var(--sk-space-6); border-bottom: 1px solid var(--sk-border-subtle); background: var(--sk-bg); }
-.sk-pagebar .sk-page-header__lead { font-size: var(--sk-text-lg); }
 
 .sk-pane__toggle { width: 28px; height: 28px; flex: none; border: 0; border-radius: var(--sk-radius-sm); background: transparent; color: var(--sk-text-muted); display: grid; place-items: center; cursor: pointer; transition: background var(--sk-duration-fast), color var(--sk-duration-fast); }
 .sk-pane__toggle:hover { background: var(--sk-bg-subtle); color: var(--sk-text); }
@@ -1356,12 +1447,113 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 .sk-pane__header .sk-badge { flex: none; }
 /* tall header: a record's name with a subtitle line (role, company, tags) */
 .sk-pane__header--tall { min-height: 72px; padding-block: var(--sk-space-3); gap: var(--sk-space-3); }
-.sk-pane__heading { min-width: 0; flex: 1 1 auto; display: grid; gap: 2px; }
 .sk-pane__header--tall .sk-pane__spacer { flex: 0; }
-.sk-pane__subtitle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-2); font-size: var(--sk-text-sm); color: var(--sk-text-secondary); }
 @media (max-width: 960px) {
   .sk-workspace--panes { flex-direction: column; }
   .sk-pane { border-left: 0; border-top: 1px solid var(--sk-border-subtle); }
+}
+
+/* -----------------------------------------------------------------------------
+   Assistant — the speech bubble in the top bar opens it. Desktop: the shell's
+   third column, 400px, pushing the page left like the sidebar pushes it right;
+   the page reflows through its container queries. Phone: a full-screen page
+   over the shell (see .sk-shell--mobile). Inside, .sk-chat is the conversation.
+   ----------------------------------------------------------------------------- */
+.sk-assistant { position: relative; min-width: 0; overflow: hidden; background: var(--sk-bg); display: flex; min-height: 100%; }
+/* no hairline against the page: the 3px shade on the page's edge is the only separation */
+
+.sk-assistant__frame { width: var(--sk-assistant-w); flex: none; display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.sk-assistant__header { display: flex; align-items: center; gap: var(--sk-space-2); height: var(--sk-topbar-h); box-sizing: border-box; padding: 0 var(--sk-space-3) 0 var(--sk-space-4); background: var(--sk-bg-subtle); border-bottom: 1px solid var(--sk-border-subtle); flex: none; }   /* the pressed tab's colour (the hover colour): the tab and the header are one shape; a hairline, continuing the top bar's, separates it from the conversation */   /* the top bar's height: one hairline across both */
+.sk-assistant__title { display: flex; align-items: center; gap: var(--sk-space-3); flex: 1; min-width: 0; line-height: 1; }
+.sk-assistant__title > span:first-child { font-family: var(--sk-font-display); font-size: var(--sk-text-xl); letter-spacing: -0.01em; font-variation-settings: "opsz" 24, "SOFT" 20, "WONK" 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* the page title's type, as in the top bar */
+.sk-assistant__close { flex: none; display: none; }   /* phone only: on desktop the speech bubble is the toggle */
+.sk-shell--mobile .sk-assistant__close { display: inline-flex; }
+.sk-topbar__assistant[aria-expanded="true"], .sk-topbar__assistant[aria-expanded="true"]:hover { background: var(--sk-bg-subtle); color: var(--sk-nav-active-text); }   /* the hover colour, which the assistant header shares; not the selected-item colour */
+/* the pressed tab casts a contained shadow onto the top bar beneath it; the whole panel, header and chat, shades the page's edge to its left, drawn on the page's
+   column because the panel clips its own overflow while it animates */
+.sk-shell { --sk-assistant-lift: var(--sk-edge-lift); }
+.sk-shell:not(.sk-shell--mobile) .sk-topbar__assistant[aria-expanded="true"] { box-shadow: var(--sk-assistant-lift); position: relative; z-index: 1; }
+.sk-shell { --sk-assistant-shade: linear-gradient(to left, var(--sk-edge-shade), transparent); }
+.sk-shell:not(.sk-shell--mobile) .sk-shell__main, .sk-shell:not(.sk-shell--mobile) .sk-topbar { position: relative; }
+/* in two pieces: the top bar's own (its backdrop filter makes it a stacking context, so the tab can sit above this one) and the page's, from under the top bar down */
+.sk-shell:not(.sk-shell--mobile).is-assistant-open .sk-topbar::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 3px; z-index: 0; pointer-events: none; background: var(--sk-assistant-shade); }
+.sk-shell:not(.sk-shell--mobile).is-assistant-open > .sk-shell__main::after { content: ""; position: absolute; top: var(--sk-topbar-h); right: 0; bottom: 0; width: 3px; pointer-events: none; background: var(--sk-assistant-shade); }
+@media (max-width: 1063px) { .sk-shell.is-assistant-open .sk-topbar::after, .sk-shell.is-assistant-open > .sk-shell__main::after { display: none; } }
+/* On desktop the toggle is attached to the right edge of the screen (and so to the assistant's panel when it is open):
+   its background runs through the top bar's right padding to the edge, with square corners on that side, and it
+   is the same width whatever the bar's padding, so it does not change when the page narrows. Open, it touches
+   the assistant's header, which has the same colour; the page's edge carries a soft shade instead of a hairline. On the phone the user chip follows it, so it keeps the ordinary button shape. */
+.sk-shell:not(.sk-shell--mobile) .sk-topbar__assistant { width: auto; padding-inline: var(--sk-space-2) var(--sk-space-5); margin-right: calc(-1 * var(--sk-topbar-pad)); border-radius: var(--sk-radius-md) 0 0 var(--sk-radius-md); }   /* 48px wide whatever the bar's padding: the same tab open and closed, the icon 20px from the edge */
+/* on hover a small caret appears in the tab's right margin: pointing left while the assistant is closed (it will
+   come in from the right), right while it is open (it will leave that way); the sprite's chevron as a mask */
+.sk-shell:not(.sk-shell--mobile) .sk-topbar__assistant::after { content: ""; position: absolute; top: 50%; right: 4px; width: 12px; height: 12px; margin-top: -6px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; transform: rotate(180deg); transition: opacity var(--sk-duration-fast) var(--sk-ease-out); pointer-events: none; }
+.sk-shell:not(.sk-shell--mobile) .sk-topbar__assistant:hover::after { opacity: 0.3; }
+.sk-shell:not(.sk-shell--mobile) .sk-topbar__assistant[aria-expanded="true"]::after { transform: none; }
+@media (max-width: 1063px) { .sk-shell .sk-topbar__assistant { width: 40px; padding: 0; margin-right: 0; border-radius: var(--sk-radius-md); } .sk-shell .sk-topbar__assistant::after { display: none; } }
+
+/* Chat — a conversation: your messages on the right, the assistant's on the left with the tools it used */
+.sk-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sk-chat__list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--sk-space-4); display: flex; flex-direction: column; gap: var(--sk-space-4); }
+.sk-chat__empty { color: var(--sk-text-secondary); font-size: var(--sk-text-md); line-height: var(--sk-leading-relaxed, 1.6); }
+.sk-chat__empty p { margin: 0 0 var(--sk-space-3); }
+.sk-chat__suggestions { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
+.sk-chat__suggestion { padding: 6px 12px; border: 1px solid var(--sk-border); border-radius: var(--sk-radius-full); background: var(--sk-surface); color: var(--sk-text-secondary); font: inherit; font-size: var(--sk-text-sm); cursor: pointer; transition: background-color var(--sk-duration-fast), color var(--sk-duration-fast), border-color var(--sk-duration-fast); }
+.sk-chat__suggestion:hover { background: var(--sk-bg-subtle); color: var(--sk-text); border-color: var(--sk-border-strong); }
+.sk-chat__msg { display: flex; flex-direction: column; gap: var(--sk-space-2); max-width: 100%; }
+.sk-chat__msg--user { align-items: flex-end; }
+.sk-chat__msg--user .sk-chat__bubble { max-width: 85%; padding: var(--sk-space-2) var(--sk-space-3); border-radius: var(--sk-radius-lg) var(--sk-radius-lg) var(--sk-radius-xs) var(--sk-radius-lg); background: var(--sk-accent-subtle); color: var(--sk-on-accent, var(--sk-text)); }
+.sk-chat__msg--assistant { align-items: flex-start; }
+.sk-chat__msg--assistant .sk-chat__bubble { font-size: var(--sk-text-md); line-height: var(--sk-leading-relaxed, 1.6); color: var(--sk-text); }
+.sk-chat__msg--assistant .sk-chat__bubble b { font-weight: var(--sk-weight-medium); }
+.sk-chat__tool { display: inline-flex; align-items: center; gap: var(--sk-space-2); max-width: 100%; padding: 4px 10px 4px 8px; border: 1px solid var(--sk-border-subtle); border-radius: var(--sk-radius-sm); background: var(--sk-bg-subtle); font-size: var(--sk-text-xs); color: var(--sk-text-secondary); }
+.sk-chat__tool .sk-icon { width: 16px; height: 16px; flex: none; }
+.sk-chat__tool-meta { color: var(--sk-text-muted); }
+.sk-chat__approval { width: 100%; border: 1px solid var(--sk-border); border-left: 3px solid var(--sk-primary); border-radius: var(--sk-radius-sm); background: var(--sk-surface); padding: var(--sk-space-3) var(--sk-space-4); display: flex; flex-direction: column; gap: var(--sk-space-3); }
+.sk-chat__approval-head { display: flex; align-items: flex-start; gap: var(--sk-space-3); font-size: var(--sk-text-sm); }
+.sk-chat__approval-head .sk-icon { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.sk-chat__approval-actions { display: flex; flex-wrap: wrap; gap: var(--sk-space-2); }
+/* before a key is set: a setup card in place of the greeting, the same shape as an approval card */
+.sk-chat__setup { width: 100%; border: 1px solid var(--sk-border); border-left: 3px solid var(--sk-primary); border-radius: var(--sk-radius-sm); background: var(--sk-surface); padding: var(--sk-space-3) var(--sk-space-4); display: flex; flex-direction: column; gap: var(--sk-space-3); }
+.sk-chat__setup-head { display: flex; align-items: flex-start; gap: var(--sk-space-3); font-size: var(--sk-text-sm); }
+.sk-chat__setup-head .sk-icon { width: 22px; height: 22px; flex: none; }
+.sk-chat__input:disabled { color: var(--sk-text-muted); cursor: not-allowed; }
+.sk-chat__thinking { display: flex; align-items: center; gap: var(--sk-space-2); font-size: var(--sk-text-sm); color: var(--sk-text-muted); }
+.sk-chat__thinking .sk-spinner { width: 14px; height: 14px; }
+/* the composer is the bottom of the pane, not a box in it: the text on the left, two stacked
+   buttons on the right (send, which is stop while the assistant works, and attach) */
+.sk-chat__composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; margin: 0; border-top: 1px solid var(--sk-border-subtle); background: var(--sk-bg); flex: none; transition: background-color var(--sk-duration-fast); }
+.sk-chat__composer:focus-within { background: var(--sk-surface); }
+.sk-chat__input { display: block; width: 100%; min-width: 0; min-height: 76px; max-height: 220px; margin: 0; padding: var(--sk-space-3) var(--sk-space-4); border: 0; border-radius: 0; background: transparent; box-shadow: none; resize: none; font: inherit; font-size: var(--sk-text-md); line-height: 1.5; color: var(--sk-text); }
+.sk-chat__input:focus, .sk-chat__input:focus-visible { outline: none; box-shadow: none; }
+.sk-chat__input::placeholder { color: var(--sk-text-muted); }
+.sk-chat__tools { display: flex; flex-direction: column; gap: var(--sk-space-1); padding: var(--sk-space-3) var(--sk-space-3) var(--sk-space-3) 0; }   /* the same 12px above the send button as to its right (the hairline, the edge) and as the text's inset */
+.sk-chat__tools .sk-btn { width: 32px; height: 32px; flex: none; border-radius: var(--sk-radius-sm); }   /* tighter than the 40px top-bar buttons' 10px: a 32px button with the same radius would look rounder */
+.sk-chat__send .sk-icon { transform: rotate(-90deg); }   /* the sprite's right arrow, pointing up */
+.sk-chat__send .sk-chat__stop-icon { display: none; }
+.sk-chat__composer.is-busy .sk-chat__send .sk-chat__send-icon { display: none; }
+.sk-chat__composer.is-busy .sk-chat__send .sk-chat__stop-icon { display: block; transform: none; }
+
+/* -----------------------------------------------------------------------------
+   Settings — one page for the whole of Sektar: a list of tabs on the left (grouped
+   with .sk-nav sections), the open tab on the right. Under 720px of content the
+   list is the page and a tab opens as its own page.
+   ----------------------------------------------------------------------------- */
+.sk-settings { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sk-space-10); align-items: start; }
+.sk-settings__tabs .sk-nav__item { padding-block: var(--sk-space-2); }
+.sk-settings__tabs .sk-nav__section { margin-top: var(--sk-space-2); }
+.sk-settings__panel { max-width: 720px; min-width: 0; }
+.sk-settings__panel > .sk-card + .sk-card { margin-top: var(--sk-space-4); }
+.sk-settings__row { display: flex; align-items: center; justify-content: space-between; gap: var(--sk-space-4); padding: var(--sk-space-3) 0; }
+.sk-settings__row + .sk-settings__row { border-top: 1px solid var(--sk-border-subtle); }
+.sk-settings__row > div:first-child { min-width: 0; }
+.sk-settings__row .sk-segmented__item { display: inline-flex; align-items: center; gap: var(--sk-space-1); }
+.sk-settings__row .sk-segmented__item .sk-icon { width: 16px; height: 16px; }
+.sk-settings__kinds { margin-top: var(--sk-space-2); }
+.sk-settings__kinds .sk-list-item { padding-inline: 0; }
+@container dash (max-width: 720px) {
+  .sk-settings { grid-template-columns: 1fr; gap: var(--sk-space-6); }
+  .sk-settings__tabs .sk-nav__item { padding-block: var(--sk-space-3); }
+  .sk-settings__row { flex-direction: column; align-items: flex-start; }
 }
 
 /* Sub-bar — a second top-bar row (filters, account selector), same side padding, hairline below */
@@ -1414,7 +1606,7 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 .sk-subbar .sk-selector__tiles { border-bottom: 0; }
 .sk-subbar .sk-selector__tile { padding-block: 10px; }
 /* flush shells (workspaces): one 16px gutter from the top bar down to the list rows; the active tab's underline runs to the edge */
-.sk-shell__main:has(> .sk-shell__content--flush) > .sk-topbar { padding-inline: var(--sk-space-4); }
+.sk-shell__main:has(> .sk-shell__content--flush) > .sk-topbar { --sk-topbar-pad: var(--sk-space-4); padding-inline: var(--sk-topbar-pad); }
 .sk-shell__main:has(> .sk-shell__content--flush) > .sk-topbar .sk-topbar__menu { margin-left: calc(-1 * var(--sk-space-2)); }
 .sk-shell__content--flush > .sk-subbar { padding-inline: 0; }
 .sk-subbar .sk-selector.is-compact { padding-block: var(--sk-space-2); }
@@ -1480,8 +1672,13 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
    scrim, opened by any [data-sk-drawer] (the top bar's menu button). The top
    bar swaps its search field for a search button under 640px of width.
    ----------------------------------------------------------------------------- */
-.sk-shell--mobile { grid-template-columns: 1fr; }
+.sk-shell--mobile, .sk-shell--mobile.is-assistant-open { grid-template-columns: minmax(0, 1fr); --sk-topbar-h: 64px; }
 .sk-shell--mobile > .sk-sidebar { display: none; }
+/* on the phone the assistant is a full-screen page over the shell, from the right; the X closes it */
+.sk-shell--mobile > .sk-assistant { position: absolute; inset: 0; z-index: 60; width: auto; transform: translateX(100%); visibility: hidden; transition: transform var(--sk-duration-slow, 320ms) var(--sk-ease-out, ease-out), visibility 0s var(--sk-duration-slow, 320ms); }
+.sk-shell--mobile.is-assistant-open > .sk-assistant { transform: none; visibility: visible; transition: transform var(--sk-duration-slow, 320ms) var(--sk-ease-out, ease-out); }
+.sk-shell--mobile > .sk-assistant .sk-assistant__frame { width: 100%; }
+.sk-shell--mobile .sk-chat__composer { padding-bottom: env(safe-area-inset-bottom); }
 .sk-drawer { position: absolute; inset: 0; z-index: 50; visibility: hidden; }
 .sk-drawer__scrim { position: absolute; inset: 0; background: rgb(13 20 17 / 0.45); opacity: 0; transition: opacity var(--sk-duration-base, 200ms); }
 .sk-drawer > .sk-sidebar { position: absolute; left: 0; top: 0; bottom: 0; width: min(84%, 320px); display: flex; min-height: 0; overflow: auto; box-shadow: var(--sk-shadow-lg); transform: translateX(-100%); transition: transform var(--sk-duration-slow, 320ms) var(--sk-ease-out, ease-out); }
@@ -1490,21 +1687,25 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 .sk-shell.is-drawer-open .sk-drawer > .sk-sidebar { transform: none; }
 .sk-drawer__close { position: absolute; top: var(--sk-space-4); right: var(--sk-space-3); }
 /* in a drawer the switch stops short of the close button */
-.sk-drawer .sk-product-switch { padding-right: 24px; }
-.sk-drawer .sk-product-switch__btn { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .sk-drawer__scrim, .sk-drawer > .sk-sidebar { transition: none; } }
 .sk-topbar__search-btn { display: none; }
 .sk-topbar__menu { display: inline-flex; }   /* desktop: expands the rail; phone: opens the drawer */
 .sk-topbar__title { display: none; font-family: var(--sk-font-display); font-size: var(--sk-text-xl); letter-spacing: -0.01em; font-variation-settings: "opsz" 24, "SOFT" 20, "WONK" 0; white-space: nowrap; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .sk-topbar__title + .sk-topbar__spacer { flex: 0 0 0; }   /* the title takes the slack; actions keep their size */
 .sk-topbar__actions, .sk-topbar__menu { flex: none; }
+.sk-topbar__user { display: none; }   /* the user menu lives in the sidebar footer; this copy shows when the sidebar is a drawer */
+.sk-shell--mobile .sk-topbar__user { display: inline-flex; }
+/* the search filters the page in view; a keyboard hint sits at its end and goes on narrow bars */
+.sk-search kbd { flex: none; margin-left: auto; font-size: var(--sk-text-2xs); color: var(--sk-text-muted); border-color: var(--sk-border-subtle); }
+.sk-search .sk-btn--icon.sk-btn--sm { flex: none; margin-right: calc(-1 * var(--sk-space-2)); }
 .sk-subbar--wide { }
 @container dash (max-width: 640px) {
-  .sk-topbar { padding-inline: var(--sk-space-3); gap: var(--sk-space-2); min-height: 56px; }
+  .sk-topbar { --sk-topbar-pad: var(--sk-space-3); padding-inline: var(--sk-topbar-pad); gap: var(--sk-space-2); }
   .sk-topbar__search-btn { display: inline-flex; }
   .sk-topbar__title { display: block; }
   .sk-topbar__search { display: none; }
   .sk-topbar .sk-user > .sk-hide-mobile, .sk-topbar .sk-user > .sk-icon { display: none; }
+  .sk-topbar .sk-user--button { padding: 2px; }
   .sk-subbar--wide { display: none; }
 }
 
@@ -1538,32 +1739,6 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
   .sk-shell__content .sk-table__secondary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 
-/* -----------------------------------------------------------------------------
-   Product switcher — the sidebar lockup opens a list of Sektar products
-   ----------------------------------------------------------------------------- */
-.sk-product-switch { position: relative; }
-.sk-product-switch__btn { display: inline-flex; align-items: center; gap: var(--sk-space-1); max-width: calc(100% + var(--sk-space-4)); min-width: 0; padding: var(--sk-space-1) var(--sk-space-2); margin: calc(-1 * var(--sk-space-1)) calc(-1 * var(--sk-space-2)); border: 0; border-radius: var(--sk-radius-sm); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background var(--sk-duration-fast); }
-.sk-product-switch__btn:hover { background: var(--sk-bg-subtle); }
-.sk-product-switch__btn .sk-lockup { pointer-events: none; flex: 0 1 auto; min-width: 0; max-width: 100%; }
-.sk-product-switch__btn .sk-lockup__tagline { overflow: hidden; text-overflow: ellipsis; }
-.sk-product-switch__chevron { width: 16px; height: 16px; flex: none; align-self: center; --sk-icon-1: var(--sk-text-muted); --sk-icon-2: var(--sk-text-muted); --sk-icon-3: var(--sk-text-muted); transition: transform var(--sk-duration-fast); }
-.sk-product-switch.is-open .sk-product-switch__chevron { transform: rotate(180deg); }
-.sk-product-switch__menu { position: absolute; z-index: 60; top: calc(100% + 10px); left: calc(-1 * var(--sk-space-2)); width: max(100%, 300px); max-width: 360px; padding: var(--sk-space-1); background: var(--sk-surface); border: 1px solid var(--sk-border); border-radius: var(--sk-radius-sm); box-shadow: var(--sk-shadow-md); display: none; }
-.sk-product-switch.is-open .sk-product-switch__menu { display: block; }
-.sk-product-switch--static .sk-product-switch__menu { position: static; margin-top: var(--sk-space-3); width: 300px; }   /* docs: shown open, in the flow */
-.sk-product-switch__eyebrow { padding: var(--sk-space-2) var(--sk-space-3) var(--sk-space-1); margin: 0; }
-.sk-product-switch__menu .sk-selector--list .sk-selector__tile { border-bottom: 0; border-radius: var(--sk-radius-sm); padding: var(--sk-space-2) var(--sk-space-3); gap: var(--sk-space-3); }
-.sk-product-switch__menu .sk-selector--list .sk-selector__tile::after { display: none; }
-.sk-product-switch__menu .sk-selector__meta { white-space: normal; }
-.sk-product-switch__check { flex: none; visibility: hidden; --sk-icon-1: var(--sk-text-brand); --sk-icon-2: var(--sk-text-brand); --sk-icon-3: var(--sk-text-brand); }
-.sk-selector__tile.is-active .sk-product-switch__check { visibility: visible; }
-.sk-app-icon { width: 32px; height: 32px; flex: none; border-radius: 7px; overflow: hidden; display: block; }
-.sk-app-icon img { width: 100%; height: 100%; display: block; }
-.sk-app-icon .sk-logo-swap__light { display: var(--sk-show-light); }
-.sk-app-icon .sk-logo-swap__dark { display: var(--sk-show-dark); }
-/* the open menu must not be clipped by a scrolling sidebar or drawer */
-.sk-sidebar:has(.sk-product-switch.is-open) { overflow: visible !important; }
-.sk-drawer > .sk-sidebar:has(.sk-product-switch.is-open) { overflow: visible; }
 
 /* -----------------------------------------------------------------------------
    Sync — integration cards, the top-bar sync status, pull to refresh
@@ -1593,6 +1768,18 @@ a.sk-list-item:hover .sk-list-item__title { color: var(--sk-text-brand); }
 .sk-sync-status b { font-weight: var(--sk-weight-medium); color: var(--sk-text); }
 .sk-sync-status .sk-icon { width: 16px; height: 16px; --sk-icon-1: var(--sk-text-muted); --sk-icon-2: var(--sk-text-muted); --sk-icon-3: var(--sk-text-muted); }
 .sk-sync-status--error { border-color: var(--sk-danger); }
+/* The chip in the top bar: the full chip on a wide bar, an icon with a dot under 900px of content,
+   nothing under 720px, where pull to refresh says it. */
+.sk-sync-chip { display: inline-flex; align-items: center; }
+.sk-sync-chip__icon { display: none; position: relative; }
+.sk-sync-chip__dot { position: absolute; top: 8px; right: 8px; box-shadow: 0 0 0 2px var(--sk-surface); }
+@container dash (max-width: 899px) {
+  .sk-sync-chip__full { display: none; }
+  .sk-sync-chip__icon { display: inline-flex; }
+}
+@container dash (max-width: 720px) { .sk-sync-chip { display: none; } }
+button.sk-sync-panel__item { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.sk-sync-panel__list > li { margin: 0; }
 
 .sk-sync-panel { width: 340px; max-width: calc(100vw - 2 * var(--sk-space-4)); padding: 0; }
 .sk-sync-panel__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sk-space-3); padding: var(--sk-space-3) var(--sk-space-4); border-bottom: 1px solid var(--sk-border-subtle); }

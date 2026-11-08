@@ -10,7 +10,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setUserName } from "../../../../editors/sektar/kit/user-name.js";
 import { AssistantChatHolder } from "./assistant-chat.js";
-import { AssistantPage } from "./assistant-page.js";
+import { AssistantSection } from "./assistant-section.js";
 import { Conversation } from "./assistant.js";
 
 // The real chat: only the model and the tools are scripted. ChatPanel is a
@@ -477,7 +477,11 @@ describe("who gets the chat", () => {
   it("gives a non-admin no chat", async () => {
     await render(
       shell(
-        <AssistantPage gateway={gateway({ gateway: { access: "none" } })} />,
+        <AssistantSection
+          gateway={gateway({ gateway: { access: "none" } })}
+          open
+          onClose={() => {}}
+        />,
       ),
     );
     await settle();
@@ -487,7 +491,9 @@ describe("who gets the chat", () => {
   });
 
   it("does not start while the gateway has not answered", async () => {
-    await render(shell(<AssistantPage gateway={gateway({})} />));
+    await render(
+      shell(<AssistantSection gateway={gateway({})} open onClose={() => {}} />),
+    );
     await settle();
     expect(chatHook()).not.toHaveBeenCalled();
     expect(panel()).toBeNull();

@@ -129,6 +129,159 @@ export const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:no
     <circle cx="12" cy="9.5" r="2.8" style="fill:var(--sk-icon-3)"/>
   </symbol>
 
+  <!-- App & assistant -->
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="M10.9 3.4a1.6 1.6 0 0 1 2.2 0l7.4 6.5c.3.3.5.7.5 1.1v8.5A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5V11c0-.4.2-.8.5-1.1z" style="fill:var(--sk-icon-1)"/>
+    <path d="M9.7 21v-5a2.3 2.3 0 0 1 4.6 0v5z" style="fill:var(--sk-icon-3)"/>
+  </symbol>
+
+  <symbol id="i-chat" viewBox="0 0 24 24">
+    <path d="M7.5 3h9A5.5 5.5 0 0 1 22 8.5v3a5.5 5.5 0 0 1-5.5 5.5h-6.2l-3.6 3.1c-.8.7-2 .1-2-.9v-2.8A5.5 5.5 0 0 1 2 11.5v-3A5.5 5.5 0 0 1 7.5 3z" style="fill:var(--sk-icon-1)"/>
+    <circle cx="8" cy="10" r="1.5" style="fill:var(--sk-icon-3)"/>
+    <circle cx="12" cy="10" r="1.5" style="fill:var(--sk-icon-3)"/>
+    <circle cx="16" cy="10" r="1.5" style="fill:var(--sk-icon-3)"/>
+  </symbol>
+
+  <symbol id="i-robot" viewBox="0 0 24 24">
+    <rect x="11.1" y="3" width="1.8" height="3" style="fill:var(--sk-icon-2)"/>
+    <circle cx="12" cy="2.6" r="1.6" style="fill:var(--sk-icon-2)"/>
+    <path d="M3 21.5v-.3A6.2 6.2 0 0 1 9.2 15h5.6a6.2 6.2 0 0 1 6.2 6.2v.3z" style="fill:var(--sk-icon-2)"/>
+    <rect x="5.5" y="5.5" width="13" height="8.5" rx="3" style="fill:var(--sk-icon-1)"/>
+    <rect x="7.6" y="8" width="8.8" height="3.5" rx="1.75" style="fill:var(--sk-icon-3)"/>
+    <circle cx="10.1" cy="9.75" r="1.05" style="fill:var(--sk-icon-1)"/>
+    <circle cx="13.9" cy="9.75" r="1.05" style="fill:var(--sk-icon-1)"/>
+    <path d="M10.6 15h2.8l-.9 1.3.9 3.5-1.4 1.7-1.4-1.7.9-3.5z" style="fill:var(--sk-icon-1)"/>
+  </symbol>
+
+  <symbol id="i-office" viewBox="0 0 24 24">
+    <rect x="6.5" y="2.5" width="11" height="5.5" rx="1.5" style="fill:var(--sk-icon-2)"/>
+    <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v13.5H3z" style="fill:var(--sk-icon-1)"/>
+    <rect x="6" y="9" width="3.4" height="2.8" rx=".8" style="fill:var(--sk-icon-3)"/>
+    <rect x="10.3" y="9" width="3.4" height="2.8" rx=".8" style="fill:var(--sk-icon-3)"/>
+    <rect x="14.6" y="9" width="3.4" height="2.8" rx=".8" style="fill:var(--sk-icon-3)"/>
+    <rect x="6" y="13.2" width="3.4" height="2.8" rx=".8" style="fill:var(--sk-icon-3)"/>
+    <rect x="14.6" y="13.2" width="3.4" height="2.8" rx=".8" style="fill:var(--sk-icon-3)"/>
+    <path d="M10.3 21.5v-5.5a1.7 1.7 0 0 1 1.7-1.7 1.7 1.7 0 0 1 1.7 1.7v5.5z" style="fill:var(--sk-icon-2)"/>
+  </symbol>
+
+  <!-- Travel (from the Trips add-on; shield and pin are the sprite's own) -->
+  <symbol id="i-plane" viewBox="0 0 24 24">
+    <path d="M10.2 3.2c.3-.8 1.5-.8 1.8 0l1.5 5.3 6.7 3.6c.5.3.8.8.8 1.3v.9l-7.5-1.9-.5 4.7 2.3 1.8v1.4l-3.6-.9-.7.2-3.6.7v-1.4l2.3-1.8-.5-4.7-7.5 1.9v-.9c0-.5.3-1 .8-1.3l6.7-3.6z" style="fill:var(--sk-icon-1)"/>
+    <path d="M10.6 8.5h1l.9 8.6-1.4 1.1-1.4-1.1z" style="fill:var(--sk-icon-3)"/>
+  </symbol>
+
+  <symbol id="i-train" viewBox="0 0 24 24">
+    <rect x="5" y="2.5" width="14" height="15" rx="3.5" style="fill:var(--sk-icon-1)"/>
+    <rect x="7" y="5" width="10" height="5.5" rx="1.5" style="fill:var(--sk-icon-2)"/>
+    <circle cx="8.6" cy="14" r="1.3" style="fill:var(--sk-icon-3)"/>
+    <circle cx="15.4" cy="14" r="1.3" style="fill:var(--sk-icon-3)"/>
+    <path d="M7.2 17.5h2.4l-1.8 4H5.4zM14.4 17.5h2.4l1.8 4h-2.4z" style="fill:var(--sk-icon-2)"/>
+  </symbol>
+
+  <symbol id="i-car" viewBox="0 0 24 24">
+    <path d="M5.2 9.2 6.9 5a2 2 0 0 1 1.9-1.3h6.4A2 2 0 0 1 17.1 5l1.7 4.2z" style="fill:var(--sk-icon-2)"/>
+    <rect x="2.5" y="9" width="19" height="8" rx="2.5" style="fill:var(--sk-icon-1)"/>
+    <circle cx="7" cy="13" r="1.4" style="fill:var(--sk-icon-3)"/>
+    <circle cx="17" cy="13" r="1.4" style="fill:var(--sk-icon-3)"/>
+    <rect x="4" y="16.5" width="3.5" height="3.5" rx="1" style="fill:var(--sk-icon-1)"/>
+    <rect x="16.5" y="16.5" width="3.5" height="3.5" rx="1" style="fill:var(--sk-icon-1)"/>
+  </symbol>
+
+  <symbol id="i-taxi" viewBox="0 0 24 24">
+    <rect x="9" y="2.5" width="6" height="3" rx="1" style="fill:var(--sk-icon-3)"/>
+    <path d="M5.2 10.2 6.9 6a2 2 0 0 1 1.9-1.3h6.4A2 2 0 0 1 17.1 6l1.7 4.2z" style="fill:var(--sk-icon-2)"/>
+    <rect x="2.5" y="10" width="19" height="7.5" rx="2.5" style="fill:var(--sk-icon-1)"/>
+    <circle cx="7" cy="13.7" r="1.4" style="fill:var(--sk-icon-3)"/>
+    <circle cx="17" cy="13.7" r="1.4" style="fill:var(--sk-icon-3)"/>
+    <rect x="4" y="17" width="3.5" height="3.5" rx="1" style="fill:var(--sk-icon-1)"/>
+    <rect x="16.5" y="17" width="3.5" height="3.5" rx="1" style="fill:var(--sk-icon-1)"/>
+  </symbol>
+
+  <symbol id="i-bus" viewBox="0 0 24 24">
+    <rect x="4" y="2.5" width="16" height="16" rx="3" style="fill:var(--sk-icon-1)"/>
+    <rect x="6" y="5" width="12" height="6" rx="1.2" style="fill:var(--sk-icon-2)"/>
+    <circle cx="8" cy="14.8" r="1.3" style="fill:var(--sk-icon-3)"/>
+    <circle cx="16" cy="14.8" r="1.3" style="fill:var(--sk-icon-3)"/>
+    <rect x="5.5" y="18" width="3" height="3.5" rx="1" style="fill:var(--sk-icon-1)"/>
+    <rect x="15.5" y="18" width="3" height="3.5" rx="1" style="fill:var(--sk-icon-1)"/>
+  </symbol>
+
+  <symbol id="i-ferry" viewBox="0 0 24 24">
+    <path d="M8 5h8v5H8z" style="fill:var(--sk-icon-2)"/>
+    <rect x="10" y="2.5" width="4" height="3" rx="1" style="fill:var(--sk-icon-3)"/>
+    <path d="M3 10.5h18l-2.4 6.5H5.4z" style="fill:var(--sk-icon-1)"/>
+    <path d="M2.5 19.2c1.6 0 2.4-1 3.9-1s2.3 1 3.9 1 2.4-1 3.8-1 2.4 1 3.9 1 2.3-1 3.5-1v2.3c-1.2 0-2 1-3.5 1s-2.5-1-3.9-1-2.3 1-3.8 1-2.4-1-3.9-1-2.3 1-3.9 1z" style="fill:var(--sk-icon-3)"/>
+  </symbol>
+
+  <symbol id="i-metro" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.5" style="fill:var(--sk-icon-1)"/>
+    <path d="M6.8 16.5V7.5h2.1l3.1 4.4 3.1-4.4h2.1v9h-2.1v-5.6L12 15.1l-3.1-4.2v5.6z" style="fill:var(--sk-icon-2)"/>
+  </symbol>
+
+  <symbol id="i-parking" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="4" style="fill:var(--sk-icon-1)"/>
+    <path d="M9 17V7h4a3.3 3.3 0 0 1 0 6.6h-1.8V17zm2.2-5.3H13a1.4 1.4 0 0 0 0-2.8h-1.8z" style="fill:var(--sk-icon-2)"/>
+  </symbol>
+
+  <symbol id="i-bed" viewBox="0 0 24 24">
+    <rect x="2.5" y="5" width="3" height="15" rx="1.2" style="fill:var(--sk-icon-1)"/>
+    <rect x="5" y="9" width="6" height="4.5" rx="2" style="fill:var(--sk-icon-3)"/>
+    <path d="M10 10.5h8.5a3 3 0 0 1 3 3v1.5H10z" style="fill:var(--sk-icon-2)"/>
+    <rect x="2.5" y="14.5" width="19" height="3.5" rx="1" style="fill:var(--sk-icon-1)"/>
+    <rect x="18.5" y="16" width="3" height="4" rx="1.2" style="fill:var(--sk-icon-1)"/>
+  </symbol>
+
+  <symbol id="i-meal" viewBox="0 0 24 24">
+    <circle cx="12" cy="12.5" r="7.5" style="fill:var(--sk-icon-2)"/>
+    <circle cx="12" cy="12.5" r="4.5" style="fill:var(--sk-icon-3)"/>
+    <rect x="1.8" y="4" width="2" height="16" rx="1" style="fill:var(--sk-icon-1)"/>
+    <path d="M20.2 4c1.2 0 2 1.5 2 4.5v3h-1v8.5h-2V4z" style="fill:var(--sk-icon-1)"/>
+  </symbol>
+
+  <symbol id="i-coffee" viewBox="0 0 24 24">
+    <path d="M4 8h13v6.5A5.5 5.5 0 0 1 11.5 20h-2A5.5 5.5 0 0 1 4 14.5z" style="fill:var(--sk-icon-1)"/>
+    <path d="M17 9.5h1.5a3 3 0 0 1 0 6H16.5v-2h2a1 1 0 0 0 0-2H17z" style="fill:var(--sk-icon-2)"/>
+    <rect x="7" y="3" width="2" height="3.5" rx="1" style="fill:var(--sk-icon-3)"/>
+    <rect x="11" y="3" width="2" height="3.5" rx="1" style="fill:var(--sk-icon-3)"/>
+    <rect x="3" y="20" width="15" height="1.8" rx=".9" style="fill:var(--sk-icon-2)"/>
+  </symbol>
+
+  <symbol id="i-ticket" viewBox="0 0 24 24">
+    <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z" style="fill:var(--sk-icon-1)"/>
+    <rect x="14.5" y="6.5" width="1.6" height="11" rx=".8" style="fill:var(--sk-icon-3)"/>
+    <rect x="6.5" y="9" width="6" height="2" rx="1" style="fill:var(--sk-icon-2)"/>
+    <rect x="6.5" y="13" width="4" height="2" rx="1" style="fill:var(--sk-icon-2)"/>
+  </symbol>
+
+  <symbol id="i-desk" viewBox="0 0 24 24">
+    <rect x="2.5" y="10" width="19" height="3" rx="1" style="fill:var(--sk-icon-1)"/>
+    <rect x="4" y="12.5" width="2.2" height="8" rx="1" style="fill:var(--sk-icon-1)"/>
+    <rect x="17.8" y="12.5" width="2.2" height="8" rx="1" style="fill:var(--sk-icon-1)"/>
+    <rect x="7" y="3" width="10" height="6" rx="1.5" style="fill:var(--sk-icon-2)"/>
+    <rect x="10.5" y="8.5" width="3" height="2" style="fill:var(--sk-icon-3)"/>
+  </symbol>
+
+  <symbol id="i-signal" viewBox="0 0 24 24">
+    <rect x="3" y="15" width="3.5" height="6" rx="1" style="fill:var(--sk-icon-3)"/>
+    <rect x="8.5" y="11" width="3.5" height="10" rx="1" style="fill:var(--sk-icon-2)"/>
+    <rect x="14" y="7" width="3.5" height="14" rx="1" style="fill:var(--sk-icon-1)"/>
+    <rect x="19.5" y="3" width="2" height="18" rx="1" style="fill:var(--sk-icon-1)"/>
+  </symbol>
+
+  <symbol id="i-passport" viewBox="0 0 24 24">
+    <rect x="4.5" y="2.5" width="15" height="19" rx="2.5" style="fill:var(--sk-icon-1)"/>
+    <circle cx="12" cy="10" r="3.8" style="fill:var(--sk-icon-2)"/>
+    <rect x="8" y="16" width="8" height="2" rx="1" style="fill:var(--sk-icon-3)"/>
+  </symbol>
+
+  <symbol id="i-bag" viewBox="0 0 24 24">
+    <path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5h-2V5h-3v1.5z" style="fill:var(--sk-icon-1)"/>
+    <rect x="3" y="6.5" width="18" height="14" rx="2.5" style="fill:var(--sk-icon-1)"/>
+    <rect x="3" y="11" width="18" height="2.4" style="fill:var(--sk-icon-2)"/>
+    <rect x="10.5" y="10" width="3" height="4.4" rx="1" style="fill:var(--sk-icon-3)"/>
+  </symbol>
+
+
   <symbol id="i-bell" viewBox="0 0 24 24">
     <path d="M12 2.5a6 6 0 0 0-6 6v3.2c0 .8-.3 1.6-.8 2.2L4 16a1 1 0 0 0 .8 1.6h14.4A1 1 0 0 0 20 16l-1.2-2.1a3.5 3.5 0 0 1-.8-2.2V8.5a6 6 0 0 0-6-6z" style="fill:var(--sk-icon-1)"/>
     <path d="M9.3 19.2a2.7 2.7 0 0 0 5.4 0z" style="fill:var(--sk-icon-2)"/>
@@ -208,10 +361,22 @@ export const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:no
 
 
   <symbol id="i-sync" viewBox="0 0 24 24">
-    <path d="M4.8 11.2A7.3 7.3 0 0 1 17.6 7.4" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--sk-icon-1)"/>
-    <path d="M18 3.6v4.2h-4.2" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--sk-icon-1)"/>
-    <path d="M19.2 12.8A7.3 7.3 0 0 1 6.4 16.6" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--sk-icon-2)"/>
-    <path d="M6 20.4v-4.2h4.2" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--sk-icon-2)"/>
+    <path d="M3.92 9.06A8.6 8.6 0 0 1 18.39 6.25L16.53 7.92A6.1 6.1 0 0 0 6.27 9.91z" style="fill:var(--sk-icon-1)"/>
+    <path d="M19.77 4.5 19.24 10.72 14.81 9.29z" style="fill:var(--sk-icon-3)"/>
+    <path d="M20.08 14.94A8.6 8.6 0 0 1 5.61 17.75L7.47 16.08A6.1 6.1 0 0 0 17.73 14.09z" style="fill:var(--sk-icon-1)"/>
+    <path d="M4.23 19.5 4.76 13.28 9.19 14.71z" style="fill:var(--sk-icon-3)"/>
+  </symbol>
+
+  <symbol id="i-folder-sync" viewBox="0 0 24 24">
+    <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2c.6 0 1.2.3 1.6.7l1.5 1.3h5.7A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" style="fill:var(--sk-icon-1)"/>
+    <rect x="3" y="10" width="18" height="10" rx="2.5" style="fill:var(--sk-icon-2)"/>
+    <circle cx="17.4" cy="16.6" r="5.8" style="fill:var(--sk-icon-3)"/>
+    <g transform="translate(17.4 16.6) scale(0.8) translate(-17.6 -16.6)">
+      <path d="M12.89 14.4A5.2 5.2 0 0 1 21.08 12.74L19.61 14.37A3 3 0 0 0 14.88 15.33z" style="fill:var(--sk-icon-1)"/>
+      <path d="M21.91 11.47 21.64 15.89 18.56 15.45z" style="fill:var(--sk-icon-1)"/>
+      <path d="M22.31 18.8A5.2 5.2 0 0 1 14.12 20.46L15.59 18.83A3 3 0 0 0 20.32 17.87z" style="fill:var(--sk-icon-1)"/>
+      <path d="M13.29 21.73 13.56 17.31 16.64 17.75z" style="fill:var(--sk-icon-1)"/>
+    </g>
   </symbol>
 
   <!-- Glyphs (single tone, stroke) -->
@@ -233,7 +398,11 @@ export const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:no
   <symbol id="i-check" viewBox="0 0 24 24">
     <path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--sk-icon-1)"/>
   </symbol>
-  <symbol id="i-close" viewBox="0 0 24 24">
+    <symbol id="i-stop" viewBox="0 0 24 24">
+    <rect x="5.5" y="5.5" width="13" height="13" rx="3" style="fill:var(--sk-icon-1)"/>
+  </symbol>
+
+<symbol id="i-close" viewBox="0 0 24 24">
     <path d="M6 6l12 12M18 6 6 18" fill="none" stroke-width="2.2" stroke-linecap="round" style="stroke:var(--sk-icon-1)"/>
   </symbol>
   <symbol id="i-menu" viewBox="0 0 24 24">

@@ -61,7 +61,7 @@ export const PRODUCTS: readonly Product[] = [
     home: "/productivity",
     icon: { light: iconSageLight, dark: iconSageDark },
     nav: [
-      { to: "/productivity", label: "Welcome", icon: "dashboard" },
+      { to: "/productivity", label: "Home", icon: "home" },
       // The Mail drive (hosts/*: slug "mail", drive app email-workspace)
       {
         to: "/d/mail",
