@@ -283,14 +283,6 @@ html:has(.sk-app.sk-shell) body {
   overflow-x: hidden; /* a floating menu must never scroll the sidebar sideways */
   overscroll-behavior: contain;
 }
-/* Sticky makes the sidebar its own stacking layer, painted under the main
-   column that follows it; while the product switch is open, the sidebar
-   rises so its popover (wider than the sidebar) sits above the page. */
-.sk-app.sk-shell > .sk-sidebar:has(.sk-product-switch.is-open),
-.sk-app .sk-drawer > .sk-sidebar:has(.sk-product-switch.is-open) {
-  z-index: var(--sk-z-overlay);
-  overflow: visible;
-}
 .sk-app .sk-topbar {
   position: sticky;
   top: 0;
@@ -317,23 +309,10 @@ html:has(.sk-app.sk-shell) body {
   }
 }
 /* The menu button: drawer on phones, sidebar rail on larger screens (the
-   rail follows the design system: icons only, footer hidden) */
+   rail follows the design system: icons only, the section headings as
+   dividers, the footer's icons kept) */
 .sk-app.sk-shell--rail > .sk-sidebar .sk-nav__item {
   gap: 0;
-}
-.sk-app.sk-shell--rail > .sk-sidebar .sk-nav__group hr {
-  width: 24px;
-  margin-inline: auto;
-}
-/* The product switch on the rail: symbol only (the design system hides the
-   wordmark and product line), so the chevron goes too; the popover still
-   opens from the symbol */
-.sk-app.sk-shell--rail > .sk-sidebar .sk-product-switch__chevron {
-  display: none;
-}
-.sk-app.sk-shell--rail > .sk-sidebar .sk-product-switch__btn {
-  margin: 0;
-  padding: var(--sk-space-1);
 }
 /* The drawer covers the viewport (the shell lives in a scrolling container)
    and sits above the sticky bars */
@@ -357,11 +336,11 @@ html:has(.sk-app.sk-shell) body {
     display: none;
   }
 }
-/* Sidebar footer: promo card above the user menu */
+/* Sidebar footer: Integrations and Settings, the promo card, the user menu
+   (the design system spaces them with margins) */
 .sk-app .sk-sidebar__footer {
   display: flex;
   flex-direction: column;
-  gap: var(--sk-space-4);
 }
 
 /* --------------------------------------------------------------------------
@@ -723,10 +702,6 @@ html:has(.sk-app.sk-shell) body {
 .sk-app .sk-sync-panel__list > li {
   margin: 0;
 }
-/* The top-bar copy of the user menu exists only once the sidebar is a drawer */
-.sk-app .sk-topbar__user {
-  display: none;
-}
 /* The shell's phone breakpoint is 1063px here, not the design system's 960:
    the sidebar (264px) must give way exactly where a three-pane workspace
    would otherwise drop under 800px of width, so narrowing a window moves
@@ -739,9 +714,6 @@ html:has(.sk-app.sk-shell) body {
   }
   .sk-app.sk-shell > .sk-sidebar {
     display: none;
-  }
-  .sk-app .sk-topbar__user {
-    display: inline-flex;
   }
   /* The rail is a desktop state, remembered per browser; in drawer mode the
      grid has one column, whatever the rail state says. */
@@ -874,9 +846,10 @@ html:has(.sk-app.sk-shell) body {
 .sk-app .sk-sidebar__footer {
   flex: none;
 }
-/* Brand + seven nav items + promo + sign-in need ~865px; below that the
-   promo goes rather than the nav scrolling behind it */
-@media (max-height: 870px) {
+/* Brand, Home, three open sections, the footer's two links, the promo and
+   the account need ~1050px; below that the promo goes rather than the nav
+   scrolling behind it */
+@media (max-height: 1050px) {
   .sk-app .sk-sidebar .sk-card--promo {
     display: none;
   }
@@ -1037,7 +1010,7 @@ html:has(.sk-app.sk-shell) body {
   }
 }
 /* The drawer's close button paints above the brand block beside it; the
-   product switch comes later in the DOM and would otherwise take the click. */
+   lockup's link comes later in the DOM and would otherwise take the click. */
 .sk-app .sk-drawer__close {
   z-index: 2;
 }
@@ -2675,10 +2648,14 @@ html { touch-action: manipulation; }
    Two classes on purpose: they outrank the Tailwind utilities the panel
    carries for Connect.
    -------------------------------------------------------------------------- */
-/* Like the sidebar: the section stays while the page scrolls; only its list scrolls */
+/* Like the sidebar: the section stays while the page scrolls; only its list
+   scrolls. On the top bar's layer: the bar is sticky above the content, and
+   the section, later in the DOM, must still cover what spills past the bar's
+   edge (the tab's lift shadow), as it does in the design system. */
 .sk-app.sk-shell > .sk-assistant {
   position: sticky;
   top: 0;
+  z-index: var(--sk-z-sticky);
   align-self: start;
   height: 100dvh;
   min-height: 0;
@@ -3052,33 +3029,3 @@ html { touch-action: manipulation; }
     font-size: 16px;
   }
 }
-
-
-/* --------------------------------------------------------------------------
-   Legacy: the product switch. The design system dropped it on 2026-11-08
-   (the add-ons are sections of one sidebar there); the app keeps it until the
-   sidebar restructure, so its rules live here for now. Delete with it.
-   -------------------------------------------------------------------------- */
-.sk-drawer .sk-product-switch { padding-right: 24px; }
-.sk-drawer .sk-product-switch__btn { max-width: 100%; }
-.sk-product-switch { position: relative; }
-.sk-product-switch__btn { display: inline-flex; align-items: center; gap: var(--sk-space-1); max-width: calc(100% + var(--sk-space-4)); min-width: 0; padding: var(--sk-space-1) var(--sk-space-2); margin: calc(-1 * var(--sk-space-1)) calc(-1 * var(--sk-space-2)); border: 0; border-radius: var(--sk-radius-sm); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.sk-product-switch__btn:hover { background: var(--sk-bg-subtle); }
-.sk-product-switch__btn .sk-lockup { pointer-events: none; flex: 0 1 auto; min-width: 0; max-width: 100%; }
-.sk-product-switch__btn .sk-lockup__tagline { overflow: hidden; text-overflow: ellipsis; }
-.sk-product-switch__chevron { width: 16px; height: 16px; flex: none; align-self: center; --sk-icon-1: var(--sk-text-muted); --sk-icon-2: var(--sk-text-muted); --sk-icon-3: var(--sk-text-muted); transition: transform var(--sk-duration-fast); }
-.sk-product-switch.is-open .sk-product-switch__chevron { transform: rotate(180deg); }
-.sk-product-switch__menu { position: absolute; z-index: 60; top: calc(100% + 10px); left: calc(-1 * var(--sk-space-2)); width: max(100%, 300px); max-width: 360px; padding: var(--sk-space-1); background: var(--sk-surface); border: 1px solid var(--sk-border); border-radius: var(--sk-radius-sm); box-shadow: var(--sk-shadow-md); display: none; }
-.sk-product-switch.is-open .sk-product-switch__menu { display: block; }
-.sk-product-switch__eyebrow { padding: var(--sk-space-2) var(--sk-space-3) var(--sk-space-1); margin: 0; }
-.sk-product-switch__menu .sk-selector--list .sk-selector__tile { border-bottom: 0; border-radius: var(--sk-radius-sm); padding: var(--sk-space-2) var(--sk-space-3); gap: var(--sk-space-3); }
-.sk-product-switch__menu .sk-selector--list .sk-selector__tile::after { display: none; }
-.sk-product-switch__menu .sk-selector__meta { white-space: normal; }
-.sk-product-switch__check { flex: none; visibility: hidden; --sk-icon-1: var(--sk-text-brand); --sk-icon-2: var(--sk-text-brand); --sk-icon-3: var(--sk-text-brand); }
-.sk-selector__tile.is-active .sk-product-switch__check { visibility: visible; }
-.sk-app-icon { width: 32px; height: 32px; flex: none; border-radius: 7px; overflow: hidden; display: block; }
-.sk-app-icon img { width: 100%; height: 100%; display: block; }
-.sk-app-icon .sk-logo-swap__light { display: var(--sk-show-light); }
-.sk-app-icon .sk-logo-swap__dark { display: var(--sk-show-dark); }
-.sk-sidebar:has(.sk-product-switch.is-open) { overflow: visible !important; }
-.sk-drawer > .sk-sidebar:has(.sk-product-switch.is-open) { overflow: visible; }

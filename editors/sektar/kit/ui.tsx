@@ -4,8 +4,9 @@
 // depends on Connect's Tailwind utilities — the ground for the component
 // library that the design-system refactor will absorb.
 import type {
-  CSSProperties,
   ButtonHTMLAttributes,
+  CSSProperties,
+  ElementType,
   InputHTMLAttributes,
   KeyboardEvent as ReactKeyboardEvent,
   ReactNode,
@@ -125,9 +126,11 @@ export function Sprite() {
 /* ------------------------------------------------------------------ brand */
 
 /**
- * The live brand lockup: symbol + wordmark from marks.svg, the product name as
- * real text (`--product`: single line, sized for app chrome). `h` is the
- * wordmark height, the lockup's only size knob.
+ * The live brand lockup: symbol + wordmark from marks.svg, with real text
+ * under the wordmark: the brand line (`app`: "Smarter every day", the
+ * sidebar's lockup) or a product name (`product`). `h` is the wordmark
+ * height, the lockup's only size knob. `as` takes an element or a component
+ * (a router Link); the rest of the props go to it.
  */
 export function Lockup({
   product,
@@ -137,16 +140,18 @@ export function Lockup({
   as: Tag = "span",
   ...rest
 }: {
+  /** The line under the wordmark */
   product?: string;
   h?: number;
-  variant?: "product" | "stacked" | "plain";
+  variant?: "app" | "product" | "stacked" | "plain";
   className?: string;
-  as?: "span" | "a" | "div";
+  as?: ElementType;
 } & Record<string, unknown>) {
   return (
     <Tag
       className={cx(
         "sk-lockup",
+        variant === "app" && "sk-lockup--app",
         variant === "product" && "sk-lockup--product",
         variant === "stacked" && "sk-lockup--stacked",
         !product && "sk-lockup--no-tagline",

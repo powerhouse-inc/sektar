@@ -74,7 +74,7 @@ export function UserMenu() {
               : "Sign in"}
         </button>
         {auth.error && (
-          <span className="sk-caption sk-text-danger sk-hide-mobile">
+          <span className="sk-caption sk-text-danger">
             {auth.error.message}
           </span>
         )}
@@ -103,7 +103,7 @@ export function UserMenu() {
         onClick={() => setOpen((o) => !o)}
       >
         <Avatar name={name} src={auth.avatarUrl} variant="sage" />
-        <span className="sk-user__text sk-hide-mobile">
+        <span className="sk-user__text">
           <span className="sk-user__name">{name}</span>
           <span className="sk-user__meta">{meta}</span>
         </span>

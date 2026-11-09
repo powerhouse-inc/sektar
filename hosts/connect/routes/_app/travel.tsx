@@ -9,14 +9,13 @@ import { useClosingFx } from "../../../../editors/sektar/kit/finance-index.js";
 import { useTripList, useTripPlaces, useTripYears, yearInBooks, type TripPlace, type TripRow, type TripYear } from "../../../../editors/sektar/kit/trip-index.js";
 import { dateRange, flag, modeOf, PHASE, purposeOf } from "../../../../editors/sektar/kit/trips.js";
 import { Alert, Badge, Bars, Button, Card, EmptyState, IconTile, Legend, ListItem, PageHeader, Segmented, Stat } from "../../../../editors/sektar/kit/ui.js";
-import { driveFor, PRODUCTS } from "../-shared/products.js";
+import { DRIVES, driveFor } from "../-shared/nav.js";
 
 export const Route = createFileRoute("/_app/travel")({
   head: () => ({ meta: [{ title: "Business Travel · Sektar" }] }),
   component: TravelOverview,
 });
 
-const product = PRODUCTS.find((p) => p.id === "travel")!;
 const NO_YEARS: TripYear[] = [];
 const NO_PLACES: TripPlace[] = [];
 
@@ -24,7 +23,7 @@ const NO_PLACES: TripPlace[] = [];
 function TravelOverview() {
   const drives = useDrives();
   const navigate = useNavigate();
-  const found = driveFor(drives, product);
+  const found = driveFor(drives, DRIVES.trips);
   const [year, setYear] = useState<number | "all">("all");
   const [now] = useState(() => Date.now());
   // Rows and per-year figures come from the trip index; a trip document is

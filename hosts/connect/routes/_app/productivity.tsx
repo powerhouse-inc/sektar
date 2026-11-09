@@ -1,14 +1,12 @@
 import { getPHStore, useDrives } from "@powerhousedao/reactor-browser";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { driveFor, PRODUCTS } from "../-shared/products.js";
+import { DRIVES, driveFor } from "../-shared/nav.js";
 
 export const Route = createFileRoute("/_app/productivity")({
   head: () => ({ meta: [{ title: "Home · Sektar" }] }),
   component: Home,
 });
-
-const product = PRODUCTS.find((p) => p.id === "productivity")!;
 
 /**
  * Home. A placeholder until it is designed: the assistant, which filled this
@@ -19,9 +17,9 @@ function Home() {
   const drives = useDrives();
   // The Workflows drive is the switchboard's (seeded by its workflows plugin,
   // bound to Workflow Studio); the host attaches it as a remote at boot.
-  const found = driveFor(drives, product);
+  const found = driveFor(drives, DRIVES.workflows);
   const ready =
-    found?.drive.header.meta?.preferredEditor === product.drive.editor;
+    found?.drive.header.meta?.preferredEditor === DRIVES.workflows.editor;
   useRetirePlaceholder(drives, ready);
 
   return (
@@ -53,7 +51,7 @@ function useRetirePlaceholder(
     if (!ready || done.current) return;
     const placeholder = drives?.find(
       (d) =>
-        d.header.id === product.drive.slug &&
+        d.header.id === DRIVES.workflows.slug &&
         !d.header.meta?.preferredEditor &&
         // only a legacy drive has a node list; a reactor-drive is never the placeholder
         Array.isArray(d.state.global.nodes) &&

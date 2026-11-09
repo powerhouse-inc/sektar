@@ -25,6 +25,7 @@ import {
   Button,
   cx,
   Icon,
+  Lockup,
   PromoCard,
   Skeleton,
   Sprite,
@@ -36,17 +37,16 @@ import {
   AssistantSection,
   NARROW,
 } from "./-shared/assistant-section.js";
-import { ProductSwitch } from "./-shared/product-switch.js";
 import {
+  ALL_ITEMS,
   driveFor,
-  navMatches,
-  PRODUCTS,
-  productFor,
-  rememberProduct,
-  rememberedProduct,
+  FOOTER,
+  HOME,
+  itemMatches,
+  pageTitle,
+  SECTIONS,
   type NavItem,
-  type Product,
-} from "./-shared/products.js";
+} from "./-shared/nav.js";
 import { SearchBar } from "./-shared/search-bar.js";
 import { SearchContext } from "./-shared/search.js";
 import { SyncStatus } from "./-shared/sync-status.js";
@@ -54,19 +54,19 @@ import { UserMenu } from "./-shared/user-menu.js";
 import { UserNamePrompt } from "./-shared/user-name-prompt.js";
 
 // Sektar replaces Connect's layout with the design system's app shell: the
-// sidebar (the product switch on the brand lockup, the product's work
-// surfaces, its drive, promo, the user), a top bar with the search, and the
-// content beside it. Under 1064px (264px of sidebar + 800px for a three-pane
-// workspace; app.css carries the same number) the
-// sidebar becomes a drawer behind the top bar's menu button, as in the design
-// system's phone dashboard. The assistant is the shell's third column, opened
+// sidebar (the brand lockup, Home, the add-ons as folding sections of one
+// navigation, then Integrations, Settings, the promo and the user in the
+// footer), a top bar with the search, and the content beside it. Under 1064px
+// (264px of sidebar + 800px for a three-pane workspace; app.css carries the
+// same number) the sidebar becomes a drawer behind the top bar's menu button,
+// as in the design system's phone dashboard. The assistant is the shell's third column, opened
 // by the speech bubble in the top bar (a page of its own on a phone). Core
 // routes (the drive at /d/sektar, settings) render inside the same shell.
 export const Route = createFileRoute("/_app")({
-  // The main page opens the default product (Productivity Center).
+  // The main page is Home.
   beforeLoad: ({ location }) => {
     if (location.pathname === "/" || location.pathname === "") {
-      throw redirect({ to: "/productivity" });
+      throw redirect({ to: HOME.to });
     }
   },
   component: Shell,
@@ -82,12 +82,7 @@ function useBindDriveApps() {
   const drives = useDrives();
   const tried = useRef(new Set<string>());
   useEffect(() => {
-    for (const item of PRODUCTS.flatMap((p) => [
-      ...p.nav,
-      ...(p.beforeDrive ?? []),
-      ...(p.afterDrive ?? []),
-      ...(p.linked ?? []),
-    ])) {
+    for (const item of ALL_ITEMS) {
       if (!item.app || !item.to.startsWith("/d/")) continue;
       const slug = item.to.slice(3);
       const drive = findDrive(drives, slug);
@@ -103,20 +98,6 @@ function useBindDriveApps() {
   }, [drives]);
 }
 
-function pageTitle(pathname: string, product: Product) {
-  const nav = [
-    ...product.nav,
-    ...(product.beforeDrive ?? []),
-    ...(product.afterDrive ?? []),
-    ...(product.linked ?? []),
-  ].find((n) => navMatches(pathname, n.to));
-  if (nav) return nav.label;
-  if (pathname.startsWith("/d/")) return product.drive.label;
-  if (pathname.startsWith("/settings")) return "Settings";
-  if (pathname.startsWith("/search")) return "Search";
-  return "Sektar";
-}
-
 function Shell() {
   // Connect wires the theme-change handler in its own skeleton/load screens,
   // which a custom shell replaces: register it here so the light/dark/auto
@@ -125,17 +106,29 @@ function Shell() {
   const [query, setQuery] = useState("");
   const search = useMemo(() => ({ query, setQuery }), [query]);
   const pathname = useRouterState({ select: (st) => st.location.pathname });
-  // The product follows the URL; shared pages keep the last one, which is
-  // remembered per browser so a reload lands in the same product.
-  const [lastProduct, setLastProduct] = useState(rememberedProduct);
-  const product = productFor(pathname, lastProduct);
-  useEffect(() => {
-    if (product.id === lastProduct) return;
-    setLastProduct(product.id);
-    rememberProduct(product.id);
-  }, [product.id, lastProduct]);
   const [drawer, setDrawer] = useState(false);
   useBindDriveApps();
+  // The sidebar's sections fold (design system: Sektar.nav); which ones are
+  // folded is remembered per browser, and shared by the sidebar and the drawer.
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(() => {
+    try {
+      const v: unknown = JSON.parse(localStorage.getItem(NAV_KEY) ?? "{}");
+      return v && typeof v === "object" ? (v as Record<string, boolean>) : {};
+    } catch {
+      return {};
+    }
+  });
+  const toggleSection = (id: string) => {
+    setCollapsed((c) => {
+      const next = { ...c, [id]: !c[id] };
+      try {
+        localStorage.setItem(NAV_KEY, JSON.stringify(next));
+      } catch {
+        // remembered only when storage is available
+      }
+      return next;
+    });
+  };
   // The assistant: one gateway for the shell (the section reads it, Settings ›
   // Assistant sets it up), and whether its section is open. Remembered per
   // browser on a desktop; a phone always starts with it closed.
@@ -229,10 +222,10 @@ function Shell() {
           )}
         >
           <Sprite />
-          <Sidebar product={product} />
+          <Sidebar collapsed={collapsed} onToggleSection={toggleSection} />
           <div className="sk-shell__main">
             <TopBar
-              title={pageTitle(pathname, product)}
+              title={pageTitle(pathname)}
               onMenu={toggleMenu}
               assistant={assistant}
               onAssistant={() => setAssistantOpen(!assistant)}
@@ -257,7 +250,8 @@ function Shell() {
               onClick={() => setDrawer(false)}
             />
             <Sidebar
-              product={product}
+              collapsed={collapsed}
+              onToggleSection={toggleSection}
               inDrawer
               onNavigate={() => setDrawer(false)}
             />
@@ -270,21 +264,36 @@ function Shell() {
   );
 }
 
+const NAV_KEY = "sk:nav";
+
 function Sidebar({
-  product,
+  collapsed,
+  onToggleSection,
   inDrawer,
   onNavigate,
 }: {
-  product: Product;
+  /** The folded sections, by id */
+  collapsed: Record<string, boolean>;
+  onToggleSection: (id: string) => void;
   inDrawer?: boolean;
   /** Drawer: any link (even the current page's) closes it */
   onNavigate?: () => void;
 }) {
-  // The product's drive by slug; by id when a store still holds two with
-  // that slug (see driveFor), by slug until the drives have loaded.
   const drives = useDrives();
-  const driveParam = driveFor(drives, product)?.param ?? product.drive.slug;
   const pathname = useRouterState({ select: (st) => st.location.pathname });
+  const link = (item: NavItem) => (
+    <NavLink
+      key={item.to}
+      item={item}
+      pathname={pathname}
+      drives={drives}
+      onNavigate={onNavigate}
+    />
+  );
+  // Two sidebars can be in the DOM (the grid's and the drawer's): their
+  // section ids must differ for aria-controls.
+  const idFor = (section: string) =>
+    `sk-nav-${section}${inDrawer ? "-drawer" : ""}`;
   return (
     <aside className="sk-sidebar" aria-label="Main">
       {inDrawer && (
@@ -297,118 +306,119 @@ function Sidebar({
           onClick={onNavigate}
         />
       )}
+      {/* The brand with its line, a link home (design system: the app lockup) */}
       <div className="sk-sidebar__brand">
-        <ProductSwitch product={product} onPick={onNavigate} />
+        <Lockup
+          as={Link}
+          to={HOME.to}
+          variant="app"
+          product="Smarter every day"
+          h={34}
+          aria-label="Sektar, smarter every day: Home"
+          onClick={onNavigate}
+        />
       </div>
 
       <ul className="sk-nav">
-        {product.nav.map((item) => (
-          <NavLink
-            key={item.to}
-            item={item}
-            pathname={pathname}
-            onNavigate={onNavigate}
-          />
-        ))}
-        <li className="sk-nav__group">
-          <hr className="sk-divider" style={{ margin: 0 }} />
-        </li>
-        {(product.beforeDrive ?? []).map((item) => (
-          <NavLink
-            key={item.to}
-            item={item}
-            pathname={pathname}
-            onNavigate={onNavigate}
-          />
-        ))}
-        {product.drive.inSidebar !== false && (
-        <li>
-          <Link
-            to="/d/$driveSlug/{-$nodeSlug}"
-            params={{ driveSlug: driveParam }}
-            className="sk-nav__item"
-            onClick={onNavigate}
-            activeProps={{
-              className: "sk-nav__item is-active",
-              "aria-current": "page",
-            }}
-          >
-            <Icon name="folder" />
-            <span className="sk-nav__label">{product.drive.label}</span>
-          </Link>
-        </li>
-        )}
-        {(product.afterDrive ?? []).map((item) => (
-          <NavLink
-            key={item.to}
-            item={item}
-            pathname={pathname}
-            onNavigate={onNavigate}
-          />
-        ))}
-        <li>
-          <Link
-            to="/settings"
-            className="sk-nav__item"
-            onClick={onNavigate}
-            activeProps={{
-              className: "sk-nav__item is-active",
-              "aria-current": "page",
-            }}
-          >
-            <Icon name="settings" />
-            <span className="sk-nav__label">Settings</span>
-          </Link>
-        </li>
+        {link(HOME)}
+        {SECTIONS.map((section) => {
+          const open = !collapsed[section.id];
+          return (
+            <li
+              key={section.id}
+              className={cx("sk-nav__section", !open && "is-collapsed")}
+            >
+              <button
+                type="button"
+                className="sk-nav__heading"
+                aria-expanded={open}
+                aria-controls={idFor(section.id)}
+                onClick={() => onToggleSection(section.id)}
+              >
+                {section.label}
+                <Icon name="chevron-down" className="sk-nav__chevron" />
+              </button>
+              <div className="sk-nav__list" id={idFor(section.id)}>
+                <ul className="sk-nav">{section.items.map(link)}</ul>
+              </div>
+            </li>
+          );
+        })}
       </ul>
 
       <div className="sk-sidebar__footer">
-        {product.id === "finance" && (
-          <PromoCard
-            art={{ light: bannerLight, dark: bannerDark }}
-            title="Connect a bank"
-            action={
-              <Link
-                to="/finops/transactions"
-                search={{ import: "1" }}
-                className="sk-btn sk-btn--primary sk-btn--sm"
-                onClick={onNavigate}
-              >
-                Import a feed
-              </Link>
-            }
-          >
-            Paste a statement and Sektar sorts and matches it.
-          </PromoCard>
-        )}
+        <ul className="sk-nav">{FOOTER.map(link)}</ul>
+        <PromoCard
+          art={{ light: bannerLight, dark: bannerDark }}
+          title="Connect a bank"
+          action={
+            <Link
+              to="/finops/transactions"
+              search={{ import: "1" }}
+              className="sk-btn sk-btn--primary sk-btn--sm"
+              onClick={onNavigate}
+            >
+              Import a feed
+            </Link>
+          }
+        >
+          Paste a statement and Sektar sorts and matches it.
+        </PromoCard>
         <UserMenu />
       </div>
     </aside>
   );
 }
 
-/** One sidebar entry: a route, active when the URL is that page. */
+/**
+ * One sidebar entry: a route, active when the URL is that page. An entry
+ * that opens one of DRIVES goes through the drive route with the drive as
+ * found in the reactor (by slug until the drives have loaded).
+ */
 function NavLink({
   item,
   pathname,
+  drives,
   onNavigate,
 }: {
   item: NavItem;
   pathname: string;
+  drives: ReturnType<typeof useDrives>;
   onNavigate?: () => void;
 }) {
-  const active = navMatches(pathname, item.to);
+  const active = itemMatches(pathname, item);
+  const className = active ? "sk-nav__item is-active" : "sk-nav__item";
+  const current = active ? "page" : undefined;
+  const body = (
+    <>
+      <Icon name={item.icon} />
+      <span className="sk-nav__label">{item.label}</span>
+    </>
+  );
   return (
     <li>
-      <Link
-        to={item.to}
-        className={active ? "sk-nav__item is-active" : "sk-nav__item"}
-        aria-current={active ? "page" : undefined}
-        onClick={onNavigate}
-      >
-        <Icon name={item.icon} />
-        <span className="sk-nav__label">{item.label}</span>
-      </Link>
+      {item.drive ? (
+        <Link
+          to="/d/$driveSlug/{-$nodeSlug}"
+          params={{
+            driveSlug: driveFor(drives, item.drive)?.param ?? item.drive.slug,
+          }}
+          className={className}
+          aria-current={current}
+          onClick={onNavigate}
+        >
+          {body}
+        </Link>
+      ) : (
+        <Link
+          to={item.to}
+          className={className}
+          aria-current={current}
+          onClick={onNavigate}
+        >
+          {body}
+        </Link>
+      )}
     </li>
   );
 }
@@ -466,11 +476,6 @@ function TopBar({
         >
           <Icon name="chat" />
         </button>
-        {/* The sidebar (and its footer) is a drawer on small screens, so the
-            sign-in / user chip surfaces here too. */}
-        <span className="sk-topbar__user">
-          <UserMenu />
-        </span>
       </div>
     </header>
   );
