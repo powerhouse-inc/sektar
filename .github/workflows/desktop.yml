@@ -116,6 +116,7 @@ jobs:
             hosts/desktop/**/release/bundle/nsis/*.exe
             hosts/desktop/**/release/bundle/deb/*.deb
             hosts/desktop/**/release/bundle/appimage/*.AppImage
+            hosts/desktop/**/release/bundle/release/*
           if-no-files-found: warn
 
   # Only once every platform has built and started: a release that lacks one
@@ -138,3 +139,4 @@ jobs:
             installers/**/*.exe
             installers/**/*.deb
             installers/**/*.AppImage
+            installers/**/bundle/release/*
