@@ -140,7 +140,7 @@ Nothing in `Dockerfile` or `docker-entrypoint.sh` names Sektar. A Powerhouse pro
 ```sh
 docker compose up -d postgres     # published on localhost:5434
 PH_SWITCHBOARD_DATABASE_URL=postgres://sektar:sektar@localhost:5434/sektar \
-  PH_WORKFLOWS_SECRETS_MASTER_KEY=<64 hex> FEATURE_UNIFORM_RUNNERS_ENABLED=1 \
+  PH_WORKFLOWS_SECRETS_MASTER_KEY=<64 hex> \
   ph run cli build && ph run cli serve
 ```
 

@@ -21,9 +21,7 @@ ARG NODE_VERSION=24
 FROM node:${NODE_VERSION}-bookworm-slim AS base
 ARG PNPM_VERSION=12.10.1
 RUN npm install -g pnpm@${PNPM_VERSION} && npm cache clean --force
-# Hosts and `ph run` exist under the uniform-runners flag only
-ENV FEATURE_UNIFORM_RUNNERS_ENABLED=1 \
-    CI=true
+ENV CI=true
 WORKDIR /app
 
 FROM base AS build

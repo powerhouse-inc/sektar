@@ -82,11 +82,7 @@ const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "sektar-smoke-"));
 function plainEnv() {
   const env = { ...process.env };
   for (const name of Object.keys(env)) {
-    if (
-      /^(PH_RUN_|PH_WIN_|PH_USER_DATA_DIR$|FEATURE_UNIFORM_RUNNERS_ENABLED$|NODE_ENV$|ADMINS$)/.test(
-        name,
-      )
-    ) {
+    if (/^(PH_RUN_|PH_WIN_|PH_USER_DATA_DIR$|NODE_ENV$|ADMINS$)/.test(name)) {
       delete env[name];
     }
   }
@@ -199,7 +195,6 @@ async function theStackRuns() {
     cwd: args.stack,
     env: {
       ...plainEnv(),
-      FEATURE_UNIFORM_RUNNERS_ENABLED: "1",
       PH_USER_DATA_DIR: path.join(scratch, "user"),
       PH_STOP_ON_STDIN: "1",
       NODE_ENV: "production",

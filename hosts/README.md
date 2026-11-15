@@ -133,7 +133,7 @@ MONOREPO="${POWERHOUSE_DIR:-../powerhouse}"
 rm -rf .ph/local-packages
 pnpm -C "$MONOREPO" pack:desktop-stack --pack-destination "$PWD/.ph/local-packages"
 # 2. build members, stage the stack, produce Sektar.app (+ .dmg) and launch it
-PH_DESKTOP_LOCAL_PACKAGES=.ph/local-packages FEATURE_UNIFORM_RUNNERS_ENABLED=true \
+PH_DESKTOP_LOCAL_PACKAGES=.ph/local-packages \
   npx ph-cli run desktop build
 open hosts/desktop/tauri-shell/target/release/bundle/macos/Sektar.app
 ```

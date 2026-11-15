@@ -30,9 +30,9 @@ const { chromium } = createRequire(
 )("@playwright/test");
 const { Wallet } = await import(
   pathToFileURL(
-    createRequire(path.join(workspace, "powerhouse/packages/desktop/package.json")).resolve(
-      "ethers",
-    ),
+    createRequire(
+      path.join(workspace, "powerhouse/packages/desktop/package.json"),
+    ).resolve("ethers"),
   ).href
 );
 
@@ -43,11 +43,16 @@ const SWITCHBOARD_PORT = 7540;
 const IDENTIFIER = "inc.powerhouse.desktop.sektar";
 const LOCAL_DATA = path.join(process.env.LOCALAPPDATA, IDENTIFIER);
 const PASSWORD = "correct horse battery";
-const OLD_DATA = path.join(process.env.APPDATA, `${IDENTIFIER}.bak-20261031`, ".ph");
+const OLD_DATA = path.join(
+  process.env.APPDATA,
+  `${IDENTIFIER}.bak-20261031`,
+  ".ph",
+);
 
 const installed = process.env.SEKTAR_EXE;
 const exe =
-  installed ?? path.join(project, "hosts/desktop/tauri-shell/target/debug/sektar.exe");
+  installed ??
+  path.join(project, "hosts/desktop/tauri-shell/target/debug/sektar.exe");
 const stagedStack = process.env.SEKTAR_STACK;
 const packaged = installed ?? stagedStack;
 const stackEnv = installed
@@ -55,13 +60,17 @@ const stackEnv = installed
   : {
       PH_RUN_PROJECT: stagedStack ?? project,
       PH_RUN_CLI: stagedStack
-        ? path.join(stagedStack, "node_modules/@powerhousedao/ph-run/dist/cli.mjs")
+        ? path.join(
+            stagedStack,
+            "node_modules/@powerhousedao/ph-run/dist/cli.mjs",
+          )
         : path.join(
-            fs.realpathSync(path.join(project, "node_modules/@powerhousedao/ph-cli")),
+            fs.realpathSync(
+              path.join(project, "node_modules/@powerhousedao/ph-cli"),
+            ),
             "dist/cli.mjs",
           ),
       PH_WIN_CONNECT_PORT: String(CONNECT_PORT),
-      FEATURE_UNIFORM_RUNNERS_ENABLED: "1",
     };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -89,7 +98,11 @@ async function until(check, what, timeoutMs = 60_000) {
 }
 
 function scratchRoot(name) {
-  const root = path.join(os.tmpdir(), "sektar-acceptance", `${name}-${Date.now()}`);
+  const root = path.join(
+    os.tmpdir(),
+    "sektar-acceptance",
+    `${name}-${Date.now()}`,
+  );
   fs.mkdirSync(root, { recursive: true });
   return root;
 }
@@ -130,8 +143,12 @@ const storesLeftBy = (folder) => [
 
 /** Workflow leases still in a stack's stores, once it has stopped. */
 async function workflowLeases(folder) {
-  const api = fs.realpathSync(path.join(project, "node_modules/@powerhousedao/reactor-api"));
-  const pglite = createRequire(path.join(api, "package.json")).resolve("@electric-sql/pglite");
+  const api = fs.realpathSync(
+    path.join(project, "node_modules/@powerhousedao/reactor-api"),
+  );
+  const pglite = createRequire(path.join(api, "package.json")).resolve(
+    "@electric-sql/pglite",
+  );
   const { PGlite } = await import(pathToFileURL(pglite).href);
   let tables = 0;
   let leases = 0;
@@ -144,7 +161,9 @@ async function workflowLeases(folder) {
     );
     for (const { schema } of rows) {
       tables++;
-      const count = await db.query(`select count(*)::int as n from "${schema}".workflow_singleton`);
+      const count = await db.query(
+        `select count(*)::int as n from "${schema}".workflow_singleton`,
+      );
       leases += count.rows[0].n;
     }
     await db.close();
@@ -178,7 +197,9 @@ async function launch(root, env = {}) {
   });
   const exited = new Promise((resolve) => app.once("exit", resolve));
   await until(() => isListening(DEBUG_PORT), "the window's debugging port");
-  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${DEBUG_PORT}`);
+  const browser = await chromium.connectOverCDP(
+    `http://127.0.0.1:${DEBUG_PORT}`,
+  );
   const page = await until(
     () => browser.contexts()[0]?.pages()[0],
     "the window's page",
@@ -217,7 +238,8 @@ const signInPage = (page) =>
 /** Connect is up, and past its sign-in gate: this is the app's own shell. */
 const connectIsOpen = async (page) => {
   await page.waitForURL(
-    (url) => url.port === String(CONNECT_PORT) && !url.pathname.includes("sign-in"),
+    (url) =>
+      url.port === String(CONNECT_PORT) && !url.pathname.includes("sign-in"),
     { timeout: 180_000 },
   );
   await page.waitForSelector(".sk-sidebar, .sk-shell", { timeout: 120_000 });
@@ -329,14 +351,21 @@ test("a local key: created, unlocked, and its identity is the admin", async () =
     assert.ok(!keystore.includes(wallet.privateKey.slice(2)));
 
     // Everything is in the identity's folder, and the root holds only the rest.
-    assert.deepEqual(fs.readdirSync(root).sort(), ["local", "local.key", "settings.json"]);
+    assert.deepEqual(fs.readdirSync(root).sort(), [
+      "local",
+      "local.key",
+      "settings.json",
+    ]);
     assert.ok(fs.existsSync(path.join(root, "local/.ph/reactor-storage")));
     assert.ok(fs.existsSync(path.join(root, "local/backups")));
 
     // Sign-in is enforced, and the AI gateway, which needs an admin, is on.
     assert.equal(await anonymousStatus(), 401);
     assert.doesNotMatch(logText(), /AI gateway is not mounted/);
-    assert.match(logText(), new RegExp(`ADMINS=${wallet.address.toLowerCase()}`));
+    assert.match(
+      logText(),
+      new RegExp(`ADMINS=${wallet.address.toLowerCase()}`),
+    );
     assert.match(logText(), /RENOWN_SOURCE=kept/);
     if (installed) assert.match(logText(), /NODE_ENV=production/);
     assert.doesNotMatch(logText(), /are refused until it is/);
@@ -382,7 +411,9 @@ test("replacing the local key keeps the folder, and the new key is the admin", a
     await connectIsOpen(app.page);
     const document = await makeDocument(app.page);
     await app.stop();
-    const oldKey = JSON.parse(fs.readFileSync(path.join(root, "local.key"), "utf8"));
+    const oldKey = JSON.parse(
+      fs.readFileSync(path.join(root, "local.key"), "utf8"),
+    );
 
     app = await launch(root);
     await signInPage(app.page);
@@ -393,7 +424,9 @@ test("replacing the local key keeps the folder, and the new key is the admin", a
     await app.page.click("#create");
     await connectIsOpen(app.page);
 
-    const newKey = JSON.parse(fs.readFileSync(path.join(root, "local.key"), "utf8"));
+    const newKey = JSON.parse(
+      fs.readFileSync(path.join(root, "local.key"), "utf8"),
+    );
     assert.notEqual(newKey.address, oldKey.address);
     assert.ok(await canOpen(app.page, document));
     assert.match(logText(), new RegExp(`ADMINS=0x${newKey.address}`));
@@ -412,7 +445,9 @@ test("Renown identities each get their own folder, and can be switched", async (
     await signInPage(app.page);
     await signInWithRenown(app.page, renown, first);
     await connectIsOpen(app.page);
-    assert.ok(fs.existsSync(path.join(root, address(first), ".ph/reactor-storage")));
+    assert.ok(
+      fs.existsSync(path.join(root, address(first), ".ph/reactor-storage")),
+    );
     assert.match(logText(), new RegExp(`ADMINS=${address(first)}`));
     assert.doesNotMatch(logText(), /RENOWN_SOURCE=kept/);
     const mine = await makeDocument(app.page);
@@ -430,7 +465,9 @@ test("Renown identities each get their own folder, and can be switched", async (
 
     await signInWithRenown(app.page, renown, second);
     await connectIsOpen(app.page);
-    assert.ok(fs.existsSync(path.join(root, address(second), ".ph/reactor-storage")));
+    assert.ok(
+      fs.existsSync(path.join(root, address(second), ".ph/reactor-storage")),
+    );
     assert.match(logText(), new RegExp(`ADMINS=${address(second)}`));
 
     // Neither identity can open the other's documents.
@@ -575,7 +612,10 @@ test("starting again right after being killed keeps the assistant", async () => 
     );
     // As a crash would, stores open and the lease still held.
     await app.stop();
-    assert.deepEqual(storesLeftBy(path.join(root, "local")), ["in production", "in production"]);
+    assert.deepEqual(storesLeftBy(path.join(root, "local")), [
+      "in production",
+      "in production",
+    ]);
 
     app = await launch(root);
     await signInPage(app.page);
@@ -616,7 +656,8 @@ test("quitting closes the stores, and says so meanwhile", async () => {
       new MutationObserver((changes) => {
         for (const { addedNodes } of changes) {
           for (const node of addedNodes) {
-            if (node.getAttribute?.("role") === "status") window.phShown(node.textContent);
+            if (node.getAttribute?.("role") === "status")
+              window.phShown(node.textContent);
           }
         }
       }).observe(document.body, { childList: true }),
@@ -649,7 +690,8 @@ test("if the app dies, the stack closes its own stores", async () => {
     await app.exited;
     await until(
       async () =>
-        !(await isListening(CONNECT_PORT)) && !(await isListening(SWITCHBOARD_PORT)),
+        !(await isListening(CONNECT_PORT)) &&
+        !(await isListening(SWITCHBOARD_PORT)),
       "the stack to stop by itself",
       30_000,
     );
@@ -664,160 +706,198 @@ test("if the app dies, the stack closes its own stores", async () => {
   }
 });
 
-test("the packaged app loads Sektar's own pieces and document models", { skip: !packaged }, async () => {
-  await clearWindow();
-  const root = scratchRoot("own-package");
-  writeSettings(root);
-  const app = await launch(root);
-  try {
-    await signInPage(app.page);
-    await createLocalKey(app.page);
-    await connectIsOpen(app.page);
-    await until(
-      () => logText().includes("Workflow runtime started"),
-      "the automations to start",
-    );
-    assert.doesNotMatch(logText(), /has no version in/);
-    assert.doesNotMatch(logText(), /no importable document-models entry/);
-    assert.doesNotMatch(logText(), /is not available; runs/);
-    assert.match(logText(), /Loaded \d+ piece\(s\) from package .*: .*distyra/);
+test(
+  "the packaged app loads Sektar's own pieces and document models",
+  { skip: !packaged },
+  async () => {
+    await clearWindow();
+    const root = scratchRoot("own-package");
+    writeSettings(root);
+    const app = await launch(root);
+    try {
+      await signInPage(app.page);
+      await createLocalKey(app.page);
+      await connectIsOpen(app.page);
+      await until(
+        () => logText().includes("Workflow runtime started"),
+        "the automations to start",
+      );
+      assert.doesNotMatch(logText(), /has no version in/);
+      assert.doesNotMatch(logText(), /no importable document-models entry/);
+      assert.doesNotMatch(logText(), /is not available; runs/);
+      assert.match(
+        logText(),
+        /Loaded \d+ piece\(s\) from package .*: .*distyra/,
+      );
 
-    // A store that can't find its worker script runs on the main thread, with
-    // only a warning, and a bundle moves that script.
-    assert.match(logText(), /reactor-storage: PGlite \(PG\d+\) in a worker thread/);
-    assert.match(logText(), /read-storage: PGlite \(PG\d+\) in a worker thread/);
-    assert.doesNotMatch(logText(), /PGlite runs in the main thread/);
+      // A store that can't find its worker script runs on the main thread, with
+      // only a warning, and a bundle moves that script.
+      assert.match(
+        logText(),
+        /reactor-storage: PGlite \(PG\d+\) in a worker thread/,
+      );
+      assert.match(
+        logText(),
+        /read-storage: PGlite \(PG\d+\) in a worker thread/,
+      );
+      assert.doesNotMatch(logText(), /PGlite runs in the main thread/);
 
-    // A piece runs in a process of its own, found by path.
-    const catalog = await asSignedIn(app.page, "{ workflowRuntime { pieceCatalog } }");
-    assert.equal(catalog.status, 200, JSON.stringify(catalog.errors));
-    const distyra = catalog.data.workflowRuntime.pieceCatalog.find((piece) =>
-      piece.name.includes("distyra"),
-    );
-    assert.ok(distyra, "Sektar's piece isn't in the catalog");
-    const actions = await asSignedIn(
-      app.page,
-      `query ($packageName: String!) { workflowRuntime { pieceActions(packageName: $packageName) } }`,
-      { packageName: distyra.name },
-    );
-    const [action] = actions.data.workflowRuntime.pieceActions.actions;
-    assert.ok(action?.name, "the piece has no actions");
-    const { data, errors } = await asSignedIn(
-      app.page,
-      `query ($block: BlockInput!) { workflowRuntime { blockDescriptor(block: $block) } }`,
-      {
-        block: {
-          pieceName: distyra.name,
-          pieceVersion: distyra.version,
-          name: action.name,
-          kind: "action",
+      // A piece runs in a process of its own, found by path.
+      const catalog = await asSignedIn(
+        app.page,
+        "{ workflowRuntime { pieceCatalog } }",
+      );
+      assert.equal(catalog.status, 200, JSON.stringify(catalog.errors));
+      const distyra = catalog.data.workflowRuntime.pieceCatalog.find((piece) =>
+        piece.name.includes("distyra"),
+      );
+      assert.ok(distyra, "Sektar's piece isn't in the catalog");
+      const actions = await asSignedIn(
+        app.page,
+        `query ($packageName: String!) { workflowRuntime { pieceActions(packageName: $packageName) } }`,
+        { packageName: distyra.name },
+      );
+      const [action] = actions.data.workflowRuntime.pieceActions.actions;
+      assert.ok(action?.name, "the piece has no actions");
+      const { data, errors } = await asSignedIn(
+        app.page,
+        `query ($block: BlockInput!) { workflowRuntime { blockDescriptor(block: $block) } }`,
+        {
+          block: {
+            pieceName: distyra.name,
+            pieceVersion: distyra.version,
+            name: action.name,
+            kind: "action",
+          },
         },
-      },
-    );
-    assert.equal(errors, undefined, JSON.stringify(errors));
-    assert.ok(data.workflowRuntime.blockDescriptor, "the piece's worker described nothing");
+      );
+      assert.equal(errors, undefined, JSON.stringify(errors));
+      assert.ok(
+        data.workflowRuntime.blockDescriptor,
+        "the piece's worker described nothing",
+      );
 
-    // Links to attachments are signed. Without a secret this says 503.
-    const target = await fetch(
-      `http://127.0.0.1:${SWITCHBOARD_PORT}/attachments/${"0".repeat(64)}/download-target`,
-    );
-    assert.notEqual(target.status, 503);
-  } finally {
-    await app.stop();
-  }
-});
+      // Links to attachments are signed. Without a secret this says 503.
+      const target = await fetch(
+        `http://127.0.0.1:${SWITCHBOARD_PORT}/attachments/${"0".repeat(64)}/download-target`,
+      );
+      assert.notEqual(target.status, 503);
+    } finally {
+      await app.stop();
+    }
+  },
+);
 
 // A published add-on, from before a host's build left out what only a browser runs.
 const ADD_ON = "@acaldas/todo-list-test";
 const REGISTRY = "https://registry.dev.vetra.io";
 const registryAnswers = async () => {
   try {
-    return (await fetch(`${REGISTRY}/packages`, { signal: AbortSignal.timeout(8_000) })).ok;
+    return (
+      await fetch(`${REGISTRY}/packages`, {
+        signal: AbortSignal.timeout(8_000),
+      })
+    ).ok;
   } catch {
     return false;
   }
 };
 
-test("an add-on installs from the registry and its documents open", { skip: !packaged }, async (t) => {
-  if (!(await registryAnswers())) return t.skip("the registry isn't answering");
-  await clearWindow();
-  const root = scratchRoot("add-on");
-  writeSettings(root);
-  const app = await launch(root);
-  try {
-    await signInPage(app.page);
-    await createLocalKey(app.page);
-    await connectIsOpen(app.page);
-    const { data, errors } = await asSignedIn(
-      app.page,
-      `mutation ($name: String!) {
+test(
+  "an add-on installs from the registry and its documents open",
+  { skip: !packaged },
+  async (t) => {
+    if (!(await registryAnswers()))
+      return t.skip("the registry isn't answering");
+    await clearWindow();
+    const root = scratchRoot("add-on");
+    writeSettings(root);
+    const app = await launch(root);
+    try {
+      await signInPage(app.page);
+      await createLocalKey(app.page);
+      await connectIsOpen(app.page);
+      const { data, errors } = await asSignedIn(
+        app.page,
+        `mutation ($name: String!) {
         Packages { installPackage(name: $name) {
           documentModelsLoaded
           package { name documentTypes }
         } }
       }`,
-      { name: ADD_ON },
-    );
-    assert.equal(errors, undefined, JSON.stringify(errors));
-    const installed = data.Packages.installPackage;
-    assert.equal(installed.package.name, ADD_ON);
-    assert.ok(installed.documentModelsLoaded > 0, JSON.stringify(installed));
-    assert.ok(installed.package.documentTypes.includes("acaldas/todo-list"));
+        { name: ADD_ON },
+      );
+      assert.equal(errors, undefined, JSON.stringify(errors));
+      const installed = data.Packages.installPackage;
+      assert.equal(installed.package.name, ADD_ON);
+      assert.ok(installed.documentModelsLoaded > 0, JSON.stringify(installed));
+      assert.ok(installed.package.documentTypes.includes("acaldas/todo-list"));
 
-    // Its model runs on the same document-model as everything else.
-    const created = await asSignedIn(
-      app.page,
-      `mutation { createEmptyDocument(documentType: "acaldas/todo-list") { id documentType } }`,
-    );
-    assert.equal(created.errors, undefined, JSON.stringify(created.errors));
-    assert.equal(created.data.createEmptyDocument.documentType, "acaldas/todo-list");
-  } finally {
-    await app.stop();
-  }
-});
+      // Its model runs on the same document-model as everything else.
+      const created = await asSignedIn(
+        app.page,
+        `mutation { createEmptyDocument(documentType: "acaldas/todo-list") { id documentType } }`,
+      );
+      assert.equal(created.errors, undefined, JSON.stringify(created.errors));
+      assert.equal(
+        created.data.createEmptyDocument.documentType,
+        "acaldas/todo-list",
+      );
+    } finally {
+      await app.stop();
+    }
+  },
+);
 
 // Only on a build with a demo key, and it asks the real OpenRouter whether the
 // key is good, which spends nothing.
 const hasDemoKey =
-  Boolean(installed) && fs.existsSync(path.join(path.dirname(installed ?? ""), "stack/ai"));
+  Boolean(installed) &&
+  fs.existsSync(path.join(path.dirname(installed ?? ""), "stack/ai"));
 
-test("an admin can use the demo key, and choose auto-approve", { skip: !hasDemoKey }, async () => {
-  await clearWindow();
-  const root = scratchRoot("demo-key");
-  writeSettings(root);
-  const app = await launch(root);
-  const checkbox = '.sk-assistant__key input[type="checkbox"]';
-  try {
-    await signInPage(app.page);
-    await createLocalKey(app.page);
-    await connectIsOpen(app.page);
+test(
+  "an admin can use the demo key, and choose auto-approve",
+  { skip: !hasDemoKey },
+  async () => {
+    await clearWindow();
+    const root = scratchRoot("demo-key");
+    writeSettings(root);
+    const app = await launch(root);
+    const checkbox = '.sk-assistant__key input[type="checkbox"]';
+    try {
+      await signInPage(app.page);
+      await createLocalKey(app.page);
+      await connectIsOpen(app.page);
 
-    // A new identity is asked its name first.
-    const name = '.sk-name-dialog input[name="user-name"]';
-    await app.page.fill(name, "Tester", { timeout: 60_000 });
-    await app.page.press(name, "Enter");
+      // A new identity is asked its name first.
+      const name = '.sk-name-dialog input[name="user-name"]';
+      await app.page.fill(name, "Tester", { timeout: 60_000 });
+      await app.page.press(name, "Enter");
 
-    await app.page.getByRole("button", { name: "Use the key included with your Sektar" }).click({ timeout: 60_000 });
-    await app.page.waitForSelector(checkbox, { timeout: 30_000 });
-    assert.doesNotMatch(await app.page.content(), /sk-or-v1-[a-z0-9]{20,}/);
-    await app.page.waitForFunction(() =>
-      document.body.textContent.includes("asks you first"),
-    );
+      await app.page
+        .getByRole("button", { name: "Use the key included with your Sektar" })
+        .click({ timeout: 60_000 });
+      await app.page.waitForSelector(checkbox, { timeout: 30_000 });
+      assert.doesNotMatch(await app.page.content(), /sk-or-v1-[a-z0-9]{20,}/);
+      await app.page.waitForFunction(() =>
+        document.body.textContent.includes("asks you first"),
+      );
 
-    await app.page.check(checkbox);
-    await app.page.waitForFunction(() =>
-      document.body.textContent.includes("made without asking"),
-    );
+      await app.page.check(checkbox);
+      await app.page.waitForFunction(() =>
+        document.body.textContent.includes("made without asking"),
+      );
 
-    // It lasts, as the page has only this identity's choice to go on.
-    await app.page.reload();
-    await connectIsOpen(app.page);
-    await app.page.waitForSelector(checkbox, { timeout: 60_000 });
-    assert.equal(await app.page.isChecked(checkbox), true);
-  } finally {
-    await app.stop();
-  }
-});
+      // It lasts, as the page has only this identity's choice to go on.
+      await app.page.reload();
+      await connectIsOpen(app.page);
+      await app.page.waitForSelector(checkbox, { timeout: 60_000 });
+      assert.equal(await app.page.isChecked(checkbox), true);
+    } finally {
+      await app.stop();
+    }
+  },
+);
 
 test("each account to connect opens at its own category", async () => {
   await clearWindow();
@@ -841,7 +921,9 @@ test("each account to connect opens at its own category", async () => {
       await app.page.goto(`http://127.0.0.1:${CONNECT_PORT}/productivity`);
       await app.page.waitForSelector(entries, { timeout: 60_000 });
       await app.page.locator(entries, { hasText: entry }).first().click();
-      await app.page.getByRole("heading", { name: title }).waitFor({ timeout: 30_000 });
+      await app.page
+        .getByRole("heading", { name: title })
+        .waitFor({ timeout: 30_000 });
     }
   } finally {
     await app.stop();
@@ -883,7 +965,10 @@ test("a broken settings.json stops the start, and says why", async () => {
   const app = await launch(root);
   try {
     await signInPage(app.page);
-    assert.match(await app.page.textContent("#sign-in h1"), /settings\.json can't be read/);
+    assert.match(
+      await app.page.textContent("#sign-in h1"),
+      /settings\.json can't be read/,
+    );
     assert.equal(await isListening(SWITCHBOARD_PORT), false);
   } finally {
     await app.stop();
@@ -903,7 +988,8 @@ test("telemetry stays on this computer, and diagnostics can be turned off", asyn
     assert.match(logText(), /PH_TELEMETRY=on/);
     const diagnostics = path.join(root, "local/.ph/telemetry");
     await until(
-      () => fs.existsSync(diagnostics) && fs.readdirSync(diagnostics).length > 0,
+      () =>
+        fs.existsSync(diagnostics) && fs.readdirSync(diagnostics).length > 0,
       "diagnostics in the identity's folder",
       90_000,
     );
@@ -936,7 +1022,10 @@ test("Connect and the switchboard both use the chosen Renown", async () => {
     await app.page.reload();
     await connectIsOpen(app.page);
     await until(
-      () => renown.requests.some((r) => r.origin === `http://127.0.0.1:${CONNECT_PORT}`),
+      () =>
+        renown.requests.some(
+          (r) => r.origin === `http://127.0.0.1:${CONNECT_PORT}`,
+        ),
       "Connect to ask the chosen Renown",
     );
     assert.equal(await anonymousStatus(), 401);
@@ -1027,7 +1116,9 @@ test("documents from before sign-in are offered, and move only on a yes", async 
     await app.page.waitForSelector("#adopt", { timeout: 60_000 });
     await app.page.click("#adopt");
     await connectIsOpen(app.page);
-    assert.ok(fs.existsSync(path.join(root, address(second), ".ph/.keypair.json")));
+    assert.ok(
+      fs.existsSync(path.join(root, address(second), ".ph/.keypair.json")),
+    );
     assert.ok(!fs.existsSync(path.join(root, ".ph")));
     assert.ok(!fs.existsSync(path.join(root, "pglite")));
   } finally {
@@ -1035,6 +1126,10 @@ test("documents from before sign-in are offered, and move only on a yes", async 
   }
 });
 
-test("nothing anyone did is left in the app's own folder", { skip: !installed }, () => {
-  assert.deepEqual(appFiles(), appFilesAtStart);
-});
+test(
+  "nothing anyone did is left in the app's own folder",
+  { skip: !installed },
+  () => {
+    assert.deepEqual(appFiles(), appFilesAtStart);
+  },
+);

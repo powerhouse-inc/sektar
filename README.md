@@ -84,7 +84,7 @@ in the lockfile: after editing `.pnpmfile.cjs`, run
 ```sh
 pnpm install                                      # see "Local monorepo link"
 pnpm build                                        # dist/ — the reactor loads the models from here
-FEATURE_UNIFORM_RUNNERS_ENABLED=true ph run connect dev   # http://localhost:6540
+ph run connect dev   # http://localhost:6540
 ```
 
 Desktop (needs Rust + the Tauri CLI). `hosts/desktop/app.json` names the
@@ -94,7 +94,7 @@ regenerates `tauri-shell/ui/index.html` from it on each run:
 
 ```sh
 ph run connect build && pnpm build                # connect build empties dist/, so build the package after it
-FEATURE_UNIFORM_RUNNERS_ENABLED=true ph run desktop dev
+ph run desktop dev
 ```
 
 Assistant (OpenAI-compatible chat API on :4910 — `assistant.port` in
@@ -105,8 +105,8 @@ documents ("which invoices are overdue?" names them with amounts). Writes stay
 with people: it names the operation it would apply.
 
 ```sh
-FEATURE_UNIFORM_RUNNERS_ENABLED=true ph run switchboard
-OPENROUTER_API_KEY=sk-or-… FEATURE_UNIFORM_RUNNERS_ENABLED=true ph run assistant
+ph run switchboard
+OPENROUTER_API_KEY=sk-or-… ph run assistant
 ```
 
 Checks: `pnpm tsc`, `pnpm lint`, `pnpm test:coverage` (reducers ≥ 95 % branches).
