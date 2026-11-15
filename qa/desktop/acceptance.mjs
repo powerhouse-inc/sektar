@@ -39,6 +39,8 @@ const { Wallet } = await import(
 const RENOWN_PORT = 4977;
 const DEBUG_PORT = 9222;
 const CONNECT_PORT = 6540;
+// Where the assistant's key, and the accounts still to connect, are set up.
+const ASSISTANT_SETTINGS = `http://127.0.0.1:${CONNECT_PORT}/settings/assistant`;
 const SWITCHBOARD_PORT = 7540;
 const IDENTIFIER = "inc.powerhouse.desktop.sektar";
 const LOCAL_DATA = path.join(process.env.LOCALAPPDATA, IDENTIFIER);
@@ -625,7 +627,8 @@ test("starting again right after being killed keeps the assistant", async () => 
     await connectIsOpen(app.page);
     assert.doesNotMatch(logText(), /another live process/);
 
-    // An admin with no key yet is asked for one, and nobody has to refresh.
+    // An admin with no key yet is asked for one, in Settings › Assistant.
+    await app.page.goto(ASSISTANT_SETTINGS);
     await app.page.waitForSelector(".sk-assistant__key", { timeout: 60_000 });
     assert.doesNotMatch(
       await app.page.textContent("body"),
@@ -874,6 +877,7 @@ test(
       await app.page.fill(name, "Tester", { timeout: 60_000 });
       await app.page.press(name, "Enter");
 
+      await app.page.goto(ASSISTANT_SETTINGS);
       await app.page
         .getByRole("button", { name: "Use the key included with your Sektar" })
         .click({ timeout: 60_000 });
@@ -890,7 +894,6 @@ test(
 
       // It lasts, as the page has only this identity's choice to go on.
       await app.page.reload();
-      await connectIsOpen(app.page);
       await app.page.waitForSelector(checkbox, { timeout: 60_000 });
       assert.equal(await app.page.isChecked(checkbox), true);
     } finally {
@@ -904,7 +907,7 @@ test("each account to connect opens at its own category", async () => {
   const root = scratchRoot("categories");
   writeSettings(root);
   const app = await launch(root);
-  const entries = ".sk-assistant-side__kinds li";
+  const entries = ".sk-assistant-settings__kinds li";
   try {
     await signInPage(app.page);
     await createLocalKey(app.page);
@@ -918,7 +921,7 @@ test("each account to connect opens at its own category", async () => {
       ["Calendar", "Connect your calendar"],
       ["Bank transactions", "Connect your bank transactions"],
     ]) {
-      await app.page.goto(`http://127.0.0.1:${CONNECT_PORT}/productivity`);
+      await app.page.goto(ASSISTANT_SETTINGS);
       await app.page.waitForSelector(entries, { timeout: 60_000 });
       await app.page.locator(entries, { hasText: entry }).first().click();
       await app.page
