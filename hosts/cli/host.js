@@ -18,22 +18,12 @@
 // Deployment settings come from the environment: PH_SWITCHBOARD_DATABASE_URL
 // names the database (below), and the switchboard reads auth, the workflow
 // secrets key and the rest from it as well (README.md lists them).
-//
-// A $map over the switchboard's outputs is avoided below: `ph run cli build`
-// (6.2.3-dev.80) maps Connect's drive declarations before any output exists.
 import connect from "../connect/host.js";
 import switchboardHost from "../switchboard/host.js";
 import { outputs as switchboard } from "../switchboard/outputs.js";
 
 /** Plugins that do not belong in production (see above). */
 const NOT_IN_PRODUCTION = new Set(["@powerhousedao/portle/switchboard"]);
-
-/** The drives the switchboard reports (hosts/switchboard/outputs.js). */
-const SERVED_DRIVES = /** @type {Exclude<keyof typeof switchboard.drives, "$item">[]} */ (
-  Object.keys(switchboard.drives)
-    .filter((key) => key !== "$item")
-    .sort()
-);
 
 /** The cli host's own switchboard plugin, resolved from the project root. */
 const OAUTH_RELAY = "./hosts/cli/oauth-relay.js";
@@ -116,13 +106,16 @@ export default {
         },
         // Every drive the switchboard member serves (its declared ones and
         // the ones its plugins create, workflows), by the URL it reports, in
-        // key-sorted order. A list of output tokens rather than a $map over
-        // the switchboard's outputs: `ph run cli build` (6.2.3-dev.80) maps
-        // the declarations before any output exists, and fails on a $map.
-        drives: SERVED_DRIVES.map((slug) => ({
-          slug,
-          remote: { url: switchboard.drives[slug].url },
-        })),
+        // key-sorted order.
+        drives: {
+          $map: {
+            over: { $output: { host: "switchboard", path: ["drives"] } },
+            to: {
+              slug: { $key: true },
+              remote: { url: switchboard.drives.$item.url },
+            },
+          },
+        },
       },
     },
   },

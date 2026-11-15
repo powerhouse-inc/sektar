@@ -172,6 +172,5 @@ holder as `ADMINS`. Main pushes do not build it.
 
 ## Known issues (2026-10-29, monorepo 6.2.3-dev.81)
 
-- **`ph run cli build` fails on a `$map` over the switchboard's outputs** (seen on 6.2.3-dev.80). `host.js` lists Connect's drives as output tokens instead.
 - **Size:** the image is ~2.8 GB, almost all of it `node_modules` (the runtime keeps the full install because `ph-cli` and Connect's server are dev tools). Slimming it is a follow-up.
 - **The Gmail add-on** comes from npm at run time. A hand-edited copy of it adds rate-limit retries on the developer machine, but that copy is not part of the image.

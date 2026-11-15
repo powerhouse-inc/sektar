@@ -18,13 +18,6 @@ import switchboard from "../switchboard/host.js";
 import connect from "../connect/host.js";
 import { outputs as server } from "../switchboard/outputs.js";
 
-/** The drives the switchboard reports (hosts/switchboard/outputs.js). */
-const SERVED_DRIVES = /** @type {Exclude<keyof typeof server.drives, "$item">[]} */ (
-  Object.keys(server.drives)
-    .filter((key) => key !== "$item")
-    .sort()
-);
-
 /** @satisfies {PHHost} */
 export default {
   name: "desktop",
@@ -96,10 +89,16 @@ export default {
             remote: { url: server.drives.sektar.url },
           },
         },
-        drives: SERVED_DRIVES.map((slug) => ({
-          slug,
-          remote: { url: server.drives[slug].url },
-        })),
+        // Every drive the switchboard member serves, by the URL it reports.
+        drives: {
+          $map: {
+            over: { $output: { host: "switchboard", path: ["drives"] } },
+            to: {
+              slug: { $key: true },
+              remote: { url: server.drives.$item.url },
+            },
+          },
+        },
       },
     },
     "desktop-switchboard": {
