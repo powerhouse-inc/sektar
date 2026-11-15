@@ -853,10 +853,21 @@ test(
 );
 
 // Only on a build with a demo key, and it asks the real OpenRouter whether the
-// key is good, which spends nothing.
-const hasDemoKey =
-  Boolean(installed) &&
-  fs.existsSync(path.join(path.dirname(installed ?? ""), "stack/ai"));
+// key is good, which spends nothing. The staged config says whether the build
+// has one: a key file alone may be left from an earlier build.
+const stagedDemoKey = () => {
+  const stack = path.join(path.dirname(installed ?? ""), "stack");
+  try {
+    const config = JSON.parse(
+      fs.readFileSync(path.join(stack, "powerhouse.config.json"), "utf8"),
+    );
+    const file = config.ai?.demoKeyFile;
+    return typeof file === "string" && fs.existsSync(path.join(stack, file));
+  } catch {
+    return false;
+  }
+};
+const hasDemoKey = Boolean(installed) && stagedDemoKey();
 
 test(
   "an admin can use the demo key, and choose auto-approve",
