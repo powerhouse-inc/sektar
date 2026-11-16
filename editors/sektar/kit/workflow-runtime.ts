@@ -5,10 +5,10 @@
 import {
   DriveCollectionId,
   type GqlRequestChannel,
+  parseDriveUrl,
 } from "@powerhousedao/reactor";
 import {
   DEFAULT_SWITCHBOARD_URL,
-  parseDriveUrl,
   subgraphUrlFromGraphqlUrl,
   useDefaultDrivesUrl,
   useSelectedDriveSafe,
