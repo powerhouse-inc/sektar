@@ -10,7 +10,6 @@
   "reactor": {
     "port": 7540
   },
-  "packages": [],
   "packageRegistryUrl": "https://registry.dev.vetra.io",
   "connect": {
     "branding": {
@@ -25,8 +24,7 @@
     "app": {
       "logLevel": "info",
       "basePath": "/",
-      "offline": true,
-      "studioMode": false
+      "offline": true
     },
     "ai": {
       "assistantEnabled": false
@@ -52,21 +50,6 @@
       "clientId": "",
       "trackUiEvents": true,
       "trackOperations": true
-    },
-    "instance": {
-      "namespace": null,
-      "reactorWorker": false,
-      "multiReactor": false
-    },
-    "reactor": {
-      "featureFlags": {
-        "documentDecisions": false,
-        "authEnforcement": false,
-        "authGroups": false,
-        "authConditions": false
-      },
-      "createSignaturePolicy": "v2-required",
-      "unsupportedStoredDocuments": "refuse"
     },
     "pwa": {
       "manifest": {

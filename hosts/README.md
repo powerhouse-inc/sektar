@@ -34,7 +34,7 @@ switchboard serves (`slug: { $key: true }`, `url: switchboard.drives.$item.url`)
 `npm run tsc` type-checks them (`tsc -p hosts`).
 
 Scaffolded hosts: `connect` (studio dev server), `switchboard` (API/reactor
-server), `vetra` (compound: both, dev mode — what `ph vetra` runs),
+server), `vetra` (compound: both, dev mode — what `ph run vetra` runs),
 `desktop` (production switchboard + built Connect on the generic compound),
 `assistant` (headless agent API on the project switchboard) and `cli`
 (switchboard + Connect together, Connect as a remote client).
