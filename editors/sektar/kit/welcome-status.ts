@@ -1,14 +1,4 @@
-/**
- * What the welcome page's sidebar shows, kept free of React so it can be
- * tested on its own: which of the accounts Sektar works from are still to be
- * connected, and which backfills are not finished. Both read the integration
- * index (kit/integration-index), never the documents.
- *
- * `undefined` means the index has not answered: still loading, or the read
- * failed and is being retried. Nothing is known then, so nothing is reported
- * as missing.
- */
-import type { IntegrationKind, IntegrationState } from "document-models/integration";
+import type { IntegrationKind, IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import type { QueueListRow } from "../../../processors/integration-index/index.js";
 import { sortQueues, statusOf } from "../../backfills/lib.js";
 

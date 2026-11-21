@@ -10,18 +10,8 @@ import {
 } from "@powerhousedao/reactor-browser";
 import type { DocumentDriveDocument } from "@powerhousedao/shared/document-drive";
 import { generateId } from "document-model";
-import {
-  actions,
-  tripTotals,
-  type TripAction,
-  type TripDocument,
-  type TripExtraKind,
-  type TripMealKind,
-  type TripPurposeKind,
-  type TripState,
-  type TripStatus,
-  type TripTransportMode,
-} from "document-models/trip";
+import { actions, tripTotals, type TripAction, type TripDocument } from "../../../document-models/trip/compat/v1/index.js";
+import { type TripExtraKind, type TripMealKind, type TripPurposeKind, type TripState, type TripStatus, type TripTransportMode } from "../../../document-models/trip/compat/v1/schema.js";
 import type { BadgeTone } from "./format.js";
 import type { IconName } from "./ui.js";
 

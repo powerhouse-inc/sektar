@@ -1,5 +1,5 @@
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import { useSelectedExpenseReportDocument } from "document-models/expense-report";
+import { useSelectedExpenseReportDocument } from "../../document-models/expense-report/compat/v1/index.js";
 import { ExpenseDetail } from "../sektar/components/ExpenseDetail.js";
 import { Sprite } from "../sektar/kit/ui.js";
 

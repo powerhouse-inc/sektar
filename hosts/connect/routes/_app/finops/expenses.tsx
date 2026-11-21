@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  useExpenseReportDocumentById,
-  type ExpenseStatus,
-} from "document-models/expense-report";
+import { useExpenseReportDocumentById } from "../../../../../document-models/expense-report/compat/v1/index.js";
+import { type ExpenseStatus } from "../../../../../document-models/expense-report/compat/v1/schema.js";
 import { useEffect, useRef, useState } from "react";
 import {
   ExpenseDetail,

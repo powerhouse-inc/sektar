@@ -7,11 +7,8 @@ import {
   useAttachmentPreview,
   useAttachments,
 } from "@powerhousedao/reactor-browser";
-import type {
-  EmailAttachment,
-  EmailDocument,
-  Mailbox,
-} from "document-models/email";
+import type { EmailAttachment, Mailbox } from "../../../document-models/email/compat/v1/schema.js";
+import type { EmailDocument } from "../../../document-models/email/compat/v1/index.js";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fmtDate } from "../kit/format.js";
 import {

@@ -1,11 +1,8 @@
 // One expense claim: items, totals, the approval trail and the actions for
 // the current status. Shared by the expenses board and the document editor.
-import type {
-  ExpenseReportDocument,
-  ExpenseStatus,
-  PaidWith,
-} from "document-models/expense-report";
-import type { TransactionCategory } from "document-models/bank-account";
+import type { ExpenseReportDocument } from "../../../document-models/expense-report/compat/v1/index.js";
+import type { ExpenseStatus, PaidWith } from "../../../document-models/expense-report/compat/v1/schema.js";
+import type { TransactionCategory } from "../../../document-models/bank-account/compat/v1/schema.js";
 import { useState } from "react";
 import {
   addExpenseItem,

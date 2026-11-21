@@ -1,16 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isCurrencyPairDocument,
-  recordRates,
-  RecordRatesInputSchema,
-  reducer,
-  setPair,
-  removeRate,
-  RemoveRateInputSchema,
-  setManualRate,
-  SetManualRateInputSchema,
-  utils,
-} from "document-models/currency-pair/v1";
+import { isCurrencyPairDocument, recordRates, reducer, setPair, removeRate, setManualRate, utils } from "../../compat/v1/index.js";
+import { RecordRatesInputSchema, RemoveRateInputSchema, SetManualRateInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 /** A pair with its currencies named: every rate operation needs them. */

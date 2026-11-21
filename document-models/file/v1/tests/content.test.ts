@@ -1,19 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  clearSource,
-  ClearSourceInputSchema,
-  isFileDocument,
-  reducer,
-  setAttachmentSource,
-  SetAttachmentSourceInputSchema,
-  setDescription,
-  SetDescriptionInputSchema,
-  setDocumentSource,
-  SetDocumentSourceInputSchema,
-  setTitle,
-  SetTitleInputSchema,
-  utils,
-} from "document-models/file/v1";
+import { clearSource, isFileDocument, reducer, setAttachmentSource, setDescription, setDocumentSource, setTitle, utils } from "../../compat/v1/index.js";
+import { ClearSourceInputSchema, SetAttachmentSourceInputSchema, SetDescriptionInputSchema, SetDocumentSourceInputSchema, SetTitleInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("ContentOperations", () => {

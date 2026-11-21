@@ -2,12 +2,8 @@
 // own invoices (parties, bank, dates, the month's rate, the lines with what
 // each re-billed cost was, totals, the legal mention), and the bundle of
 // receipts behind its forward-billed lines.
-import {
-  computeTotals,
-  type InvoiceDocument,
-  type InvoiceParty,
-  type InvoiceState,
-} from "document-models/invoice";
+import { computeTotals, type InvoiceDocument } from "../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceParty, type InvoiceState } from "../../../document-models/invoice/compat/v2/schema.js";
 import type { AttachmentClient } from "./files.js";
 import { printHtml, saveBlob } from "./print.js";
 import { zip, type ZipEntry } from "./zip.js";

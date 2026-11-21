@@ -20,9 +20,9 @@ import { utils as workflowUtils } from "@powerhousedao/workflow/document-models/
 import { signDelegatedAction, type IRenownCrypto } from "@renown/sdk/node";
 import type { Action } from "document-model";
 import { generateId } from "document-model";
-import { utils as queueUtils } from "document-models/original-source-queue";
+import { utils as queueUtils } from "../../document-models/original-source-queue/compat/v1/index.js";
 import type { QueueState } from "../../editors/backfills/progress.js";
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../document-models/integration/compat/v1/schema.js";
 import { hostname } from "node:os";
 import type {
   RuntimeHealth,

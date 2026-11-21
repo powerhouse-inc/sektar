@@ -1,9 +1,4 @@
-import {
-  actions as osq,
-  reducer,
-  utils,
-  type OriginalSourceQueueDocument,
-} from "document-models/original-source-queue";
+import { actions as osq, reducer, utils, type OriginalSourceQueueDocument } from "../../document-models/original-source-queue/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import { shapeOf } from "../../pieces/distyra/lib/osq/client.js";
 import {

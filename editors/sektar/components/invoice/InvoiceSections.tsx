@@ -4,18 +4,8 @@
 // documents at invoice level, and the notes.
 import { useAttachments, useEditorFileDrop } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import {
-  actions,
-  CATEGORY_NEEDS_REASON,
-  computeTotals,
-  findRate,
-  type AttachmentRole,
-  type ExchangeRate,
-  type InvoiceAction,
-  type InvoiceAttachment,
-  type InvoiceState,
-  type VatCategory,
-} from "document-models/invoice";
+import { actions, CATEGORY_NEEDS_REASON, computeTotals, findRate, type InvoiceAction } from "../../../../document-models/invoice/compat/v2/index.js";
+import { type AttachmentRole, type ExchangeRate, type InvoiceAttachment, type InvoiceState, type VatCategory } from "../../../../document-models/invoice/compat/v2/schema.js";
 import { useMemo, useRef, useState } from "react";
 import { useInvoiceNumbers, type InvoiceNumberRow } from "../../kit/finance-index.js";
 import { bytes, fileKind } from "../../kit/files.js";

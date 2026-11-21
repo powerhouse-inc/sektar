@@ -1,8 +1,4 @@
-import {
-  reducer,
-  utils,
-  type CalendarEventAction as ModelAction,
-} from "document-models/calendar-event/v1";
+import { reducer, utils, type CalendarEventAction as ModelAction } from "../../../../document-models/calendar-event/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import {
   eventName,

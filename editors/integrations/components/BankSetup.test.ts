@@ -1,4 +1,4 @@
-import { reducer, utils } from "document-models/integration/v1";
+import { reducer, utils } from "../../../document-models/integration/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import {
   createActions,

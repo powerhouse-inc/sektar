@@ -1,40 +1,4 @@
-/**
- * The state machine, driven through the real reducers.
- *
- * `odometer.spec.ts` proves the arithmetic in isolation. This file proves the
- * document behaves like the machine: that statuses gate what they claim to,
- * that derived fields are actually written, and that a walk through the
- * reducers produces the same sequence as nested `for` loops.
- *
- * Errors are asserted through `operations.global[i].error`, never `.toThrow()`
- * — a throwing reducer still records its operation, with the message on it and
- * the state left untouched.
- */
-import {
-  addCollectionValue,
-  clearCollection,
-  createCollection,
-  createCollectionCursor,
-  createDateTimeCursor,
-  createNumberCursor,
-  pause,
-  proceed,
-  proceedWithError,
-  reducer,
-  reorderCursors,
-  reportError,
-  reset,
-  setCursorName,
-  start,
-  terminate,
-  unpause,
-  updateMemory,
-  utils,
-  isCollectionCursor,
-  isDateTimeCursor,
-  isNumberCursor,
-  type OriginalSourceQueueDocument,
-} from "document-models/original-source-queue/v1";
+import { addCollectionValue, clearCollection, createCollection, createCollectionCursor, createDateTimeCursor, createNumberCursor, pause, proceed, proceedWithError, reducer, reorderCursors, reportError, reset, setCursorName, start, terminate, unpause, updateMemory, utils, isCollectionCursor, isDateTimeCursor, isNumberCursor, type OriginalSourceQueueDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 

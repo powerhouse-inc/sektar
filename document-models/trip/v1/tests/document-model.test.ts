@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsTripDocument,
-  assertIsTripState,
-  initialGlobalState,
-  initialLocalState,
-  isTripDocument,
-  isTripState,
-  tripDocumentType,
-  utils,
-} from "document-models/trip/v1";
+import { assertIsTripDocument, assertIsTripState, initialGlobalState, initialLocalState, isTripDocument, isTripState, utils } from "../../compat/v1/index.js";
+import { tripDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

@@ -7,7 +7,8 @@ import { createReadStream } from "node:fs";
 import { mkdir, readFile, rename, rm, rmdir, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import type { Action } from "document-model";
-import { actions, type FolderSyncIssueInput, type FolderSyncState } from "document-models/folder-sync";
+import { actions } from "../../document-models/folder-sync/compat/v1/index.js";
+import { type FolderSyncIssueInput, type FolderSyncState } from "../../document-models/folder-sync/compat/v1/schema.js";
 import {
   collectDocuments,
   collectFolders,

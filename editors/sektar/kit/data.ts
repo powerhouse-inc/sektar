@@ -20,35 +20,16 @@ import type {
   Node,
 } from "@powerhousedao/shared/document-drive";
 import { generateId, type Action } from "document-model";
-import {
-  actions as bankActions,
-  type AccountKind,
-  type BankAccountDocument,
-  type MatchKind,
-  type TransactionCategory,
-} from "document-models/bank-account";
-import { actions as booksSettingsActions } from "document-models/books-settings";
-import { actions as currencyPairActions } from "document-models/currency-pair";
-import {
-  actions as contactActions,
-  type ContactDocument,
-  type ContactKind,
-} from "document-models/contact";
-import {
-  actions as expenseActions,
-  type PaidWith,
-} from "document-models/expense-report";
-import {
-  actions as invoiceActions,
-  type InvoiceDirection,
-  type InvoiceDocument,
-  type InvoiceParty,
-  type InvoiceState,
-  type PaymentMethod,
-  type SetBuyerInput,
-  type SetSellerInput,
-  type VatCategory,
-} from "document-models/invoice";
+import { actions as bankActions, type BankAccountDocument } from "../../../document-models/bank-account/compat/v1/index.js";
+import { type AccountKind, type MatchKind, type TransactionCategory } from "../../../document-models/bank-account/compat/v1/schema.js";
+import { actions as booksSettingsActions } from "../../../document-models/books-settings/compat/v1/index.js";
+import { actions as currencyPairActions } from "../../../document-models/currency-pair/compat/v1/index.js";
+import { actions as contactActions, type ContactDocument } from "../../../document-models/contact/compat/v1/index.js";
+import { type ContactKind } from "../../../document-models/contact/compat/v1/schema.js";
+import { actions as expenseActions } from "../../../document-models/expense-report/compat/v1/index.js";
+import { type PaidWith } from "../../../document-models/expense-report/compat/v1/schema.js";
+import { actions as invoiceActions, type InvoiceDocument } from "../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceDirection, type InvoiceParty, type InvoiceState, type PaymentMethod, type SetBuyerInput, type SetSellerInput, type VatCategory } from "../../../document-models/invoice/compat/v2/schema.js";
 
 /** The business drive, declared in the host files. */
 export const SEKTAR_DRIVE_SLUG = "sektar";

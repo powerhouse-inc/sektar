@@ -1,6 +1,6 @@
 // An .ics attachment in the preview pane: the invitation, reply or event it
 // carries, read with kit/ics.ts. Times show in the viewer's own time zone.
-import type { EmailAttachment } from "document-models/email";
+import type { EmailAttachment } from "../../../document-models/email/compat/v1/schema.js";
 import { useEffect, useState } from "react";
 import type { BadgeTone } from "../kit/format.js";
 import {

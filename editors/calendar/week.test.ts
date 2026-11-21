@@ -1,4 +1,5 @@
-import { utils, type CalendarEventState } from "document-models/calendar-event";
+import { utils } from "../../document-models/calendar-event/compat/v1/index.js";
+import { type CalendarEventState } from "../../document-models/calendar-event/compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import {
   addDays,

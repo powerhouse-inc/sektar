@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsEmailDocument,
-  assertIsEmailState,
-  emailDocumentType,
-  initialGlobalState,
-  initialLocalState,
-  isEmailDocument,
-  isEmailState,
-  utils,
-} from "document-models/email/v1";
+import { assertIsEmailDocument, assertIsEmailState, initialGlobalState, initialLocalState, isEmailDocument, isEmailState, utils } from "../../compat/v1/index.js";
+import { emailDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

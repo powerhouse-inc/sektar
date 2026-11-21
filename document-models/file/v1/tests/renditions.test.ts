@@ -1,15 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addRendition,
-  AddRenditionInputSchema,
-  isFileDocument,
-  reducer,
-  removeRendition,
-  RemoveRenditionInputSchema,
-  updateRendition,
-  UpdateRenditionInputSchema,
-  utils,
-} from "document-models/file/v1";
+import { addRendition, isFileDocument, reducer, removeRendition, updateRendition, utils } from "../../compat/v1/index.js";
+import { AddRenditionInputSchema, RemoveRenditionInputSchema, UpdateRenditionInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("RenditionsOperations", () => {

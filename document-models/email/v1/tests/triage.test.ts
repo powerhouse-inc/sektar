@@ -1,23 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addLabels,
-  AddLabelsInputSchema,
-  archive,
-  ArchiveInputSchema,
-  isEmailDocument,
-  markRead,
-  MarkReadInputSchema,
-  markUnread,
-  MarkUnreadInputSchema,
-  reducer,
-  removeLabels,
-  RemoveLabelsInputSchema,
-  setFlagged,
-  SetFlaggedInputSchema,
-  unarchive,
-  UnarchiveInputSchema,
-  utils,
-} from "document-models/email/v1";
+import { addLabels, archive, isEmailDocument, markRead, markUnread, reducer, removeLabels, setFlagged, unarchive, utils } from "../../compat/v1/index.js";
+import { AddLabelsInputSchema, ArchiveInputSchema, MarkReadInputSchema, MarkUnreadInputSchema, RemoveLabelsInputSchema, SetFlaggedInputSchema, UnarchiveInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("TriageOperations", () => {

@@ -1,11 +1,4 @@
-/**
- * Gmail, as the mail workflows that predate integrations run it (relocated,
- * not redesigned): on a schedule, Search Email for the latest messages; per
- * backfill day, Search Email for that day; then distyra gmail-to-email and
- * Upsert Documents into the Mail drive, keyed gmail:<id>, a folder per
- * account. The sign-in is the publisher's Google app with read-only mail.
- */
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { DISTYRA_PIECE, DISTYRA_PIECE_VERSION } from "../pieces.js";
 import type { StepSpec } from "../workflow-spec.js";
 import { GOOGLE_APP } from "./google-calendar.js";

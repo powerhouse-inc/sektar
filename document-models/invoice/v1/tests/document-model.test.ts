@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsInvoiceDocument,
-  assertIsInvoiceState,
-  initialGlobalState,
-  initialLocalState,
-  invoiceDocumentType,
-  isInvoiceDocument,
-  isInvoiceState,
-  utils,
-} from "document-models/invoice/v1";
+import { assertIsInvoiceDocument, assertIsInvoiceState, initialGlobalState, initialLocalState, isInvoiceDocument, isInvoiceState, utils } from "../../compat/v1/index.js";
+import { invoiceDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

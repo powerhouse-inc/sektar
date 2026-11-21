@@ -2,8 +2,9 @@
 // invoices and transactions that reference it. The contact is the one
 // document loaded; its invoices and bank activity come from the finance
 // index.
-import type { TransactionCategory } from "document-models/bank-account";
-import type { ContactDocument, ContactKind } from "document-models/contact";
+import type { TransactionCategory } from "../../../document-models/bank-account/compat/v1/schema.js";
+import type { ContactDocument } from "../../../document-models/contact/compat/v1/index.js";
+import type { ContactKind } from "../../../document-models/contact/compat/v1/schema.js";
 import { useState } from "react";
 import {
   addContactPerson,

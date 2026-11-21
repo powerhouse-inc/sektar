@@ -1,5 +1,5 @@
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import { useSelectedFileDocument } from "document-models/file";
+import { useSelectedFileDocument } from "../../document-models/file/compat/v1/index.js";
 import { FileWorkspace } from "../sektar/components/FileDetail.js";
 import { Sprite } from "../sektar/kit/ui.js";
 

@@ -21,10 +21,7 @@ import type {
   IProcessorHostModule,
   OperationWithContext,
 } from "@powerhousedao/reactor-browser";
-import {
-  actions as pairActions,
-  utils as pairUtils,
-} from "document-models/currency-pair";
+import { actions as pairActions, utils as pairUtils } from "../../document-models/currency-pair/compat/v1/index.js";
 import { generateId } from "document-model";
 import type {
   CurrencyInUse,

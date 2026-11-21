@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsIntegrationDocument,
-  assertIsIntegrationState,
-  initialGlobalState,
-  initialLocalState,
-  integrationDocumentType,
-  isIntegrationDocument,
-  isIntegrationState,
-  utils,
-} from "document-models/integration/v1";
+import { assertIsIntegrationDocument, assertIsIntegrationState, initialGlobalState, initialLocalState, isIntegrationDocument, isIntegrationState, utils } from "../../compat/v1/index.js";
+import { integrationDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

@@ -1,14 +1,21 @@
-/**
- * WARNING: DO NOT EDIT
- * This file is auto-generated and updated by codegen
- */
-import type { DocumentModelUtils } from "document-model";
-import type { FolderSyncPHState } from "./gen/types.js";
-import { utils as genUtils } from "./gen/utils.js";
-import * as customUtils from "./src/utils.js";
+import type { FolderSyncFromDisk, FolderSyncPull, FolderSyncState } from "../compat/v1/schema.js";
 
-/** Utils for the FolderSync document model */
-export const utils: DocumentModelUtils<FolderSyncPHState> = {
-  ...genUtils,
-  ...customUtils,
-};
+/**
+ * Fills in what state written before reverse sync lacks: the fromDisk
+ * option, the pull list, and the placeholders/pulled counts of older runs.
+ * Every operation calls it first, so such a mapping is whole again after
+ * its next operation. The schema keeps these fields optional all the same:
+ * the stored initialState of such a mapping never gets them.
+ */
+export function normalize(state: FolderSyncState): {
+  fromDisk: FolderSyncFromDisk;
+  pulls: FolderSyncPull[];
+} {
+  const fromDisk = (state.options.fromDisk ??= "OFF");
+  const pulls = (state.pulls ??= []);
+  for (const run of state.runs) {
+    run.placeholders ??= 0;
+    run.pulled ??= 0;
+  }
+  return { fromDisk, pulls };
+}

@@ -16,11 +16,9 @@ import type {
   PhAiToolContext,
 } from "@powerhousedao/shared/document-model";
 import { generateId } from "document-model";
-import { actions as fileActions } from "document-models/file";
-import {
-  actions as invoiceActions,
-  type AttachmentRole,
-} from "document-models/invoice";
+import { actions as fileActions } from "../document-models/file/compat/v1/index.js";
+import { actions as invoiceActions } from "../document-models/invoice/compat/v2/index.js";
+import { type AttachmentRole } from "../document-models/invoice/compat/v2/schema.js";
 import { DOC_TYPES } from "../editors/sektar/kit/data.js";
 import {
   FILE_TYPE,

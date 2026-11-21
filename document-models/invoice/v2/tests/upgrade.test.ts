@@ -1,4 +1,4 @@
-import type { InvoiceState as V1 } from "document-models/invoice/v1";
+import type { InvoiceState as V1 } from "../../compat/v1/schema.js";
 import { upgradeGlobal, v2 } from "../../upgrades/v2.js";
 import { describe, expect, it } from "vitest";
 

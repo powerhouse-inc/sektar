@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsContactDocument,
-  assertIsContactState,
-  contactDocumentType,
-  initialGlobalState,
-  initialLocalState,
-  isContactDocument,
-  isContactState,
-  utils,
-} from "document-models/contact/v1";
+import { assertIsContactDocument, assertIsContactState, initialGlobalState, initialLocalState, isContactDocument, isContactState, utils } from "../../compat/v1/index.js";
+import { contactDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

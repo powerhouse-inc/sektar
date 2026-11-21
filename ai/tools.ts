@@ -13,8 +13,8 @@
 // Stored files reach the model as handles (ai/handles.ts): no answer carries a
 // file reference, and no tool takes one.
 import type { PhAiToolDescriptor } from "@powerhousedao/shared/document-model";
-import type { IntegrationState } from "document-models/integration";
-import type { AttachmentRole } from "document-models/invoice";
+import type { IntegrationState } from "../document-models/integration/compat/v1/schema.js";
+import type { AttachmentRole } from "../document-models/invoice/compat/v2/schema.js";
 import { z } from "zod";
 import {
   addDays,

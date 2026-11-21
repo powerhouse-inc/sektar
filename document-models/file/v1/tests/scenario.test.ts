@@ -1,19 +1,4 @@
-import {
-  addRendition,
-  addTag,
-  clearSource,
-  reducer,
-  removeRendition,
-  removeTag,
-  setAttachmentSource,
-  setDescription,
-  setDocumentSource,
-  setTitle,
-  updateRendition,
-  updateTag,
-  utils,
-  type FileDocument,
-} from "document-models/file/v1";
+import { addRendition, addTag, clearSource, reducer, removeRendition, removeTag, setAttachmentSource, setDescription, setDocumentSource, setTitle, updateRendition, updateTag, utils, type FileDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const AT = "2026-10-20T12:00:00.000Z";

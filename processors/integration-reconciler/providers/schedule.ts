@@ -1,9 +1,4 @@
-/**
- * The core schedule trigger the mail and bank workflows run on ("every 2
- * hours"), from the integration's live interval. Pieces whose own triggers
- * poll (Google Calendar) do not need it.
- */
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import type { DriftWords, TriggerSpec } from "../workflow-spec.js";
 
 export const CORE_PIECE = "@powerhousedao/piece-core";

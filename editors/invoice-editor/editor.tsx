@@ -1,5 +1,5 @@
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import { useSelectedInvoiceDocument } from "document-models/invoice";
+import { useSelectedInvoiceDocument } from "../../document-models/invoice/compat/v2/index.js";
 import { InvoiceWorkspace } from "../sektar/components/invoice/InvoiceWorkspace.js";
 import { Sprite } from "../sektar/kit/ui.js";
 

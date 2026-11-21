@@ -1,5 +1,5 @@
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import { useSelectedTripDocument } from "document-models/trip";
+import { useSelectedTripDocument } from "../../document-models/trip/compat/v1/index.js";
 import { TripOverview } from "../sektar/components/trip/TripOverview.js";
 import { TripSide } from "../sektar/components/trip/TripSide.js";
 import { TripSprite } from "../sektar/kit/trip-glyphs.js";

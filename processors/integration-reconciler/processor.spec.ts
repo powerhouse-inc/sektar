@@ -1,9 +1,4 @@
-import {
-  actions,
-  reducer,
-  utils,
-  type IntegrationDocument,
-} from "document-models/integration/v1";
+import { actions, reducer, utils, type IntegrationDocument } from "../../document-models/integration/compat/v1/index.js";
 import {
   buildAndSignCredential,
   createDelegation,

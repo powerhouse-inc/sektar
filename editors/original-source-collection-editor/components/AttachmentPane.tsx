@@ -1,15 +1,4 @@
-/**
- * The file itself, beside the record it arrived with.
- *
- * For most of what lands in a collection — an invoice, a statement — the
- * attachment IS the content, and the message around it is just how it got
- * here. So it gets a pane rather than a download link.
- *
- * The bytes are only readable because the document records the ref: the
- * attachment port refuses a download the document does not reference. That
- * is the same rule that leaves 81 files in the store unreachable.
- */
-import type { OscAttachment } from "document-models/original-source-collection";
+import type { OscAttachment } from "../../../document-models/original-source-collection/compat/v1/schema.js";
 import {
   useAttachmentPreview,
   useAttachments,

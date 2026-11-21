@@ -1,7 +1,7 @@
 // How far an Original Source Queue has walked, as pure functions over its
 // state: the Backfills workspace shows them, and the integration reconciler
 // (which runs where nothing browser-side can be imported) reads them too.
-import type { OriginalSourceQueueDocument } from "document-models/original-source-queue";
+import type { OriginalSourceQueueDocument } from "../../document-models/original-source-queue/compat/v1/index.js";
 
 export type QueueState = OriginalSourceQueueDocument["state"]["global"];
 

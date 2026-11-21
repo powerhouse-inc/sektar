@@ -1,31 +1,4 @@
-/**
- * Classifying sources, raising work, and every refusal along the way.
- *
- * `capture-identity.test.ts` covers getting things in and working out what is
- * the same object. This covers what happens to them afterwards, and the
- * guards — a guard nobody has tripped is a guard nobody knows works.
- */
-import {
-  addSourceReference,
-  assignTask,
-  captureSource,
-  createTask,
-  discardSource,
-  mergeSources,
-  reducer,
-  setDescription,
-  setProvenance,
-  setSourceStatus,
-  setSourceTitle,
-  setTaskDescription,
-  setTaskStatus,
-  setTitle,
-  splitSource,
-  tagSource,
-  untagSource,
-  utils,
-  type OriginalSourceCollectionDocument,
-} from "document-models/original-source-collection/v1";
+import { addSourceReference, assignTask, captureSource, createTask, discardSource, mergeSources, reducer, setDescription, setProvenance, setSourceStatus, setSourceTitle, setTaskDescription, setTaskStatus, setTitle, splitSource, tagSource, untagSource, utils, type OriginalSourceCollectionDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 type Doc = OriginalSourceCollectionDocument;

@@ -2,12 +2,8 @@
 // filed by the Gmail workflow; the list itself is read through the mailbox
 // index (kit/mail-index.ts), never by loading every document.
 import { dispatchActions } from "@powerhousedao/reactor-browser";
-import {
-  actions as emailActions,
-  type EmailAttachment,
-  type EmailDocument,
-  type Mailbox,
-} from "document-models/email";
+import { actions as emailActions, type EmailDocument } from "../../../document-models/email/compat/v1/index.js";
+import { type EmailAttachment, type Mailbox } from "../../../document-models/email/compat/v1/schema.js";
 
 /* -------------------------------------------------------------- reading */
 

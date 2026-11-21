@@ -1,13 +1,4 @@
-import {
-  applyDiskVersion,
-  clearPlaceholder,
-  reducer,
-  setAttachmentSource,
-  setDocumentSource,
-  setPlaceholder,
-  utils,
-  type FileDocument,
-} from "document-models/file/v1";
+import { applyDiskVersion, clearPlaceholder, reducer, setAttachmentSource, setDocumentSource, setPlaceholder, utils, type FileDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const FOUND = "2026-10-21T14:00:00.000Z";

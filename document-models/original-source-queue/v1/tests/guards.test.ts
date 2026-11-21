@@ -1,31 +1,4 @@
-/**
- * Every refusal, exercised.
- *
- * `machine-reducers.test.ts` covers the shapes a working queue moves through.
- * This file covers the ones it refuses: each named error is a branch, and a
- * guard nobody has ever tripped is a guard nobody knows works. Asserted via
- * `operations.global[i].error` — a throwing reducer still records its
- * operation and leaves the state alone.
- */
-import {
-  addCollectionValue,
-  clearCollection,
-  createCollection,
-  createCollectionCursor,
-  createDateTimeCursor,
-  createNumberCursor,
-  proceedWithError,
-  reducer,
-  reorderCursors,
-  reportError,
-  setCursorDescription,
-  setCursorName,
-  setDescription,
-  start,
-  updateMemory,
-  utils,
-  type OriginalSourceQueueDocument,
-} from "document-models/original-source-queue/v1";
+import { addCollectionValue, clearCollection, createCollection, createCollectionCursor, createDateTimeCursor, createNumberCursor, proceedWithError, reducer, reorderCursors, reportError, setCursorDescription, setCursorName, setDescription, start, updateMemory, utils, type OriginalSourceQueueDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 type Doc = OriginalSourceQueueDocument;

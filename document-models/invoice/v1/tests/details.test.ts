@@ -1,11 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isInvoiceDocument,
-  reducer,
-  setInvoiceDetails,
-  SetInvoiceDetailsInputSchema,
-  utils,
-} from "document-models/invoice/v1";
+import { isInvoiceDocument, reducer, setInvoiceDetails, utils } from "../../compat/v1/index.js";
+import { SetInvoiceDetailsInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("DetailsOperations", () => {

@@ -16,15 +16,10 @@
 import { useReactorClient, useRelationalDb } from "@powerhousedao/reactor-browser";
 import { indexGql as gql } from "./index-gql.js";
 import type { DocumentDriveDocument } from "@powerhousedao/shared/document-drive";
-import type {
-  AccountKind,
-  MatchKind,
-  TransactionCategory,
-  TransactionStatus,
-} from "document-models/bank-account";
-import type { ContactKind } from "document-models/contact";
-import type { ExpenseStatus } from "document-models/expense-report";
-import type { SetBuyerInput } from "document-models/invoice";
+import type { AccountKind, MatchKind, TransactionCategory, TransactionStatus } from "../../../document-models/bank-account/compat/v1/schema.js";
+import type { ContactKind } from "../../../document-models/contact/compat/v1/schema.js";
+import type { ExpenseStatus } from "../../../document-models/expense-report/compat/v1/schema.js";
+import type { SetBuyerInput } from "../../../document-models/invoice/compat/v2/schema.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ACCOUNT_DOCUMENT_TYPE,

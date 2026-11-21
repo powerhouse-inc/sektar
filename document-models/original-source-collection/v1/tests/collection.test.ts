@@ -1,19 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  discardCollection,
-  DiscardCollectionInputSchema,
-  isOriginalSourceCollectionDocument,
-  reducer,
-  restoreCollection,
-  RestoreCollectionInputSchema,
-  setDescription,
-  SetDescriptionInputSchema,
-  setProvenance,
-  SetProvenanceInputSchema,
-  setTitle,
-  SetTitleInputSchema,
-  utils,
-} from "document-models/original-source-collection/v1";
+import { discardCollection, isOriginalSourceCollectionDocument, reducer, restoreCollection, setDescription, setProvenance, setTitle, utils } from "../../compat/v1/index.js";
+import { DiscardCollectionInputSchema, RestoreCollectionInputSchema, SetDescriptionInputSchema, SetProvenanceInputSchema, SetTitleInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("CollectionOperations", () => {

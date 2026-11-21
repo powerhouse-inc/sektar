@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsCalendarEventDocument,
-  assertIsCalendarEventState,
-  calendarEventDocumentType,
-  initialGlobalState,
-  initialLocalState,
-  isCalendarEventDocument,
-  isCalendarEventState,
-  utils,
-} from "document-models/calendar-event/v1";
+import { assertIsCalendarEventDocument, assertIsCalendarEventState, initialGlobalState, initialLocalState, isCalendarEventDocument, isCalendarEventState, utils } from "../../compat/v1/index.js";
+import { calendarEventDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

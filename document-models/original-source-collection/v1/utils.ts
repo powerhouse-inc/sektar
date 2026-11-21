@@ -1,14 +1,22 @@
 /**
- * WARNING: DO NOT EDIT
- * This file is auto-generated and updated by codegen
+ * The model's public surface beyond its actions and types.
+ *
+ * Codegen re-exports this through the barrel, so anything here is reachable
+ * as `from "document-models/original-source-collection"`.
+ *
+ * The identity helpers are exported deliberately. Anything that indexes or
+ * reports on a collection has to answer "which source does this identifier
+ * belong to" exactly the way the reducers answer it — a read model that
+ * resolves merges by its own rules is a read model that disagrees with the
+ * documents it describes.
  */
-import type { DocumentModelUtils } from "document-model";
-import type { OriginalSourceCollectionPHState } from "./gen/types.js";
-import { utils as genUtils } from "./gen/utils.js";
-import * as customUtils from "./src/utils.js";
-
-/** Utils for the OriginalSourceCollection document model */
-export const utils: DocumentModelUtils<OriginalSourceCollectionPHState> = {
-  ...genUtils,
-  ...customUtils,
-};
+export {
+  claimantOf,
+  claimantsOf,
+  conflictingIdentifiers,
+  identifiersOf,
+  isMerged,
+  isNamespaced,
+  liveSource,
+  type Identified,
+} from "./identity.js";

@@ -1,29 +1,4 @@
-import {
-  addDateRangeBackfill,
-  attachBackfill,
-  setEmailSource,
-  setTransactionsSource,
-  recordBackfillDocument,
-  recordCheck,
-  recordResources,
-  recordRunner,
-  requestCheck,
-  archive,
-  setAccess,
-  initialize,
-  isIntegrationDocument,
-  reducer,
-  removeBackfill,
-  setBackfillEnabled,
-  setCalendarSource,
-  clearGrant,
-  setConnection,
-  setGrant,
-  setLiveEnabled,
-  setLiveInterval,
-  utils,
-  type IntegrationDocument,
-} from "document-models/integration/v1";
+import { addDateRangeBackfill, attachBackfill, setEmailSource, setTransactionsSource, recordBackfillDocument, recordCheck, recordResources, recordRunner, requestCheck, archive, setAccess, initialize, isIntegrationDocument, reducer, removeBackfill, setBackfillEnabled, setCalendarSource, clearGrant, setConnection, setGrant, setLiveEnabled, setLiveInterval, utils, type IntegrationDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const OSQ = "distyra/original-source-queue";

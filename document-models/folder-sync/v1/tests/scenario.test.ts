@@ -1,20 +1,4 @@
-import {
-  finishRun,
-  reducer,
-  requestSync,
-  resolveIssue,
-  requestPull,
-  completePull,
-  isFolderSyncDocument,
-  setEnabled,
-  setIssues,
-  setLocalPath,
-  setOptions,
-  setTarget,
-  startRun,
-  utils,
-  type FolderSyncDocument,
-} from "document-models/folder-sync/v1";
+import { finishRun, reducer, requestSync, resolveIssue, requestPull, completePull, isFolderSyncDocument, setEnabled, setIssues, setLocalPath, setOptions, setTarget, startRun, utils, type FolderSyncDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const AT = "2026-10-21T09:00:00.000Z";

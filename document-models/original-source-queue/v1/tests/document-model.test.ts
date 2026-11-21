@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsOriginalSourceQueueDocument,
-  assertIsOriginalSourceQueueState,
-  initialGlobalState,
-  initialLocalState,
-  isOriginalSourceQueueDocument,
-  isOriginalSourceQueueState,
-  originalSourceQueueDocumentType,
-  utils,
-} from "document-models/original-source-queue/v1";
+import { assertIsOriginalSourceQueueDocument, assertIsOriginalSourceQueueState, initialGlobalState, initialLocalState, isOriginalSourceQueueDocument, isOriginalSourceQueueState, utils } from "../../compat/v1/index.js";
+import { originalSourceQueueDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

@@ -1,4 +1,4 @@
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { missingKinds, unfinishedBackfills } from "./welcome-status.js";
 

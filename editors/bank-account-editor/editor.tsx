@@ -1,9 +1,6 @@
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import type { AccountKind } from "document-models/bank-account";
-import {
-  actions,
-  useSelectedBankAccountDocument,
-} from "document-models/bank-account";
+import type { AccountKind } from "../../document-models/bank-account/compat/v1/schema.js";
+import { actions, useSelectedBankAccountDocument } from "../../document-models/bank-account/compat/v1/index.js";
 import { useState, type CSSProperties } from "react";
 import {
   TransactionDetail,

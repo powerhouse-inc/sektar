@@ -1,5 +1,5 @@
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import { useSelectedContactDocument } from "document-models/contact";
+import { useSelectedContactDocument } from "../../document-models/contact/compat/v1/index.js";
 import { ContactDetail } from "../sektar/components/ContactDetail.js";
 import { Sprite } from "../sektar/kit/ui.js";
 

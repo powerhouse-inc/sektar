@@ -12,19 +12,9 @@ import {
 import { generateId } from "document-model";
 import type { QueueState } from "./progress.js";
 import type { QueueListRow } from "../sektar/kit/integration-index.js";
-import type {
-  OriginalSourceQueueAction,
-  OsqCollection,
-  OsqCursor,
-  OsqError,
-  OsqStatus,
-} from "document-models/original-source-queue";
-import {
-  actions,
-  isCollectionCursor,
-  isDateTimeCursor,
-  isNumberCursor,
-} from "document-models/original-source-queue";
+import type { OriginalSourceQueueAction } from "../../document-models/original-source-queue/compat/v1/index.js";
+import type { OsqCollection, OsqCursor, OsqError, OsqStatus } from "../../document-models/original-source-queue/compat/v1/schema.js";
+import { actions, isCollectionCursor, isDateTimeCursor, isNumberCursor } from "../../document-models/original-source-queue/compat/v1/index.js";
 import type { BadgeTone } from "../sektar/kit/format.js";
 import type { IconName } from "../sektar/kit/ui.js";
 

@@ -2,10 +2,10 @@
 // claim, a new contact, and a bank-feed import (paste CSV). They create the
 // document through kit/data and hand the new id back to the page.
 import type { DocumentDriveDocument } from "@powerhousedao/shared/document-drive";
-import type { TransactionCategory } from "document-models/bank-account";
-import type { ContactKind } from "document-models/contact";
-import type { PaidWith } from "document-models/expense-report";
-import type { InvoiceDirection } from "document-models/invoice";
+import type { TransactionCategory } from "../../../../document-models/bank-account/compat/v1/schema.js";
+import type { ContactKind } from "../../../../document-models/contact/compat/v1/schema.js";
+import type { PaidWith } from "../../../../document-models/expense-report/compat/v1/schema.js";
+import type { InvoiceDirection } from "../../../../document-models/invoice/compat/v2/schema.js";
 import { useState } from "react";
 import {
   createAccount,

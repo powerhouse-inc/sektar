@@ -15,11 +15,7 @@
 import type { IReactorClient } from "@powerhousedao/reactor";
 import { RelationalDbProcessor } from "@powerhousedao/shared/processors";
 import type { OperationWithContext } from "document-model";
-import {
-  identifiersOf,
-  liveSource,
-  type Identified,
-} from "document-models/original-source-collection";
+import { identifiersOf, liveSource, type Identified } from "../../document-models/original-source-collection/compat/v1/index.js";
 import { up } from "./migrations.js";
 import type { DB, OscIdentifier } from "./schema.js";
 

@@ -1,15 +1,4 @@
-import {
-  addLine,
-  issueInvoice,
-  recordPayment,
-  reducer,
-  removeLine,
-  setInvoiceDetails,
-  updateLine,
-  utils,
-  voidInvoice,
-  type InvoiceDocument,
-} from "document-models/invoice/v1";
+import { addLine, issueInvoice, recordPayment, reducer, removeLine, setInvoiceDetails, updateLine, utils, voidInvoice, type InvoiceDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const T0 = "2026-09-01T10:00:00.000Z";

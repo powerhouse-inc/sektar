@@ -1,11 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isOriginalSourceQueueDocument,
-  reducer,
-  updateMemory,
-  UpdateMemoryInputSchema,
-  utils,
-} from "document-models/original-source-queue/v1";
+import { isOriginalSourceQueueDocument, reducer, updateMemory, utils } from "../../compat/v1/index.js";
+import { UpdateMemoryInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("MemoryOperations", () => {

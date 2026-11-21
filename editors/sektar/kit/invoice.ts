@@ -4,19 +4,8 @@
 // the invoice (preprocess, reference it, then upload).
 import { dispatchActions } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import {
-  actions,
-  CATEGORY_NEEDS_REASON,
-  computeTotals,
-  findRate,
-  type AttachmentRole,
-  type InvoiceAttachment,
-  type InvoiceDocument,
-  type InvoiceLine,
-  type InvoiceParty,
-  type InvoiceState,
-  type VatCategory,
-} from "document-models/invoice";
+import { actions, CATEGORY_NEEDS_REASON, computeTotals, findRate, type InvoiceDocument } from "../../../document-models/invoice/compat/v2/index.js";
+import { type AttachmentRole, type InvoiceAttachment, type InvoiceLine, type InvoiceParty, type InvoiceState, type VatCategory } from "../../../document-models/invoice/compat/v2/schema.js";
 import type { AttachmentClient } from "./files.js";
 import type { BadgeTone } from "./format.js";
 

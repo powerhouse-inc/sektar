@@ -1,15 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addTag,
-  AddTagInputSchema,
-  isFileDocument,
-  reducer,
-  removeTag,
-  RemoveTagInputSchema,
-  updateTag,
-  UpdateTagInputSchema,
-  utils,
-} from "document-models/file/v1";
+import { addTag, isFileDocument, reducer, removeTag, updateTag, utils } from "../../compat/v1/index.js";
+import { AddTagInputSchema, RemoveTagInputSchema, UpdateTagInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("TagsOperations", () => {

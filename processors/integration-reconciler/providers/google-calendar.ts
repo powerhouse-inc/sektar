@@ -1,11 +1,4 @@
-/**
- * Google Calendar: the publisher's Google app with the calendar scopes the
- * user chose; live, the piece's polling trigger on the primary calendar;
- * per backfill slice, Get Events for the window. Both map events with the
- * distyra mapping and upsert them into the Calendar drive, keyed so nothing
- * doubles.
- */
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { humanSeconds, type StepSpec } from "../workflow-spec.js";
 import { DISTYRA_PIECE, DISTYRA_PIECE_VERSION } from "../pieces.js";
 import type { ProviderAdapter, ProviderContext } from "./types.js";

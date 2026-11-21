@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsBooksSettingsDocument,
-  assertIsBooksSettingsState,
-  booksSettingsDocumentType,
-  initialGlobalState,
-  initialLocalState,
-  isBooksSettingsDocument,
-  isBooksSettingsState,
-  utils,
-} from "document-models/books-settings/v1";
+import { assertIsBooksSettingsDocument, assertIsBooksSettingsState, initialGlobalState, initialLocalState, isBooksSettingsDocument, isBooksSettingsState, utils } from "../../compat/v1/index.js";
+import { booksSettingsDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

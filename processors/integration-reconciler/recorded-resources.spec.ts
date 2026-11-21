@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../document-models/integration/compat/v1/schema.js";
 import {
   noteRecorded,
   RECORDED_TTL_MS,

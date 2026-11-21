@@ -1,19 +1,6 @@
-/**
- * The queues, and what is in them.
- *
- * A queue is the one part of the space that is discovered rather than
- * declared, so this panel shows both halves: the values, and which one the
- * walk is currently on.
- */
-import type {
-  OriginalSourceQueueAction,
-  OsqCollection,
-  OsqCursor,
-} from "document-models/original-source-queue";
-import {
-  actions,
-  isCollectionCursor,
-} from "document-models/original-source-queue";
+import type { OriginalSourceQueueAction } from "../../../document-models/original-source-queue/compat/v1/index.js";
+import type { OsqCollection, OsqCursor } from "../../../document-models/original-source-queue/compat/v1/schema.js";
+import { actions, isCollectionCursor } from "../../../document-models/original-source-queue/compat/v1/index.js";
 import { generateId } from "document-model";
 import { useState } from "react";
 import { BTN, BTN_PRIMARY, CARD, INPUT, str } from "./lib.js";

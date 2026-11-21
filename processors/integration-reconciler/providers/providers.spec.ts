@@ -1,14 +1,7 @@
 // Relocation parity: the Gmail and Distyra providers build what the mail and
 // bank workflows that predate integrations run, as read from the switchboard
 // on 2026-10-28, so adopting them changes nothing but the sign-in.
-import {
-  initialize,
-  reducer,
-  setEmailSource,
-  setLiveInterval,
-  setTransactionsSource,
-  utils,
-} from "document-models/integration/v1";
+import { initialize, reducer, setEmailSource, setLiveInterval, setTransactionsSource, utils } from "../../../document-models/integration/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import {
   backfillWorkflowSpec,

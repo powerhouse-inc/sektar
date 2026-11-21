@@ -1,7 +1,7 @@
 // Printing a message from the Mail app: the printable page (email-print.ts)
 // with its inline images loaded from the file store, through the browser's
 // print dialog (kit/print.ts).
-import type { EmailDocument } from "document-models/email";
+import type { EmailDocument } from "../../../document-models/email/compat/v1/index.js";
 import { emailPrintHtml } from "./email-print.js";
 import type { AttachmentClient } from "./files.js";
 import { printHtml } from "./print.js";

@@ -3,7 +3,7 @@ import {
   dispatchActions,
   useSelectedDrive,
 } from "@powerhousedao/reactor-browser";
-import { actions } from "document-models/integration";
+import { actions } from "../../../document-models/integration/compat/v1/index.js";
 import { useState } from "react";
 import type { QueueProgress } from "../../backfills/progress.js";
 import {

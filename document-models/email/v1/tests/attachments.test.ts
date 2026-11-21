@@ -1,13 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addAttachment,
-  AddAttachmentInputSchema,
-  isEmailDocument,
-  reducer,
-  removeAttachment,
-  RemoveAttachmentInputSchema,
-  utils,
-} from "document-models/email/v1";
+import { addAttachment, isEmailDocument, reducer, removeAttachment, utils } from "../../compat/v1/index.js";
+import { AddAttachmentInputSchema, RemoveAttachmentInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("AttachmentsOperations", () => {

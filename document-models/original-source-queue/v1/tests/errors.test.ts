@@ -1,11 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isOriginalSourceQueueDocument,
-  reducer,
-  reportError,
-  ReportErrorInputSchema,
-  utils,
-} from "document-models/original-source-queue/v1";
+import { isOriginalSourceQueueDocument, reducer, reportError, utils } from "../../compat/v1/index.js";
+import { ReportErrorInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("ErrorsOperations", () => {

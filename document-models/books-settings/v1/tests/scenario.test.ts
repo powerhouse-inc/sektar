@@ -1,9 +1,4 @@
-import {
-  reducer,
-  setBaseCurrency,
-  utils,
-  type BooksSettingsDocument,
-} from "document-models/books-settings/v1";
+import { reducer, setBaseCurrency, utils, type BooksSettingsDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const T = "2026-11-12T09:00:00.000Z";

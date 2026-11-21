@@ -2,16 +2,8 @@
 // and how the Switchboard's runs went. The mapping and the options are edited
 // here; the runs and the issues are what the Switchboard reported.
 import { desktopShell, useSelectedDrive } from "@powerhousedao/reactor-browser";
-import {
-  actions,
-  type FolderSyncAction,
-  type FolderSyncConflictPolicy,
-  type FolderSyncDocument,
-  type FolderSyncFromDisk,
-  type FolderSyncIssue,
-  type FolderSyncIssueKind,
-  type FolderSyncRun,
-} from "document-models/folder-sync";
+import { actions, type FolderSyncAction, type FolderSyncDocument } from "../../../../document-models/folder-sync/compat/v1/index.js";
+import { type FolderSyncConflictPolicy, type FolderSyncFromDisk, type FolderSyncIssue, type FolderSyncIssueKind, type FolderSyncRun } from "../../../../document-models/folder-sync/compat/v1/schema.js";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { bytes } from "../../kit/files.js";
 import { folderPaths, useFolderTree, type FolderRow } from "../../kit/files-index.js";

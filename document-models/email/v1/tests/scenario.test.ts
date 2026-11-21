@@ -1,20 +1,4 @@
-import {
-  addAttachment,
-  addLabels,
-  archive,
-  captureMessage,
-  markRead,
-  markUnread,
-  reducer,
-  removeAttachment,
-  removeLabels,
-  setAccount,
-  setFlagged,
-  setNotes,
-  unarchive,
-  utils,
-  type EmailDocument,
-} from "document-models/email/v1";
+import { addAttachment, addLabels, archive, captureMessage, markRead, markUnread, reducer, removeAttachment, removeLabels, setAccount, setFlagged, setNotes, unarchive, utils, type EmailDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const lastError = (doc: EmailDocument) => doc.operations.global.at(-1)?.error;

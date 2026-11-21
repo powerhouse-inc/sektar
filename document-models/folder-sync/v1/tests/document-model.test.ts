@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsFolderSyncDocument,
-  assertIsFolderSyncState,
-  folderSyncDocumentType,
-  initialGlobalState,
-  initialLocalState,
-  isFolderSyncDocument,
-  isFolderSyncState,
-  utils,
-} from "document-models/folder-sync/v1";
+import { assertIsFolderSyncDocument, assertIsFolderSyncState, initialGlobalState, initialLocalState, isFolderSyncDocument, isFolderSyncState, utils } from "../../compat/v1/index.js";
+import { folderSyncDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

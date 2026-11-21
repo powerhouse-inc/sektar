@@ -9,7 +9,7 @@ import {
   type useAttachments,
 } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import { actions as fileActions } from "document-models/file";
+import { actions as fileActions } from "../../../document-models/file/compat/v1/index.js";
 import type { BadgeTone } from "./format.js";
 
 export const FILE_TYPE = "sektar/file";

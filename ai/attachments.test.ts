@@ -4,27 +4,9 @@
 // needs a browser's canvas.
 import type { getPHStore } from "@powerhousedao/reactor-browser";
 import type { PhAiToolDescriptor } from "@powerhousedao/shared/document-model";
-import {
-  addAttachment as addEmailAttachment,
-  reducer as emailReducer,
-  utils as emailUtils,
-} from "document-models/email";
-import {
-  actions as fileActions,
-  addRendition,
-  reducer as fileReducer,
-  setAttachmentSource,
-  setDocumentSource,
-  utils as fileUtils,
-} from "document-models/file";
-import {
-  addAttachment as addInvoiceAttachment,
-  actions as invoiceActions,
-  addLine,
-  reducer as invoiceReducer,
-  utils as invoiceUtils,
-  voidInvoice,
-} from "document-models/invoice";
+import { addAttachment as addEmailAttachment, reducer as emailReducer, utils as emailUtils } from "../document-models/email/compat/v1/index.js";
+import { actions as fileActions, addRendition, reducer as fileReducer, setAttachmentSource, setDocumentSource, utils as fileUtils } from "../document-models/file/compat/v1/index.js";
+import { addAttachment as addInvoiceAttachment, actions as invoiceActions, addLine, reducer as invoiceReducer, utils as invoiceUtils, voidInvoice } from "../document-models/invoice/compat/v2/index.js";
 import { Buffer } from "node:buffer";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {

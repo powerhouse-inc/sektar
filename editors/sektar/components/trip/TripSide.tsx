@@ -1,7 +1,8 @@
 // Beside a trip: what to add next, the trip's key facts, and where Sektar
 // found what it knows (the mails, the invoice lines, the files), newest first.
 import { useDocumentsByIds } from "@powerhousedao/reactor-browser";
-import type { TripDocument, TripSource } from "document-models/trip";
+import type { TripDocument } from "../../../../document-models/trip/compat/v1/index.js";
+import type { TripSource } from "../../../../document-models/trip/compat/v1/schema.js";
 import { useMemo, useState } from "react";
 import { fmtDate, money } from "../../kit/format.js";
 import { GlyphTile } from "../../kit/trip-glyphs.js";

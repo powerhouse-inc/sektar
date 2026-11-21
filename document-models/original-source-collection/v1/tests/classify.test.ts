@@ -1,19 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  discardSource,
-  DiscardSourceInputSchema,
-  isOriginalSourceCollectionDocument,
-  reducer,
-  setSourceStatus,
-  SetSourceStatusInputSchema,
-  setSourceTitle,
-  SetSourceTitleInputSchema,
-  tagSource,
-  TagSourceInputSchema,
-  untagSource,
-  UntagSourceInputSchema,
-  utils,
-} from "document-models/original-source-collection/v1";
+import { discardSource, isOriginalSourceCollectionDocument, reducer, setSourceStatus, setSourceTitle, tagSource, untagSource, utils } from "../../compat/v1/index.js";
+import { DiscardSourceInputSchema, SetSourceStatusInputSchema, SetSourceTitleInputSchema, TagSourceInputSchema, UntagSourceInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("ClassifyOperations", () => {

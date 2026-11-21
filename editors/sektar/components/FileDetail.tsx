@@ -11,13 +11,8 @@ import {
   useReactorClient,
 } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import {
-  actions,
-  type FileAction,
-  type FileDocument,
-  type FileRendition,
-  type FileTag,
-} from "document-models/file";
+import { actions, type FileAction, type FileDocument } from "../../../document-models/file/compat/v1/index.js";
+import { type FileRendition, type FileTag } from "../../../document-models/file/compat/v1/schema.js";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useFillHeight, useNarrow } from "../../backfills/components/measure.js";
 import {

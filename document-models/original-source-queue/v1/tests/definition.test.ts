@@ -1,21 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  createCollection,
-  createCollectionCursor,
-  CreateCollectionCursorInputSchema,
-  CreateCollectionInputSchema,
-  createDateTimeCursor,
-  CreateDateTimeCursorInputSchema,
-  createNumberCursor,
-  CreateNumberCursorInputSchema,
-  isOriginalSourceQueueDocument,
-  reducer,
-  reorderCursors,
-  ReorderCursorsInputSchema,
-  setCursorName,
-  SetCursorNameInputSchema,
-  utils,
-} from "document-models/original-source-queue/v1";
+import { createCollection, createCollectionCursor, createDateTimeCursor, createNumberCursor, isOriginalSourceQueueDocument, reducer, reorderCursors, setCursorName, utils } from "../../compat/v1/index.js";
+import { CreateCollectionCursorInputSchema, CreateCollectionInputSchema, CreateDateTimeCursorInputSchema, CreateNumberCursorInputSchema, ReorderCursorsInputSchema, SetCursorNameInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("DefinitionOperations", () => {

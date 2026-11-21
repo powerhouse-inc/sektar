@@ -68,130 +68,89 @@
     {
       "id": "sektar",
       "name": "sektar",
-      "documentTypes": [
-        "powerhouse/document-drive",
-        "powerhouse/reactor-drive"
-      ]
+      "documentTypes": ["powerhouse/document-drive", "powerhouse/reactor-drive"]
     },
     {
       "id": "email-workspace",
       "name": "Mail",
-      "documentTypes": [
-        "powerhouse/document-drive",
-        "powerhouse/reactor-drive"
-      ]
+      "documentTypes": ["powerhouse/document-drive", "powerhouse/reactor-drive"]
     },
     {
       "id": "backfills",
       "name": "Backfills",
-      "documentTypes": [
-        "powerhouse/document-drive",
-        "powerhouse/reactor-drive"
-      ]
+      "documentTypes": ["powerhouse/document-drive", "powerhouse/reactor-drive"]
     },
     {
       "id": "files",
       "name": "files",
-      "documentTypes": [
-        "powerhouse/document-drive",
-        "powerhouse/reactor-drive"
-      ]
+      "documentTypes": ["powerhouse/document-drive", "powerhouse/reactor-drive"]
     },
     {
       "id": "trips",
       "name": "trips",
-      "documentTypes": [
-        "powerhouse/document-drive",
-        "powerhouse/reactor-drive"
-      ]
+      "documentTypes": ["powerhouse/document-drive", "powerhouse/reactor-drive"]
     },
     {
       "id": "integrations",
       "name": "Integrations",
-      "documentTypes": [
-        "powerhouse/document-drive",
-        "powerhouse/reactor-drive"
-      ]
+      "documentTypes": ["powerhouse/document-drive", "powerhouse/reactor-drive"]
     },
     {
       "id": "calendar",
       "name": "Calendar",
-      "documentTypes": [
-        "powerhouse/document-drive",
-        "powerhouse/reactor-drive"
-      ]
+      "documentTypes": ["powerhouse/document-drive", "powerhouse/reactor-drive"]
     }
   ],
   "editors": [
     {
       "id": "invoice-editor",
       "name": "invoice-editor",
-      "documentTypes": [
-        "sektar/invoice"
-      ]
+      "documentTypes": ["sektar/invoice"]
     },
     {
       "id": "expense-report-editor",
       "name": "expense-report-editor",
-      "documentTypes": [
-        "sektar/expense-report"
-      ]
+      "documentTypes": ["sektar/expense-report"]
     },
     {
       "id": "contact-editor",
       "name": "contact-editor",
-      "documentTypes": [
-        "sektar/contact"
-      ]
+      "documentTypes": ["sektar/contact"]
     },
     {
       "id": "bank-account-editor",
       "name": "bank-account-editor",
-      "documentTypes": [
-        "sektar/bank-account"
-      ]
+      "documentTypes": ["sektar/bank-account"]
     },
     {
       "id": "original-source-queue-editor",
       "name": "OriginalSourceQueueEditor",
-      "documentTypes": [
-        "distyra/original-source-queue"
-      ]
+      "documentTypes": ["distyra/original-source-queue"]
     },
     {
       "id": "original-source-collection-editor",
       "name": "OriginalSourceCollectionEditor",
-      "documentTypes": [
-        "distyra/original-source-collection"
-      ]
+      "documentTypes": ["distyra/original-source-collection"]
     },
     {
       "id": "email-editor",
       "name": "email-editor",
-      "documentTypes": [
-        "sektar/email"
-      ]
+      "documentTypes": ["sektar/email"]
     },
     {
       "id": "file-editor",
       "name": "file-editor",
-      "documentTypes": [
-        "sektar/file"
-      ]
+      "documentTypes": ["sektar/file"]
     },
     {
       "id": "trip-editor",
       "name": "trip-editor",
-      "documentTypes": [
-        "sektar/trip"
-      ]
+      "documentTypes": ["sektar/trip"]
     },
     {
       "id": "folder-sync",
       "name": "Folder Sync",
-      "documentTypes": [
-        "sektar/folder-sync"
-      ]
+      "documentTypes": ["sektar/folder-sync"]
     }
   ],
   "processors": [

@@ -6,8 +6,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Action } from "document-model";
-import { actions as fileActions } from "document-models/file";
-import type { FolderSyncFromDisk, FolderSyncPull } from "document-models/folder-sync";
+import { actions as fileActions } from "../../document-models/file/compat/v1/index.js";
+import type { FolderSyncFromDisk, FolderSyncPull } from "../../document-models/folder-sync/compat/v1/schema.js";
 import { MANIFEST_NAME, safeName, type PlanNode } from "./plan.js";
 
 export type DiskChange = "CREATE" | "UPDATE" | "DELETE";

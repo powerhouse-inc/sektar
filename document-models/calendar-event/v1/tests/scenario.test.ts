@@ -1,9 +1,4 @@
-import {
-  captureEvent,
-  isCalendarEventDocument,
-  reducer,
-  utils,
-} from "document-models/calendar-event/v1";
+import { captureEvent, isCalendarEventDocument, reducer, utils } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const AT = "2026-10-28T12:00:00.000Z";

@@ -1,16 +1,4 @@
-import {
-  addItem,
-  approveReport,
-  reducer,
-  reimburseReport,
-  rejectReport,
-  removeItem,
-  setReportDetails,
-  submitReport,
-  updateItem,
-  utils,
-  type ExpenseReportDocument,
-} from "document-models/expense-report/v1";
+import { addItem, approveReport, reducer, reimburseReport, rejectReport, removeItem, setReportDetails, submitReport, updateItem, utils, type ExpenseReportDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const T = "2026-10-10T09:00:00.000Z";

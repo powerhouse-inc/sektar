@@ -1,32 +1,6 @@
-/**
- * Capture and identity, through the real reducers.
- *
- * The centrepiece is the permutation test: three sightings of one object,
- * applied in all six orders, must always end as one source answering to all
- * three identifiers. Order-independence is the entire claim of resolving by
- * identifier rather than by position, and six orders prove it where one
- * sample would only fail to disprove it.
- *
- * Errors are asserted through `operations.global[i].error`, never
- * `.toThrow()` — a throwing reducer still records its operation.
- */
-import {
-  addAlias,
-  attachToSource,
-  captureSource,
-  detachFromSource,
-  discardCollection,
-  mergeSources,
-  reducer,
-  removeAlias,
-  restoreCollection,
-  splitSource,
-  tagSource,
-  utils,
-  type OriginalSourceCollectionDocument,
-} from "document-models/original-source-collection/v1";
+import { addAlias, attachToSource, captureSource, detachFromSource, discardCollection, mergeSources, reducer, removeAlias, restoreCollection, splitSource, tagSource, utils, type OriginalSourceCollectionDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
-import { conflictingIdentifiers } from "../src/identity.js";
+import { conflictingIdentifiers } from "../identity.js";
 
 type Doc = OriginalSourceCollectionDocument;
 

@@ -1,17 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addItem,
-  AddItemInputSchema,
-  isExpenseReportDocument,
-  reducer,
-  removeItem,
-  RemoveItemInputSchema,
-  setReportDetails,
-  SetReportDetailsInputSchema,
-  updateItem,
-  UpdateItemInputSchema,
-  utils,
-} from "document-models/expense-report/v1";
+import { addItem, isExpenseReportDocument, reducer, removeItem, setReportDetails, updateItem, utils } from "../../compat/v1/index.js";
+import { AddItemInputSchema, RemoveItemInputSchema, SetReportDetailsInputSchema, UpdateItemInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("ItemsOperations", () => {

@@ -1,26 +1,4 @@
-/**
- * Distyra, the bank aggregator, as the transaction workflows that predate
- * integrations run it (relocated, not redesigned): on a schedule (banks
- * allow about four unattended fetches a day), pull the latest transactions
- * of one bank connection, then import each account's onto its Sektar bank
- * account; import skips references the account already holds. Distyra
- * keeps its own history, so there is no backfill. The connection is an API
- * key the integration is given, shared with others.
- *
- * The transactions a bank hands over rarely reach back to the day an account
- * was opened, so their sum is short of the balance. After the imports the
- * workflow reads the bank's own balances and brings each account to its one
- * (the piece's Read Balances decides whether a run can afford the fetch:
- * always on Sync now, otherwise once a day when the schedule leaves one).
- *
- * A scheduled run is unattended and uses one of the connection's four daily
- * fetches. A manual refresh fires the workflow with the person on screen
- * (`trigger.payload.psu`: their public address and browser), which the pull
- * sends to the bank as Psu-Ip-Address and Psu-User-Agent: such a fetch is the
- * person's own and does not count (200 a day). The `?` makes both null on a
- * scheduled run, which carries no payload.
- */
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { DISTYRA_PIECE, DISTYRA_PIECE_VERSION } from "../pieces.js";
 import type { StepSpec } from "../workflow-spec.js";
 import { scheduleTrigger, scheduleWords } from "./schedule.js";

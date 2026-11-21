@@ -14,8 +14,8 @@ import {
   actions as connectionActions,
   REACTOR_CONNECTOR_ID,
 } from "@powerhousedao/workflow/document-models/connection";
-import { actions, type IntegrationAction } from "document-models/integration";
-import type { IntegrationState } from "document-models/integration";
+import { actions, type IntegrationAction } from "../../../document-models/integration/compat/v1/index.js";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { useEffect, useState } from "react";
 import { useWorkflowRuntimeUrl } from "./workflow-runtime.js";
 

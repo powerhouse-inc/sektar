@@ -1,13 +1,5 @@
-/**
- * Status, progress, and the controls that move between them.
- *
- * Only the transitions the document will actually accept are enabled: the
- * reducers refuse the rest by name, and a button certain to produce an error
- * is worse than no button. Each disabled control keeps its tooltip, so the
- * reason is readable rather than merely enforced.
- */
-import type { OriginalSourceQueueAction } from "document-models/original-source-queue";
-import { actions } from "document-models/original-source-queue";
+import type { OriginalSourceQueueAction } from "../../../document-models/original-source-queue/compat/v1/index.js";
+import { actions } from "../../../document-models/original-source-queue/compat/v1/index.js";
 import { BTN, BTN_PRIMARY, CARD } from "./lib.js";
 
 const TONE: Record<string, string> = {

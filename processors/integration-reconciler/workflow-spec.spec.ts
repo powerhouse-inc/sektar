@@ -1,4 +1,4 @@
-import { utils } from "document-models/integration/v1";
+import { utils, reducer } from "../../document-models/integration/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import {
   createActions,
@@ -6,7 +6,6 @@ import {
 } from "../../editors/sektar/kit/integrations.js";
 import { backfillWorkflowSpec, liveWorkflowSpec } from "./backfill-workflow.js";
 import { googleCalendar } from "./providers/google-calendar.js";
-import { reducer } from "document-models/integration/v1";
 import {
   buildWorkflow,
   humanSeconds,

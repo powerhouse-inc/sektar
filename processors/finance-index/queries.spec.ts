@@ -7,9 +7,9 @@
  * `.spec.ts` so codegen never claims the filename.
  */
 import { PGlite } from "@electric-sql/pglite";
-import { utils as contactUtils } from "document-models/contact";
-import { utils as expenseUtils } from "document-models/expense-report";
-import { utils as invoiceUtils, type InvoiceDocument } from "document-models/invoice/v2";
+import { utils as contactUtils } from "../../document-models/contact/compat/v1/index.js";
+import { utils as expenseUtils } from "../../document-models/expense-report/compat/v1/index.js";
+import { utils as invoiceUtils, type InvoiceDocument } from "../../document-models/invoice/compat/v2/index.js";
 import {
   type DatabaseConnection,
   type Driver,

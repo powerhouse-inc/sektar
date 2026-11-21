@@ -1,7 +1,7 @@
 // The invoice as its PDF will be: the very HTML that Print turns into the PDF
 // (kit/invoice-print.ts), shown as an A4 sheet scaled to the column. What is
 // seen here is what is printed, not a second rendering that could drift.
-import type { InvoiceState } from "document-models/invoice";
+import type { InvoiceState } from "../../../../document-models/invoice/compat/v2/schema.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { invoicePrintHtml } from "../../kit/invoice-print.js";
 

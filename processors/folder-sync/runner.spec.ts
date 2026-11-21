@@ -1,6 +1,7 @@
-import { reducer, requestPull, requestSync, setLocalPath, setOptions, setTarget, utils, type FolderSyncDocument, type FolderSyncState } from "document-models/folder-sync/v1";
+import { reducer, requestPull, requestSync, setLocalPath, setOptions, setTarget, utils, type FolderSyncDocument } from "../../document-models/folder-sync/compat/v1/index.js";
+import { type FolderSyncState } from "../../document-models/folder-sync/compat/v1/schema.js";
 import type { Action } from "document-model";
-import { reducer as fileReducer, utils as fileUtils, type FileDocument } from "document-models/file/v1";
+import { reducer as fileReducer, utils as fileUtils, type FileDocument } from "../../document-models/file/compat/v1/index.js";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, readdir, rm, utimes, writeFile } from "node:fs/promises";

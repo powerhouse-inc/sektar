@@ -2,13 +2,8 @@
 // dates, the lines (re-billed costs with what they cost and the rate), the
 // VAT breakdown and its legal mentions, the totals and how to pay. It reads
 // the document only, so the preview pane and the side panels share it.
-import {
-  computeTotals,
-  findRate,
-  originalRate,
-  type InvoiceParty,
-  type InvoiceState,
-} from "document-models/invoice";
+import { computeTotals, findRate, originalRate } from "../../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceParty, type InvoiceState } from "../../../../document-models/invoice/compat/v2/schema.js";
 import type { ReactNode } from "react";
 import { fmtDate, money } from "../../kit/format.js";
 import {

@@ -1,17 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  approveReport,
-  ApproveReportInputSchema,
-  isExpenseReportDocument,
-  reducer,
-  reimburseReport,
-  ReimburseReportInputSchema,
-  rejectReport,
-  RejectReportInputSchema,
-  submitReport,
-  SubmitReportInputSchema,
-  utils,
-} from "document-models/expense-report/v1";
+import { approveReport, isExpenseReportDocument, reducer, reimburseReport, rejectReport, submitReport, utils } from "../../compat/v1/index.js";
+import { ApproveReportInputSchema, ReimburseReportInputSchema, RejectReportInputSchema, SubmitReportInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("ApprovalOperations", () => {

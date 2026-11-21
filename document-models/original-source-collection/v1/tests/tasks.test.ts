@@ -1,17 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  assignTask,
-  AssignTaskInputSchema,
-  createTask,
-  CreateTaskInputSchema,
-  isOriginalSourceCollectionDocument,
-  reducer,
-  setTaskDescription,
-  SetTaskDescriptionInputSchema,
-  setTaskStatus,
-  SetTaskStatusInputSchema,
-  utils,
-} from "document-models/original-source-collection/v1";
+import { assignTask, createTask, isOriginalSourceCollectionDocument, reducer, setTaskDescription, setTaskStatus, utils } from "../../compat/v1/index.js";
+import { AssignTaskInputSchema, CreateTaskInputSchema, SetTaskDescriptionInputSchema, SetTaskStatusInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("TasksOperations", () => {

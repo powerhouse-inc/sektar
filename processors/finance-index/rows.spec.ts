@@ -1,30 +1,9 @@
-/**
- * What the finance index writes for an invoice and a bank account, and how
- * the dashboard folds its queries.
- *
- * `.spec.ts` so codegen never claims the filename.
- */
-import type { BankAccountState, Transaction } from "document-models/bank-account";
-import { utils as contactUtils, type ContactState } from "document-models/contact";
-import {
-  utils as expenseUtils,
-  type ExpenseReportState,
-} from "document-models/expense-report";
-import {
-  addAttachment,
-  addLine,
-  computeTotals,
-  issueInvoice,
-  recordPayment,
-  reducer,
-  setBuyer,
-  setCurrency,
-  setExchangeRate,
-  setHeader,
-  setSeller,
-  utils,
-  type InvoiceDocument,
-} from "document-models/invoice/v2";
+import type { BankAccountState, Transaction } from "../../document-models/bank-account/compat/v1/schema.js";
+import { utils as contactUtils } from "../../document-models/contact/compat/v1/index.js";
+import { type ContactState } from "../../document-models/contact/compat/v1/schema.js";
+import { utils as expenseUtils } from "../../document-models/expense-report/compat/v1/index.js";
+import { type ExpenseReportState } from "../../document-models/expense-report/compat/v1/schema.js";
+import { addAttachment, addLine, computeTotals, issueInvoice, recordPayment, reducer, setBuyer, setCurrency, setExchangeRate, setHeader, setSeller, utils, type InvoiceDocument } from "../../document-models/invoice/compat/v2/index.js";
 import { describe, expect, it } from "vitest";
 import {
   CATEGORY,

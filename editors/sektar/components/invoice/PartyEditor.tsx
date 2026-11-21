@@ -1,13 +1,8 @@
 // Seller and buyer: a card each, edited in a modal (a party is one thing to
 // get right, not twelve fields to commit one by one). The other party can
 // come from a contact; our side from the last invoice.
-import {
-  actions,
-  type InvoiceAction,
-  type InvoiceParty,
-  type InvoiceState,
-  type SetBuyerInput,
-} from "document-models/invoice";
+import { actions, type InvoiceAction } from "../../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceParty, type InvoiceState, type SetBuyerInput } from "../../../../document-models/invoice/compat/v2/schema.js";
 import { useState } from "react";
 import {
   partyFromContactRow,

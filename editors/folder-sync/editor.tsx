@@ -1,5 +1,5 @@
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import { useSelectedFolderSyncDocument } from "document-models/folder-sync";
+import { useSelectedFolderSyncDocument } from "../../document-models/folder-sync/compat/v1/index.js";
 import { FolderSyncDetail } from "../sektar/components/folder-sync/FolderSyncDetail.js";
 import { SyncSprite } from "../sektar/kit/sync-glyphs.js";
 import { Sprite } from "../sektar/kit/ui.js";

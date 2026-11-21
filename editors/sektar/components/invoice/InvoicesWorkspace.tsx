@@ -15,16 +15,8 @@
 // The list is index rows, windowed and fetched page by page where the reader
 // is; only the invoice that is open is loaded as a document.
 import { dispatchActions, makeNodeSlug, openTarget, useAttachments } from "@powerhousedao/reactor-browser";
-import {
-  actions,
-  computeTotals,
-  useInvoiceDocumentById,
-  type InvoiceAction,
-  type InvoiceDirection,
-  type InvoiceDocument,
-  type InvoiceLine,
-  type InvoiceState,
-} from "document-models/invoice";
+import { actions, computeTotals, useInvoiceDocumentById, type InvoiceAction, type InvoiceDocument } from "../../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceDirection, type InvoiceLine, type InvoiceState } from "../../../../document-models/invoice/compat/v2/schema.js";
 import { Component, memo, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useFillHeight, useNarrow } from "../../../backfills/components/measure.js";
 import { SEKTAR_DRIVE_SLUG } from "../../kit/data.js";

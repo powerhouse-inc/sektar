@@ -1,15 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isInvoiceDocument,
-  issueInvoice,
-  IssueInvoiceInputSchema,
-  recordPayment,
-  RecordPaymentInputSchema,
-  reducer,
-  utils,
-  voidInvoice,
-  VoidInvoiceInputSchema,
-} from "document-models/invoice/v1";
+import { isInvoiceDocument, issueInvoice, recordPayment, reducer, utils, voidInvoice } from "../../compat/v1/index.js";
+import { IssueInvoiceInputSchema, RecordPaymentInputSchema, VoidInvoiceInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("LifecycleOperations", () => {

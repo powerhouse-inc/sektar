@@ -15,10 +15,7 @@ import {
   useSelectedDrive,
   useSelectedNode,
 } from "@powerhousedao/reactor-browser";
-import {
-  isOriginalSourceQueueDocument,
-  type OriginalSourceQueueDocument,
-} from "document-models/original-source-queue";
+import { isOriginalSourceQueueDocument, type OriginalSourceQueueDocument } from "../../../document-models/original-source-queue/compat/v1/index.js";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   useQueueRows,

@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsBankAccountDocument,
-  assertIsBankAccountState,
-  bankAccountDocumentType,
-  initialGlobalState,
-  initialLocalState,
-  isBankAccountDocument,
-  isBankAccountState,
-  utils,
-} from "document-models/bank-account/v1";
+import { assertIsBankAccountDocument, assertIsBankAccountState, initialGlobalState, initialLocalState, isBankAccountDocument, isBankAccountState, utils } from "../../compat/v1/index.js";
+import { bankAccountDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

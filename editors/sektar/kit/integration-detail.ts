@@ -1,14 +1,4 @@
-/**
- * The integration detail page (design system: Patterns · Integrations ·
- * Detail): what the live updates brought in, the runs behind them, the
- * backfills and what the reconciler found. Pure: the page reads the
- * integration, the runtime's runs and the backfill queues, and these turn
- * them into the words it shows.
- */
-import type {
-  IntegrationKind,
-  IntegrationState,
-} from "document-models/integration";
+import type { IntegrationKind, IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import type { QueueProgress } from "../../backfills/progress.js";
 import { ago } from "./folder-sync.js";
 import { intervalLabel, sliceUnit } from "./integrations.js";

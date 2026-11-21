@@ -7,8 +7,9 @@ import type { IDriveWriteClient, IReactorReadClient } from "@powerhousedao/react
 import type { IProcessorHostModule } from "@powerhousedao/reactor-browser";
 import { RelationalDbProcessor, type IProcessorDispatch } from "@powerhousedao/shared/processors";
 import type { Action, OperationWithContext } from "document-model";
-import { utils as fileUtils } from "document-models/file";
-import { actions, type FolderSyncState } from "document-models/folder-sync";
+import { utils as fileUtils } from "../../document-models/file/compat/v1/index.js";
+import { actions } from "../../document-models/folder-sync/compat/v1/index.js";
+import { type FolderSyncState } from "../../document-models/folder-sync/compat/v1/schema.js";
 import { randomUUID } from "node:crypto";
 import { watch, type FSWatcher } from "node:fs";
 import { readFile } from "node:fs/promises";

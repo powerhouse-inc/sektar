@@ -1,12 +1,4 @@
-import {
-  recordRates,
-  reducer,
-  removeRate,
-  setManualRate,
-  setPair,
-  utils,
-  type CurrencyPairDocument,
-} from "document-models/currency-pair/v1";
+import { recordRates, reducer, removeRate, setManualRate, setPair, utils, type CurrencyPairDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const T = "2026-11-12T16:30:00.000Z";

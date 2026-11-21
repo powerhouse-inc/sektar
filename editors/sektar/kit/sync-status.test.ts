@@ -1,4 +1,5 @@
-import { utils, type IntegrationState } from "document-models/integration/v1";
+import { utils } from "../../../document-models/integration/compat/v1/index.js";
+import { type IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import {
   bringsMailFor,

@@ -1,5 +1,4 @@
-import { reducer, utils } from "document-models/integration/v1";
-import { actions } from "document-models/integration";
+import { reducer, utils, actions } from "../../../document-models/integration/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import {
   aboutDuration,

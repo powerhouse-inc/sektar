@@ -1,11 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isCurrencyPairDocument,
-  reducer,
-  setPair,
-  SetPairInputSchema,
-  utils,
-} from "document-models/currency-pair/v1";
+import { isCurrencyPairDocument, reducer, setPair, utils } from "../../compat/v1/index.js";
+import { SetPairInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("PairOperations", () => {

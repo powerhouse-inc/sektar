@@ -10,7 +10,7 @@ import {
   useSelectedDrive,
   useSelectedNode,
 } from "@powerhousedao/reactor-browser";
-import { useTripDocumentById, type TripAction } from "document-models/trip";
+import { useTripDocumentById, type TripAction } from "../../../document-models/trip/compat/v1/index.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFillHeight, useNarrow } from "../../backfills/components/measure.js";
 import { TripOverview } from "../../sektar/components/trip/TripOverview.js";

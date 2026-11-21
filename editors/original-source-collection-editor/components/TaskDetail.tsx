@@ -1,16 +1,6 @@
-/**
- * One task, at full width.
- *
- * A task is mostly a sentence and a state, so the pane is mostly a place to
- * write the sentence properly. The link to its source is the useful part:
- * the reason you opened the task is usually to go and look at the thing.
- */
-import type {
-  OriginalSource,
-  OriginalSourceCollectionAction,
-  ProcessingTask,
-} from "document-models/original-source-collection";
-import { actions } from "document-models/original-source-collection";
+import type { OriginalSource, ProcessingTask } from "../../../document-models/original-source-collection/compat/v1/schema.js";
+import type { OriginalSourceCollectionAction } from "../../../document-models/original-source-collection/compat/v1/index.js";
+import { actions } from "../../../document-models/original-source-collection/compat/v1/index.js";
 import { BTN, INPUT, PILL, TASK_PILL, instant } from "./lib.js";
 
 const TASK_STATUSES = [

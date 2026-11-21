@@ -18,11 +18,8 @@ import {
   useSelectedDrive,
   useSelectedNode,
 } from "@powerhousedao/reactor-browser";
-import {
-  isEmailDocument,
-  type EmailAttachment,
-  type EmailDocument,
-} from "document-models/email";
+import { isEmailDocument, type EmailDocument } from "../../../document-models/email/compat/v1/index.js";
+import { type EmailAttachment } from "../../../document-models/email/compat/v1/schema.js";
 import {
   memo,
   useCallback,

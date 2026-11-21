@@ -107,15 +107,15 @@ vi.mock("../../../../editors/sektar/kit/finance-index.js", async (original) => (
   }),
 }));
 
-vi.mock("document-models/contact", async (original) => ({
+vi.mock("../../../../document-models/contact/compat/v1/index.js", async (original) => ({
   ...(await original<object>()),
   useContactDocumentById: () => [undefined],
 }));
-vi.mock("document-models/invoice", async (original) => ({
+vi.mock("../../../../document-models/invoice/compat/v2/index.js", async (original) => ({
   ...(await original<object>()),
   useInvoiceDocumentById: () => [undefined],
 }));
-vi.mock("document-models/expense-report", async (original) => ({
+vi.mock("../../../../document-models/expense-report/compat/v1/index.js", async (original) => ({
   ...(await original<object>()),
   useExpenseReportDocumentById: () => [undefined],
 }));

@@ -1,16 +1,5 @@
-import {
-  reducer,
-  utils,
-  type IntegrationAction,
-  type IntegrationDocument,
-} from "document-models/integration/v1";
-import {
-  actions as osq,
-  reducer as queueReducer,
-  utils as queueUtils,
-  type OriginalSourceQueueAction,
-  type OriginalSourceQueueDocument,
-} from "document-models/original-source-queue";
+import { reducer, utils, type IntegrationAction, type IntegrationDocument } from "../../document-models/integration/compat/v1/index.js";
+import { actions as osq, reducer as queueReducer, utils as queueUtils, type OriginalSourceQueueAction, type OriginalSourceQueueDocument } from "../../document-models/original-source-queue/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import {
   createActions,
@@ -372,7 +361,7 @@ describe("the live workflow", () => {
     w.signIn();
     await w.pass();
     const id = w.doc.state.global.resources.liveWorkflowId!;
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
 
     // The user turns live updates off: applied, no fix logged
     w.act(actions.setLiveEnabled({ enabled: false }));
@@ -469,7 +458,7 @@ describe("the live workflow", () => {
     await w.pass();
     const first = w.doc.state.global.resources.liveWorkflowId!;
     w.workflows.delete(first);
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     w.act(
       actions.requestCheck({
         id: "r1",
@@ -748,7 +737,7 @@ describe("the history", () => {
   it("follows the backfill switch, leaving the queue where it was", async () => {
     const { w, s, ahead, history } = await ready();
     w.walk(ahead.documentId!, 5);
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     w.act(actions.setBackfillEnabled({ enabled: false }));
     await w.pass();
     expect(history().status).toBe("DISABLED");
@@ -791,7 +780,7 @@ describe("the history", () => {
 
   it("moves on when the backfill it walks is removed, quietly", async () => {
     const { w, s, ahead, back, history } = await ready();
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     // The app deletes the queue and removes the item
     w.queues.delete(ahead.documentId!);
     w.act(actions.removeBackfill({ id: ahead.id }));
@@ -813,7 +802,7 @@ describe("the history", () => {
   });
 
   it("files mail into the Mail drive it finds, and builds nothing while there is none", async () => {
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     const w = world("READ", [
       actions.initialize({ kind: "EMAIL", provider: "gmail" }),
       actions.setEmailSource({
@@ -856,7 +845,7 @@ describe("the history", () => {
   });
 
   it("fills a gap between backfills with one more, newest first, once", async () => {
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     const w = world("READ", [
       actions.initialize({ kind: "EMAIL", provider: "gmail" }),
       actions.setEmailSource({
@@ -934,7 +923,7 @@ describe("the history", () => {
 
   it("takes its queues down with the integration", async () => {
     const { w, s, ahead, back } = await ready();
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     w.act(actions.archive({}));
     w.writes.length = 0;
     await w.pass();
@@ -951,7 +940,7 @@ describe("the history", () => {
 
 describe("a mail integration's sign-in", () => {
   async function mail(address: string) {
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     const w = world("READ", [
       actions.initialize({ kind: "EMAIL", provider: "gmail" }),
       actions.setEmailSource({ mailbox: "Pre-KSDC", address, folders: [] }),
@@ -985,7 +974,7 @@ describe("a mail integration's sign-in", () => {
   });
 
   it("asks for the right account without naming a computer in an environment", async () => {
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     const w = world("READ", [
       actions.initialize({ kind: "EMAIL", provider: "gmail" }),
       actions.setEmailSource({
@@ -1017,7 +1006,7 @@ describe("a mail integration's sign-in", () => {
 
 describe("an integration on a connection it is given (Distyra)", () => {
   async function bank() {
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     const w = world("READ", [
       actions.initialize({ kind: "TRANSACTIONS", provider: "distyra" }),
       actions.setTransactionsSource({
@@ -1173,7 +1162,7 @@ describe("a reconcile pass", () => {
     await w.pass();
     const since = w.doc.state.global.check?.issues[0]?.since;
     w.act({
-      ...(await import("document-models/integration/v1")).actions.requestCheck({
+      ...(await import("../../document-models/integration/compat/v1/index.js")).actions.requestCheck({
         id: "r1",
         requestedAt: "2026-10-28T10:01:00.000Z",
       }),
@@ -1200,7 +1189,7 @@ describe("a reconcile pass", () => {
     await w.pass();
     const c = w.connections.get("conn-1")!;
     w.connections.set("conn-1", { ...c, status: "OK", signedIn: true });
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     w.act(actions.setAccess({ access: "READ_WRITE" }));
     await w.pass();
     expect(w.connections.get("conn-1")?.scopes.sort()).toEqual(
@@ -1282,7 +1271,7 @@ describe("a reconcile pass", () => {
     await w.pass();
     w.connections.delete("conn-1");
     w.act(
-      (await import("document-models/integration/v1")).actions.setLiveEnabled({
+      (await import("../../document-models/integration/compat/v1/index.js")).actions.setLiveEnabled({
         enabled: false,
       }),
     );
@@ -1311,7 +1300,7 @@ describe("a reconcile pass", () => {
   it("takes down what a removed integration built, then the integration", async () => {
     const w = world();
     await w.pass();
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     w.act(actions.archive({}));
     w.writes.length = 0;
     await w.pass();
@@ -1322,7 +1311,7 @@ describe("a reconcile pass", () => {
   it("leaves a removed integration to the switchboard that runs it", async () => {
     const w = world();
     await w.pass({ reactorId: "switchboard@cloud", label: "cloud" });
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     w.act(actions.archive({}));
     w.writes.length = 0;
     await w.pass();
@@ -1331,7 +1320,7 @@ describe("a reconcile pass", () => {
 
   it("removes one that never got a runner or built anything", async () => {
     const w = world();
-    const { actions } = await import("document-models/integration/v1");
+    const { actions } = await import("../../document-models/integration/compat/v1/index.js");
     w.act(actions.archive({}));
     await w.pass();
     expect(w.writes).toEqual(["delete integration"]);

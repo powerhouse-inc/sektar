@@ -1,11 +1,4 @@
-/**
- * What a provider brings to an integration (integrations design §3a): the
- * connection to make, the live workflow's trigger and steps, and the steps a
- * backfill slice runs after the queue's for-every trigger. Everything else
- * (claiming, sign-in, queues, plugging, drift, health, teardown) is the
- * reconciler core's, the same for every kind.
- */
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import type { DriftWords, StepSpec, TriggerSpec } from "../workflow-spec.js";
 
 export type ConnectionSpec = {

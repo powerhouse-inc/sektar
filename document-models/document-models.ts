@@ -1,38 +1,36 @@
-import { BankAccount as BankAccountV1 } from "document-models/bank-account/v1";
-import { BooksSettings as BooksSettingsV1 } from "document-models/books-settings/v1";
-import { CalendarEvent as CalendarEventV1 } from "document-models/calendar-event/v1";
-import { Contact as ContactV1 } from "document-models/contact/v1";
-import { CurrencyPair as CurrencyPairV1 } from "document-models/currency-pair/v1";
-import { Email as EmailV1 } from "document-models/email/v1";
-import { ExpenseReport as ExpenseReportV1 } from "document-models/expense-report/v1";
-import { File as FileV1 } from "document-models/file/v1";
-import { FolderSync as FolderSyncV1 } from "document-models/folder-sync/v1";
-import { Integration as IntegrationV1 } from "document-models/integration/v1";
-import { Invoice as InvoiceV1 } from "document-models/invoice/v1";
-import { Invoice as InvoiceV2 } from "document-models/invoice/v2";
-import { OriginalSourceCollection as OriginalSourceCollectionV1 } from "document-models/original-source-collection/v1";
-import { OriginalSourceQueue as OriginalSourceQueueV1 } from "document-models/original-source-queue/v1";
-import { Trip as TripV1 } from "document-models/trip/v1";
-
 /**
  * WARNING: DO NOT EDIT
  * This file is auto-generated and updated by codegen
  */
+import * as codeFirstSource0 from "./bank-account/index.js";
+import * as codeFirstSource1 from "./books-settings/index.js";
+import * as codeFirstSource2 from "./calendar-event/index.js";
+import * as codeFirstSource3 from "./contact/index.js";
+import * as codeFirstSource4 from "./currency-pair/index.js";
+import * as codeFirstSource5 from "./email/index.js";
+import * as codeFirstSource6 from "./expense-report/index.js";
+import * as codeFirstSource7 from "./file/index.js";
+import * as codeFirstSource8 from "./folder-sync/index.js";
+import * as codeFirstSource9 from "./integration/index.js";
+import * as codeFirstSource10 from "./invoice/index.js";
+import * as codeFirstSource11 from "./original-source-collection/index.js";
+import * as codeFirstSource12 from "./original-source-queue/index.js";
+import * as codeFirstSource13 from "./trip/index.js";
 
 export const documentModels = [
-  BankAccountV1,
-  BooksSettingsV1,
-  CalendarEventV1,
-  ContactV1,
-  CurrencyPairV1,
-  EmailV1,
-  ExpenseReportV1,
-  FileV1,
-  FolderSyncV1,
-  IntegrationV1,
-  InvoiceV1,
-  InvoiceV2,
-  OriginalSourceCollectionV1,
-  OriginalSourceQueueV1,
-  TripV1,
+  codeFirstSource0.BankAccount,
+  codeFirstSource1.BooksSettings,
+  codeFirstSource2.CalendarEvent,
+  codeFirstSource3.Contact,
+  codeFirstSource4.CurrencyPair,
+  codeFirstSource5.Email,
+  codeFirstSource6.ExpenseReport,
+  codeFirstSource7.File,
+  codeFirstSource8.FolderSync,
+  codeFirstSource9.Integration,
+  codeFirstSource10.Invoice,
+  codeFirstSource10.InvoiceV1,
+  codeFirstSource11.OriginalSourceCollection,
+  codeFirstSource12.OriginalSourceQueue,
+  codeFirstSource13.Trip,
 ] as const;

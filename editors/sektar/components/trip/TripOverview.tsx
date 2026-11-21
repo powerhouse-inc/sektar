@@ -2,19 +2,8 @@
 // what it cost per kind (and what was billed on), and the documents behind
 // it. Every row opens its form; the forms dispatch to the trip.
 import { useAttachments } from "@powerhousedao/reactor-browser";
-import {
-  destinationLine,
-  itinerary,
-  stayNights,
-  tripDays,
-  tripNights,
-  tripTotals,
-  type ItineraryEntry,
-  type TripAttachment,
-  type TripCost,
-  type TripDocument,
-  type TripState,
-} from "document-models/trip";
+import { destinationLine, itinerary, stayNights, tripDays, tripNights, tripTotals, type ItineraryEntry, type TripDocument } from "../../../../document-models/trip/compat/v1/index.js";
+import { type TripAttachment, type TripCost, type TripState } from "../../../../document-models/trip/compat/v1/schema.js";
 import { useMemo, useState, type ReactNode } from "react";
 import { money, plural } from "../../kit/format.js";
 import { Glyph, GlyphTile } from "../../kit/trip-glyphs.js";

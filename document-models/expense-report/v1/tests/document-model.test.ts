@@ -1,22 +1,5 @@
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-/**
- * This is a scaffold file meant for customization:
- * - change it by adding new tests or modifying the existing ones
- */
-
-import {
-  assertIsExpenseReportDocument,
-  assertIsExpenseReportState,
-  expenseReportDocumentType,
-  initialGlobalState,
-  initialLocalState,
-  isExpenseReportDocument,
-  isExpenseReportState,
-  utils,
-} from "document-models/expense-report/v1";
+import { assertIsExpenseReportDocument, assertIsExpenseReportState, initialGlobalState, initialLocalState, isExpenseReportDocument, isExpenseReportState, utils } from "../../compat/v1/index.js";
+import { expenseReportDocumentType } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 

@@ -1,15 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addLine,
-  AddLineInputSchema,
-  isInvoiceDocument,
-  reducer,
-  removeLine,
-  RemoveLineInputSchema,
-  updateLine,
-  UpdateLineInputSchema,
-  utils,
-} from "document-models/invoice/v1";
+import { addLine, isInvoiceDocument, reducer, removeLine, updateLine, utils } from "../../compat/v1/index.js";
+import { AddLineInputSchema, RemoveLineInputSchema, UpdateLineInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("LinesOperations", () => {

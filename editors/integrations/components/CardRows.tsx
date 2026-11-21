@@ -1,5 +1,6 @@
 import { dispatchActions } from "@powerhousedao/reactor-browser";
-import { actions, type IntegrationState } from "document-models/integration";
+import { actions } from "../../../document-models/integration/compat/v1/index.js";
+import { type IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import type { ReactNode } from "react";
 import type { QueueProgress } from "../../backfills/progress.js";
 import {

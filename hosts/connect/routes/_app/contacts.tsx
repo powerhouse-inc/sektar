@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useContactDocumentById } from "document-models/contact";
-import { useInvoiceDocumentById } from "document-models/invoice";
+import { useContactDocumentById } from "../../../../document-models/contact/compat/v1/index.js";
+import { useInvoiceDocumentById } from "../../../../document-models/invoice/compat/v2/index.js";
 import { useEffect, useRef, useState } from "react";
 import {
   ContactDetail,

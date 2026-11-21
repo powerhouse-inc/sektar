@@ -1,6 +1,6 @@
 // One attached document in the preview pane: its bytes (PDF, image, text),
 // the document it links to, or the link itself; then what it is.
-import type { InvoiceAttachment } from "document-models/invoice";
+import type { InvoiceAttachment } from "../../../../document-models/invoice/compat/v2/schema.js";
 import type { ReactNode } from "react";
 import { bytes } from "../../kit/files.js";
 import { fmtDate } from "../../kit/format.js";

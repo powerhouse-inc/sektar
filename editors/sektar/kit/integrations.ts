@@ -8,14 +8,8 @@
 import type { QueueProgress } from "../../backfills/progress.js";
 import { ago } from "./folder-sync.js";
 import type { TriggerState } from "./workflow-runtime.js";
-import {
-  actions,
-  type IntegrationAccess,
-  type IntegrationAction,
-  type IntegrationKind,
-  type IntegrationState,
-  type IntervalUnit,
-} from "document-models/integration";
+import { actions, type IntegrationAction } from "../../../document-models/integration/compat/v1/index.js";
+import { type IntegrationAccess, type IntegrationKind, type IntegrationState, type IntervalUnit } from "../../../document-models/integration/compat/v1/schema.js";
 import type { BadgeTone } from "./format.js";
 import type { IconName } from "./ui.js";
 

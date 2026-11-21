@@ -1,23 +1,11 @@
 // Formatting, labels and tone maps shared by the boards, the side panels and
 // the document editors. Pure functions over document state; no React except
 // the small `useNow` clock.
-import type { TransactionCategory } from "document-models/bank-account";
-import type { ExpenseStatus, PaidWith } from "document-models/expense-report";
-import type { ContactKind } from "document-models/contact";
-import {
-  computeTotals,
-  findRate,
-  type InvoiceDirection,
-  type InvoiceParty,
-  type InvoiceState,
-  type InvoiceStatus,
-  type PaymentMethod,
-} from "document-models/invoice";
-import type {
-  TransactionStatus,
-  AccountKind,
-} from "document-models/bank-account";
-import type { ExpenseReportState } from "document-models/expense-report";
+import type { TransactionCategory, TransactionStatus, AccountKind } from "../../../document-models/bank-account/compat/v1/schema.js";
+import type { ExpenseStatus, PaidWith, ExpenseReportState } from "../../../document-models/expense-report/compat/v1/schema.js";
+import type { ContactKind } from "../../../document-models/contact/compat/v1/schema.js";
+import { computeTotals, findRate } from "../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceDirection, type InvoiceParty, type InvoiceState, type InvoiceStatus, type PaymentMethod } from "../../../document-models/invoice/compat/v2/schema.js";
 import { useEffect, useState } from "react";
 
 /* ------------------------------------------------------------------ money */

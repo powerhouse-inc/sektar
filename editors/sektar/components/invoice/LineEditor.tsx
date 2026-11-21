@@ -6,18 +6,8 @@
 // attaches it to that line.
 import { useAttachments, useEditorFileDrop } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import {
-  actions,
-  findRate,
-  lineNet,
-  lineProblem,
-  originalRate,
-  type InvoiceAction,
-  type InvoiceAttachment,
-  type InvoiceLine,
-  type InvoiceState,
-  type VatCategory,
-} from "document-models/invoice";
+import { actions, findRate, lineNet, lineProblem, originalRate, type InvoiceAction } from "../../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceAttachment, type InvoiceLine, type InvoiceState, type VatCategory } from "../../../../document-models/invoice/compat/v2/schema.js";
 import { useMemo, useRef, useState, type DragEvent } from "react";
 import { fileKind } from "../../kit/files.js";
 import { fmtDate, fromDateInput, money, toDateInput } from "../../kit/format.js";

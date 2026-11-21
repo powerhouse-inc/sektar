@@ -15,7 +15,7 @@ import {
   useRelationalQuery,
 } from "@powerhousedao/reactor-browser";
 import type { DocumentDriveDocument } from "@powerhousedao/shared/document-drive";
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   cleanIds,

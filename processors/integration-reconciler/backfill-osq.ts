@@ -1,14 +1,5 @@
-/**
- * The backfill adapter for Original Source Queues (integrations design
- * §3.2): how the reconciler makes a queue from a date-range backfill item,
- * how far a queue has walked, and how the backfill workflow's trigger points
- * at it. Pure: the reconciler creates and reads documents through its IO.
- */
-import {
-  actions as osq,
-  type OriginalSourceQueueAction,
-} from "document-models/original-source-queue";
-import type { IntegrationState } from "document-models/integration";
+import { actions as osq, type OriginalSourceQueueAction } from "../../document-models/original-source-queue/compat/v1/index.js";
+import type { IntegrationState } from "../../document-models/integration/compat/v1/schema.js";
 import type { QueueState } from "../../editors/backfills/progress.js";
 import { slugOf } from "../../pieces/distyra/lib/osq/client.js";
 export {

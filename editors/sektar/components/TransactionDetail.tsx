@@ -7,12 +7,7 @@
 // `onChanged` tells the board what a write changed, so its rows follow
 // before the index catches up. The contact picker and the match candidates
 // come from the index too.
-import type {
-  AccountKind,
-  MatchKind,
-  TransactionCategory,
-  TransactionStatus,
-} from "document-models/bank-account";
+import type { AccountKind, MatchKind, TransactionCategory, TransactionStatus } from "../../../document-models/bank-account/compat/v1/schema.js";
 import {
   categorizeTransaction,
   excludeTransaction,

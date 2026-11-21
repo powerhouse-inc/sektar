@@ -2,8 +2,8 @@
 // failed, and what the workflow behind it is holding on to. Only the
 // transitions the document will accept are offered; the reducers refuse the
 // rest by name, and a button certain to produce an error is worse than none.
-import type { OriginalSourceQueueDocument } from "document-models/original-source-queue";
-import { actions, cursorLabel } from "document-models/original-source-queue";
+import type { OriginalSourceQueueDocument } from "../../../document-models/original-source-queue/compat/v1/index.js";
+import { actions, cursorLabel } from "../../../document-models/original-source-queue/compat/v1/index.js";
 import { useState } from "react";
 import {
   Alert,

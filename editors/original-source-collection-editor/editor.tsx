@@ -11,10 +11,8 @@
  * read in JavaScript.
  */
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import {
-  useSelectedOriginalSourceCollectionDocument,
-  type OscAttachment,
-} from "document-models/original-source-collection";
+import { useSelectedOriginalSourceCollectionDocument } from "../../document-models/original-source-collection/compat/v1/index.js";
+import { type OscAttachment } from "../../document-models/original-source-collection/compat/v1/schema.js";
 import { useEffect, useRef, useState } from "react";
 import { AttachmentPane } from "./components/AttachmentPane.js";
 import { CollectionInfoControl } from "./components/CollectionInfo.js";

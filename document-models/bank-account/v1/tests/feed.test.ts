@@ -1,21 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  categorizeTransaction,
-  CategorizeTransactionInputSchema,
-  excludeTransaction,
-  ExcludeTransactionInputSchema,
-  importTransactions,
-  ImportTransactionsInputSchema,
-  isBankAccountDocument,
-  matchTransaction,
-  MatchTransactionInputSchema,
-  reducer,
-  removePendingTransactions,
-  RemovePendingTransactionsInputSchema,
-  unmatchTransaction,
-  UnmatchTransactionInputSchema,
-  utils,
-} from "document-models/bank-account/v1";
+import { categorizeTransaction, excludeTransaction, importTransactions, isBankAccountDocument, matchTransaction, reducer, removePendingTransactions, unmatchTransaction, utils } from "../../compat/v1/index.js";
+import { CategorizeTransactionInputSchema, ExcludeTransactionInputSchema, ImportTransactionsInputSchema, MatchTransactionInputSchema, RemovePendingTransactionsInputSchema, UnmatchTransactionInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("FeedOperations", () => {

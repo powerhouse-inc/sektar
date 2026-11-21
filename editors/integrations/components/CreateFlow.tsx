@@ -5,11 +5,7 @@ import {
   useRenownAuth,
   useSelectedDrive,
 } from "@powerhousedao/reactor-browser";
-import type {
-  IntegrationAccess,
-  IntegrationKind,
-  IntervalUnit,
-} from "document-models/integration";
+import type { IntegrationAccess, IntegrationKind, IntervalUnit } from "../../../document-models/integration/compat/v1/schema.js";
 import { generateId } from "document-model";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {

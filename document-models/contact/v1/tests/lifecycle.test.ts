@@ -1,11 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  archiveContact,
-  ArchiveContactInputSchema,
-  isContactDocument,
-  reducer,
-  utils,
-} from "document-models/contact/v1";
+import { archiveContact, isContactDocument, reducer, utils } from "../../compat/v1/index.js";
+import { ArchiveContactInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("LifecycleOperations", () => {

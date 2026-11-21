@@ -1,13 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isOriginalSourceQueueDocument,
-  reducer,
-  setCursorDescription,
-  SetCursorDescriptionInputSchema,
-  setDescription,
-  SetDescriptionInputSchema,
-  utils,
-} from "document-models/original-source-queue/v1";
+import { isOriginalSourceQueueDocument, reducer, setCursorDescription, setDescription, utils } from "../../compat/v1/index.js";
+import { SetCursorDescriptionInputSchema, SetDescriptionInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("MetaOperations", () => {

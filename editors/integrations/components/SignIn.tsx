@@ -1,5 +1,5 @@
 import { desktopShell, dispatchActions } from "@powerhousedao/reactor-browser";
-import { actions } from "document-models/integration";
+import { actions } from "../../../document-models/integration/compat/v1/index.js";
 import { generateId } from "document-model";
 import { useEffect, useRef, useState } from "react";
 import type { IntegrationItem } from "../../sektar/kit/integration-index.js";

@@ -4,7 +4,7 @@ import {
   useRenownAuth,
 } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import { actions } from "document-models/integration";
+import { actions } from "../../../document-models/integration/compat/v1/index.js";
 import { useState } from "react";
 import { useHubDrive } from "../../sektar/kit/integration-index.js";
 import type { IntegrationItem } from "../../sektar/kit/integration-index.js";

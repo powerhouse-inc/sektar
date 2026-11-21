@@ -1,4 +1,4 @@
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { distyra } from "./distyra.js";
 import { gmail } from "./gmail.js";
 import { googleCalendar } from "./google-calendar.js";

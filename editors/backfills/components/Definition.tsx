@@ -2,15 +2,9 @@
 // loops over discovered work read from. Loops can only be defined while the
 // queue is a draft, matching what the reducers allow: every recorded
 // position is an index into this shape, so it cannot move under a walk.
-import type {
-  OriginalSourceQueueDocument,
-  OsqCollection,
-  OsqCursor,
-} from "document-models/original-source-queue";
-import {
-  actions,
-  cursorLabel,
-} from "document-models/original-source-queue";
+import type { OriginalSourceQueueDocument } from "../../../document-models/original-source-queue/compat/v1/index.js";
+import type { OsqCollection, OsqCursor } from "../../../document-models/original-source-queue/compat/v1/schema.js";
+import { actions, cursorLabel } from "../../../document-models/original-source-queue/compat/v1/index.js";
 import { generateId } from "document-model";
 import { useState } from "react";
 import {

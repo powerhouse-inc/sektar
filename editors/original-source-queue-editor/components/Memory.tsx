@@ -1,13 +1,4 @@
-/**
- * The scratchpad a workflow keeps between iterations.
- *
- * Read only here. These slots are written by the flow that owns the walk — a
- * page token, a running tally — and a person editing them by hand mid-run
- * would be changing the flow's own working state from underneath it. Shown
- * because seeing what the flow believes is often how a stuck backfill gets
- * diagnosed.
- */
-import type { OsqMemoryEntry } from "document-models/original-source-queue";
+import type { OsqMemoryEntry } from "../../../document-models/original-source-queue/compat/v1/schema.js";
 import { CARD, str } from "./lib.js";
 
 export function Memory({ memory }: { memory: OsqMemoryEntry[] }) {

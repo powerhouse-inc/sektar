@@ -8,7 +8,8 @@
 // mapping document is loaded only when it is opened.
 import { addDocument, addFolder, dispatchActions } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import { actions, type FolderSyncDocument, type FolderSyncState } from "document-models/folder-sync";
+import { actions, type FolderSyncDocument } from "../../../document-models/folder-sync/compat/v1/index.js";
+import { type FolderSyncState } from "../../../document-models/folder-sync/compat/v1/schema.js";
 import type { BadgeTone } from "./format.js";
 
 export const SYNC_TYPE = "sektar/folder-sync";

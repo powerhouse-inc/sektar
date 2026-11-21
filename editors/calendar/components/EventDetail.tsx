@@ -1,7 +1,5 @@
-import {
-  useCalendarEventDocumentById,
-  type CalendarEventState,
-} from "document-models/calendar-event";
+import { useCalendarEventDocumentById } from "../../../document-models/calendar-event/compat/v1/index.js";
+import { type CalendarEventState } from "../../../document-models/calendar-event/compat/v1/schema.js";
 import { Component, Suspense, type ReactNode } from "react";
 import { Icon, type IconName } from "../../sektar/kit/ui.js";
 import {

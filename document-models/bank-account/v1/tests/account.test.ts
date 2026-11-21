@@ -1,15 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  correctCurrency,
-  CorrectCurrencyInputSchema,
-  isBankAccountDocument,
-  recordBankBalance,
-  RecordBankBalanceInputSchema,
-  reducer,
-  setAccountDetails,
-  SetAccountDetailsInputSchema,
-  utils,
-} from "document-models/bank-account/v1";
+import { correctCurrency, isBankAccountDocument, recordBankBalance, reducer, setAccountDetails, utils } from "../../compat/v1/index.js";
+import { CorrectCurrencyInputSchema, RecordBankBalanceInputSchema, SetAccountDetailsInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("AccountOperations", () => {

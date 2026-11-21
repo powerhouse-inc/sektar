@@ -1,21 +1,6 @@
-/**
- * The loops, and the forms that define them.
- *
- * Editing is only offered while the queue is a draft, matching what the
- * reducers allow: the shape of the space is what every recorded position is
- * an index into, so it cannot move underneath a running walk.
- */
-import type {
-  OriginalSourceQueueAction,
-  OsqCollection,
-  OsqCursor,
-} from "document-models/original-source-queue";
-import {
-  actions,
-  cursorLabel,
-  isDateTimeCursor,
-  isNumberCursor,
-} from "document-models/original-source-queue";
+import type { OriginalSourceQueueAction } from "../../../document-models/original-source-queue/compat/v1/index.js";
+import type { OsqCollection, OsqCursor } from "../../../document-models/original-source-queue/compat/v1/schema.js";
+import { actions, cursorLabel, isDateTimeCursor, isNumberCursor } from "../../../document-models/original-source-queue/compat/v1/index.js";
 import { generateId } from "document-model";
 import { useState } from "react";
 import { BTN, BTN_PRIMARY, CARD, INPUT, instant } from "./lib.js";

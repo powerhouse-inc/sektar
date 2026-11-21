@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { InvoiceDirection } from "document-models/invoice";
+import type { InvoiceDirection } from "../../../../../document-models/invoice/compat/v2/schema.js";
 import { useState } from "react";
 import { InvoicesWorkspace } from "../../../../../editors/sektar/components/invoice/InvoicesWorkspace.js";
 import { useSektarDrive } from "../../../../../editors/sektar/kit/data.js";

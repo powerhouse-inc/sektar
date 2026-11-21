@@ -1,7 +1,7 @@
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import { useSelectedEmailDocument } from "document-models/email";
+import { useSelectedEmailDocument } from "../../document-models/email/compat/v1/index.js";
 import { useState } from "react";
-import type { EmailAttachment } from "document-models/email";
+import type { EmailAttachment } from "../../document-models/email/compat/v1/schema.js";
 import {
   AttachmentPreview,
   EmailActions,

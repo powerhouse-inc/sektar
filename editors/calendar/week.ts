@@ -1,13 +1,4 @@
-/**
- * The week view as data: which events fall in a week (a repeating series
- * expanded, its changed and cancelled occurrences applied), where each one
- * sits in the time grid or the all-day row, and how times read. Pure: the
- * view renders what this returns. Times are the browser's local time.
- */
-import type {
-  CalendarEventState,
-  CalendarEventStatus,
-} from "document-models/calendar-event";
+import type { CalendarEventState, CalendarEventStatus } from "../../document-models/calendar-event/compat/v1/schema.js";
 import type { CalendarEventListRow } from "processors/calendar-index";
 
 export type WeekStart = 0 | 1 | 6;

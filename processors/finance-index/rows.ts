@@ -4,21 +4,14 @@
 // in-process reactor) and by its tests. Rows come only off an operation's
 // resulting state: the whole document state, so the row is exact and an
 // account's transaction rows are its whole transaction list.
-import type {
-  BankAccountState,
-  Transaction,
-  TransactionCategory,
-} from "document-models/bank-account";
-import type { BooksSettingsState } from "document-models/books-settings";
-import type { CurrencyPairState } from "document-models/currency-pair";
-import {
-  computeTotals,
-  round2,
-  type InvoiceState,
-} from "document-models/invoice";
-import type { ContactState } from "document-models/contact";
-import type { ExpenseReportState } from "document-models/expense-report";
-import type { InvoiceState as InvoiceStateV1 } from "document-models/invoice/v1";
+import type { BankAccountState, Transaction, TransactionCategory } from "../../document-models/bank-account/compat/v1/schema.js";
+import type { BooksSettingsState } from "../../document-models/books-settings/compat/v1/schema.js";
+import type { CurrencyPairState } from "../../document-models/currency-pair/compat/v1/schema.js";
+import { computeTotals, round2 } from "../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceState } from "../../document-models/invoice/compat/v2/schema.js";
+import type { ContactState } from "../../document-models/contact/compat/v1/schema.js";
+import type { ExpenseReportState } from "../../document-models/expense-report/compat/v1/schema.js";
+import type { InvoiceState as InvoiceStateV1 } from "../../document-models/invoice/compat/v1/schema.js";
 import { upgradeGlobal } from "../../document-models/invoice/upgrades/v2.js";
 import type {
   AccountRow,

@@ -1,10 +1,5 @@
-/**
- * What the integration index writes for a document.
- *
- * `.spec.ts` so codegen never claims the filename.
- */
-import { utils as integrationUtils } from "document-models/integration";
-import { utils as queueUtils } from "document-models/original-source-queue";
+import { utils as integrationUtils } from "../../document-models/integration/compat/v1/index.js";
+import { utils as queueUtils } from "../../document-models/original-source-queue/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import { queueProgress, iterationOf, totalOf } from "../../editors/backfills/progress.js";
 import {

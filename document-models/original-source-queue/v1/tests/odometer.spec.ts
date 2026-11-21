@@ -19,7 +19,7 @@ import {
   valueAt,
   type CursorSpec,
   type Odometer,
-} from "../src/odometer.js";
+} from "../odometer.js";
 
 const week = 7 * 24 * 3600;
 

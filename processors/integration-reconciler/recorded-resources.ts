@@ -1,11 +1,4 @@
-/**
- * The resources this runner recorded and cannot read back yet. A dispatch
- * resolves once the write is accepted, not committed (IProcessorDispatch), so
- * the next pass may still read an integration without the connection or
- * workflow the last one made, and make a second. The overlay lays what was
- * recorded over what is read until the read state shows it.
- */
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../document-models/integration/compat/v1/schema.js";
 
 type Resources = IntegrationState["resources"];
 type Key = "connectionId" | "liveWorkflowId" | "backfillWorkflowId" | "pluggedItemId";

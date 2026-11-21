@@ -1,15 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addPerson,
-  AddPersonInputSchema,
-  isContactDocument,
-  reducer,
-  removePerson,
-  RemovePersonInputSchema,
-  updatePerson,
-  UpdatePersonInputSchema,
-  utils,
-} from "document-models/contact/v1";
+import { addPerson, isContactDocument, reducer, removePerson, updatePerson, utils } from "../../compat/v1/index.js";
+import { AddPersonInputSchema, RemovePersonInputSchema, UpdatePersonInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("PeopleOperations", () => {

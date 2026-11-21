@@ -1,15 +1,4 @@
-/**
- * One reconcile pass over an integration, with its IO injected so it runs
- * the same in tests: claim the integration for this switchboard, make sure
- * its connection exists and asks for what the user chose, and report what
- * is left for the user (the sign-in). Later pilot steps add the workflows
- * and backfills here. Design: workspace/integrations-design.md, section 3.3.
- *
- * Every write is the reconciler's own operation (RECORD_*), never intent,
- * and a check is only written when what it says changed: the processor sees
- * its own writes, and an unchanged check must not make another pass.
- */
-import type { OriginalSourceQueueAction } from "document-models/original-source-queue";
+import type { OriginalSourceQueueAction } from "../../document-models/original-source-queue/compat/v1/index.js";
 import type { QueueState } from "../../editors/backfills/progress.js";
 import {
   OSQ_TYPE,
@@ -39,12 +28,8 @@ import {
   type WorkflowAction,
   type WorkflowFacts,
 } from "./workflow-spec.js";
-import {
-  actions,
-  type IntegrationAction,
-  type IntegrationIssue,
-  type IntegrationState,
-} from "document-models/integration";
+import { actions, type IntegrationAction } from "../../document-models/integration/compat/v1/index.js";
+import { type IntegrationIssue, type IntegrationState } from "../../document-models/integration/compat/v1/schema.js";
 
 export type Host = { reactorId: string; label: string };
 

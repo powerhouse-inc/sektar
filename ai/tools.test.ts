@@ -1,10 +1,6 @@
 import { MAX_TOOL_RESULT_CHARS } from "@powerhousedao/reactor-browser/ai";
 import type { PhAiToolDescriptor } from "@powerhousedao/shared/document-model";
-import {
-  addAttachment,
-  reducer as invoiceReducer,
-  utils as invoiceUtils,
-} from "document-models/invoice";
+import { addAttachment, reducer as invoiceReducer, utils as invoiceUtils } from "../document-models/invoice/compat/v2/index.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetHandles } from "./handles.js";
 import { RESULT_BUDGET } from "./read.js";

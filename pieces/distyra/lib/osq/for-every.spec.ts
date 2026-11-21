@@ -1,25 +1,4 @@
-/**
- * For Every and Proceed, run against the real queue reducer.
- *
- * The reactor is faked only as far as get and execute; every action goes
- * through the document model, so the guard on PROCEED is the real one. What
- * matters is which tuples the flow is handed, in what order, and that none
- * is skipped when a run fails or two runs land on the same one.
- *
- * `.spec.ts` so codegen never claims the filename.
- */
-import {
-  addCollectionValue,
-  createCollection,
-  createCollectionCursor,
-  createNumberCursor,
-  proceed,
-  proceedWithError,
-  reducer,
-  start,
-  utils,
-  type OriginalSourceQueueDocument,
-} from "document-models/original-source-queue/v1";
+import { addCollectionValue, createCollection, createCollectionCursor, createNumberCursor, proceed, proceedWithError, reducer, start, utils, type OriginalSourceQueueDocument } from "../../../../document-models/original-source-queue/compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 import {
   distyraOsqProceedAction,

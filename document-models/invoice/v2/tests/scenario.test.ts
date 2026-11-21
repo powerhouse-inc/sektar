@@ -1,35 +1,4 @@
-import {
-  addAttachment,
-  addLine,
-  addPrecedingInvoice,
-  computeTotals,
-  findRate,
-  issueInvoice,
-  lineNet,
-  moveAttachment,
-  moveLine,
-  recordPayment,
-  reducer,
-  removeAttachment,
-  removeExchangeRate,
-  removeLine,
-  removePayment,
-  removePrecedingInvoice,
-  removeVatReason,
-  round2,
-  setBuyer,
-  setCurrency,
-  setExchangeRate,
-  setHeader,
-  setPaymentInstructions,
-  setSeller,
-  setVatReason,
-  updateAttachment,
-  updateLine,
-  utils,
-  voidInvoice,
-  type InvoiceDocument,
-} from "document-models/invoice/v2";
+import { addAttachment, addLine, addPrecedingInvoice, computeTotals, findRate, issueInvoice, lineNet, moveAttachment, moveLine, recordPayment, reducer, removeAttachment, removeExchangeRate, removeLine, removePayment, removePrecedingInvoice, removeVatReason, round2, setBuyer, setCurrency, setExchangeRate, setHeader, setPaymentInstructions, setSeller, setVatReason, updateAttachment, updateLine, utils, voidInvoice, type InvoiceDocument } from "../../compat/v2/index.js";
 import { describe, expect, it } from "vitest";
 
 const AT = "2026-03-31T00:00:00.000Z";

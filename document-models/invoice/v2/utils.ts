@@ -1,14 +1,5 @@
-/**
- * WARNING: DO NOT EDIT
- * This file is auto-generated and updated by codegen
- */
-import type { DocumentModelUtils } from "document-model";
-import type { InvoicePHState } from "./gen/types.js";
-import { utils as genUtils } from "./gen/utils.js";
-import * as customUtils from "./src/utils.js";
-
-/** Utils for the Invoice document model */
-export const utils: DocumentModelUtils<InvoicePHState> = {
-  ...genUtils,
-  ...customUtils,
-};
+// Helpers that read an invoice the same way everywhere: totals, rates, the
+// VAT category codes, and the line rule the reducers enforce (so an editor
+// can say what is wrong before it dispatches).
+export { lineProblem } from "./rules.js";
+export * from "./totals.js";

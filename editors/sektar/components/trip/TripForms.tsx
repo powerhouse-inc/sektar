@@ -2,19 +2,8 @@
 // leg, a stay, a meal, an extra). Each is a modal that says what it will do
 // in its button, dispatches one action and closes.
 import { generateId } from "document-model";
-import {
-  actions,
-  type TripAction,
-  type TripExtra,
-  type TripExtraKind,
-  type TripMeal,
-  type TripMealKind,
-  type TripPurposeKind,
-  type TripState,
-  type TripStay,
-  type TripTransport,
-  type TripTransportMode,
-} from "document-models/trip";
+import { actions, type TripAction } from "../../../../document-models/trip/compat/v1/index.js";
+import { type TripExtra, type TripExtraKind, type TripMeal, type TripMealKind, type TripPurposeKind, type TripState, type TripStay, type TripTransport, type TripTransportMode } from "../../../../document-models/trip/compat/v1/schema.js";
 import { useState, type ReactNode } from "react";
 import {
   dateValue,

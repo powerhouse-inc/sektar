@@ -1,21 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addTag,
-  AddTagInputSchema,
-  isContactDocument,
-  reducer,
-  removeTag,
-  RemoveTagInputSchema,
-  setAddress,
-  SetAddressInputSchema,
-  setBankDetails,
-  SetBankDetailsInputSchema,
-  setPaymentTerms,
-  SetPaymentTermsInputSchema,
-  setProfile,
-  SetProfileInputSchema,
-  utils,
-} from "document-models/contact/v1";
+import { addTag, isContactDocument, reducer, removeTag, setAddress, setBankDetails, setPaymentTerms, setProfile, utils } from "../../compat/v1/index.js";
+import { AddTagInputSchema, RemoveTagInputSchema, SetAddressInputSchema, SetBankDetailsInputSchema, SetPaymentTermsInputSchema, SetProfileInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("ProfileOperations", () => {

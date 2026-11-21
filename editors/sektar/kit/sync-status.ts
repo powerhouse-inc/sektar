@@ -1,10 +1,4 @@
-/**
- * Sync status (design system: Patterns · Integrations · Sync status): every
- * integration in one line for the top bar, and one row each for the panel
- * behind it, worst first. Kept free of React so it can be tested alone; the
- * chip, the panel and pull to refresh read it.
- */
-import type { IntegrationState } from "document-models/integration";
+import type { IntegrationState } from "../../../document-models/integration/compat/v1/schema.js";
 import { cardView, intervalLabel } from "./integrations.js";
 import type { TriggerState } from "./workflow-runtime.js";
 

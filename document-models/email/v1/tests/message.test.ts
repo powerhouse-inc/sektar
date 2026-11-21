@@ -1,15 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  captureMessage,
-  CaptureMessageInputSchema,
-  isEmailDocument,
-  reducer,
-  setAccount,
-  SetAccountInputSchema,
-  setNotes,
-  SetNotesInputSchema,
-  utils,
-} from "document-models/email/v1";
+import { captureMessage, isEmailDocument, reducer, setAccount, setNotes, utils } from "../../compat/v1/index.js";
+import { CaptureMessageInputSchema, SetAccountInputSchema, SetNotesInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("MessageOperations", () => {

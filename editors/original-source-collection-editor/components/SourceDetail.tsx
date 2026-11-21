@@ -1,17 +1,6 @@
-/**
- * One source, at full width.
- *
- * The list is dense on purpose, so this is the opposite: room to read the
- * thing. The payload especially — it is the reason the collection exists,
- * and squinting at it in a 0.7rem box would make the whole model pointless.
- */
-import type {
-  OriginalSource,
-  OriginalSourceCollectionAction,
-  OscAttachment,
-  ProcessingTask,
-} from "document-models/original-source-collection";
-import { actions } from "document-models/original-source-collection";
+import type { OriginalSource, OscAttachment, ProcessingTask } from "../../../document-models/original-source-collection/compat/v1/schema.js";
+import type { OriginalSourceCollectionAction } from "../../../document-models/original-source-collection/compat/v1/index.js";
+import { actions } from "../../../document-models/original-source-collection/compat/v1/index.js";
 import { generateId } from "document-model";
 import { useState } from "react";
 import {

@@ -1,6 +1,6 @@
 import { dispatchActions, openTarget } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import { actions } from "document-models/integration";
+import { actions } from "../../../document-models/integration/compat/v1/index.js";
 import { useCallback, useState, type ReactNode } from "react";
 import type { QueueProgress } from "../../backfills/progress.js";
 import type {

@@ -1,20 +1,5 @@
-/**
- * Where the queue has got to.
- *
- * The one question a person has of a running backfill, so it is the one thing
- * at the top of the screen. The cursors sit side by side in nesting order —
- * outermost first — because that is how they actually turn: the rightmost
- * moves every iteration, the leftmost once per full sweep of everything to
- * its right.
- */
-import type {
-  OsqCollection,
-  OsqCursor,
-} from "document-models/original-source-queue";
-import {
-  cursorLabel,
-  isDateTimeCursor,
-} from "document-models/original-source-queue";
+import type { OsqCollection, OsqCursor } from "../../../document-models/original-source-queue/compat/v1/schema.js";
+import { cursorLabel, isDateTimeCursor } from "../../../document-models/original-source-queue/compat/v1/index.js";
 import { CARD, readingOf } from "./lib.js";
 
 export function Odometer({

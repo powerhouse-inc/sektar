@@ -1,13 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addCollectionValue,
-  AddCollectionValueInputSchema,
-  clearCollection,
-  ClearCollectionInputSchema,
-  isOriginalSourceQueueDocument,
-  reducer,
-  utils,
-} from "document-models/original-source-queue/v1";
+import { addCollectionValue, clearCollection, isOriginalSourceQueueDocument, reducer, utils } from "../../compat/v1/index.js";
+import { AddCollectionValueInputSchema, ClearCollectionInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("CollectionsOperations", () => {

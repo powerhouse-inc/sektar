@@ -1,15 +1,5 @@
-/**
- * What went wrong, and exactly where.
- *
- * The coordinates are the point. A list of messages is a log; a list of
- * messages each naming the tuple that produced it is a worklist — it says
- * precisely which slices to go back for once the cause is fixed.
- */
-import type {
-  OsqCursor,
-  OsqError,
-} from "document-models/original-source-queue";
-import { cursorLabel } from "document-models/original-source-queue";
+import type { OsqCursor, OsqError } from "../../../document-models/original-source-queue/compat/v1/schema.js";
+import { cursorLabel } from "../../../document-models/original-source-queue/compat/v1/index.js";
 import { CARD, str } from "./lib.js";
 
 export function Failures({

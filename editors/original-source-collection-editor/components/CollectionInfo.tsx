@@ -16,10 +16,7 @@
  */
 import { Icon } from "@powerhousedao/design-system";
 import { ToolbarButton } from "@powerhousedao/design-system/connect";
-import {
-  actions,
-  useSelectedOriginalSourceCollectionDocument,
-} from "document-models/original-source-collection";
+import { actions, useSelectedOriginalSourceCollectionDocument } from "../../../document-models/original-source-collection/compat/v1/index.js";
 import { useEffect, useState } from "react";
 import { BTN, INPUT, PILL, STATUS_PILL } from "./lib.js";
 

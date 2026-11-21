@@ -21,7 +21,7 @@ import {
   pickWinner,
   union,
   type Identified,
-} from "../src/identity.js";
+} from "../identity.js";
 
 function src(over: Partial<Identified> & { id: string }): Identified {
   return {

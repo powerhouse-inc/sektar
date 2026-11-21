@@ -9,15 +9,10 @@
  * why). v1's free reference becomes the buyer reference.
  */
 import type { Action, PHDocument, UpgradeTransition } from "document-model";
-import type {
-  InvoicePHState as StateV1,
-  InvoiceState as GlobalV1,
-} from "document-models/invoice/v1";
-import type {
-  InvoiceParty,
-  InvoicePHState as StateV2,
-  InvoiceState as GlobalV2,
-} from "document-models/invoice/v2";
+import type { InvoicePHState as StateV1 } from "../compat/v1/index.js";
+import type { InvoiceState as GlobalV1 } from "../compat/v1/schema.js";
+import type { InvoiceParty, InvoiceState as GlobalV2 } from "../compat/v2/schema.js";
+import type { InvoicePHState as StateV2 } from "../compat/v2/index.js";
 
 function emptyParty(): InvoiceParty {
   return {

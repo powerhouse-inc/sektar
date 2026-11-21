@@ -11,7 +11,7 @@ import {
   parsePkhDid,
   verifyDelegation,
 } from "@renown/sdk/node";
-import type { IntegrationGrant } from "document-models/integration";
+import type { IntegrationGrant } from "../../document-models/integration/compat/v1/schema.js";
 
 /** What a delegate may sign, and all it signs. */
 export const PUBLISH_WORKFLOW = "PUBLISH_WORKFLOW";

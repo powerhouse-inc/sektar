@@ -8,10 +8,7 @@
  * and a draft is the one state where nothing has got anywhere yet.
  */
 import { DocumentToolbar } from "@powerhousedao/design-system/connect";
-import {
-  actions,
-  useSelectedOriginalSourceQueueDocument,
-} from "document-models/original-source-queue";
+import { actions, useSelectedOriginalSourceQueueDocument } from "../../document-models/original-source-queue/compat/v1/index.js";
 import { Cursors } from "./components/Cursors.js";
 import { Failures } from "./components/Failures.js";
 import { Memory } from "./components/Memory.js";

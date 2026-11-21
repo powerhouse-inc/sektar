@@ -24,7 +24,7 @@ import {
   useSelectedDrive,
   useSelectedFolder,
 } from "@powerhousedao/reactor-browser";
-import { isFileDocument, type FileDocument } from "document-models/file";
+import { isFileDocument, type FileDocument } from "../../../document-models/file/compat/v1/index.js";
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useFillHeight, useNarrow } from "../../backfills/components/measure.js";
 import { rememberTags, TagBadges } from "../../sektar/components/FileDetail.js";

@@ -1,7 +1,7 @@
 // What sending an invoice takes: the invoice printed (or saved as PDF), and
 // the receipts behind its forward-billed lines bundled in one zip.
 import { useAttachments } from "@powerhousedao/reactor-browser";
-import type { InvoiceDocument } from "document-models/invoice";
+import type { InvoiceDocument } from "../../../../document-models/invoice/compat/v2/index.js";
 import { useState } from "react";
 import { downloadInvoiceBundle, printInvoice } from "../../kit/invoice-print.js";
 import { Button } from "../../kit/ui.js";

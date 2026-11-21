@@ -13,7 +13,8 @@ import {
   useDrives,
   useReactorClient,
 } from "@powerhousedao/reactor-browser";
-import type { FileDocument, FileRendition } from "document-models/file";
+import type { FileDocument } from "../../../document-models/file/compat/v1/index.js";
+import type { FileRendition } from "../../../document-models/file/compat/v1/schema.js";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   bytes,

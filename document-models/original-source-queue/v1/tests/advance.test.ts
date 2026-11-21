@@ -1,13 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isOriginalSourceQueueDocument,
-  proceed,
-  ProceedInputSchema,
-  proceedWithError,
-  ProceedWithErrorInputSchema,
-  reducer,
-  utils,
-} from "document-models/original-source-queue/v1";
+import { isOriginalSourceQueueDocument, proceed, proceedWithError, reducer, utils } from "../../compat/v1/index.js";
+import { ProceedInputSchema, ProceedWithErrorInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("AdvanceOperations", () => {

@@ -1,18 +1,4 @@
-import {
-  addPerson,
-  addTag,
-  archiveContact,
-  reducer,
-  removePerson,
-  removeTag,
-  setAddress,
-  setBankDetails,
-  setPaymentTerms,
-  setProfile,
-  updatePerson,
-  utils,
-  type ContactDocument,
-} from "document-models/contact/v1";
+import { addPerson, addTag, archiveContact, reducer, removePerson, removeTag, setAddress, setBankDetails, setPaymentTerms, setProfile, updatePerson, utils, type ContactDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const lastError = (doc: ContactDocument) => doc.operations.global.at(-1)?.error;

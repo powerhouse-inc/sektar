@@ -1,24 +1,6 @@
-/**
- * The left column: what arrived, and what a person still owes it.
- *
- * Two sections, each collapsible, sharing the column's height. One is always
- * open — collapsing the last open section opens the other instead, because a
- * column with nothing in it is not a state anyone wants to land in.
- *
- * Folded sources are shown as children of whatever absorbed them, not as
- * rows of their own. They carry status DISCARDED, but so does something a
- * person deliberately threw away — listing them together would conflate "I
- * decided to ignore this" with "this turned out to be the same object", and
- * only one of those is a judgement anyone made.
- *
- * Rows are deliberately dense. Triage is reading forty of these, not one.
- */
-import type {
-  OriginalSource,
-  OriginalSourceCollectionAction,
-  ProcessingTask,
-} from "document-models/original-source-collection";
-import { actions } from "document-models/original-source-collection";
+import type { OriginalSource, ProcessingTask } from "../../../document-models/original-source-collection/compat/v1/schema.js";
+import type { OriginalSourceCollectionAction } from "../../../document-models/original-source-collection/compat/v1/index.js";
+import { actions } from "../../../document-models/original-source-collection/compat/v1/index.js";
 import { generateId } from "document-model";
 import { useRef, useState } from "react";
 import {

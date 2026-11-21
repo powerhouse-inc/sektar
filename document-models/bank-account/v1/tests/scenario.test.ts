@@ -1,17 +1,4 @@
-import {
-  categorizeTransaction,
-  correctCurrency,
-  excludeTransaction,
-  importTransactions,
-  matchTransaction,
-  recordBankBalance,
-  reducer,
-  removePendingTransactions,
-  setAccountDetails,
-  unmatchTransaction,
-  utils,
-  type BankAccountDocument,
-} from "document-models/bank-account/v1";
+import { categorizeTransaction, correctCurrency, excludeTransaction, importTransactions, matchTransaction, recordBankBalance, reducer, removePendingTransactions, setAccountDetails, unmatchTransaction, utils, type BankAccountDocument } from "../../compat/v1/index.js";
 import { describe, expect, it } from "vitest";
 
 const T = "2026-10-01T09:00:00.000Z";

@@ -1,17 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addSourceReference,
-  AddSourceReferenceInputSchema,
-  attachToSource,
-  AttachToSourceInputSchema,
-  captureSource,
-  CaptureSourceInputSchema,
-  detachFromSource,
-  DetachFromSourceInputSchema,
-  isOriginalSourceCollectionDocument,
-  reducer,
-  utils,
-} from "document-models/original-source-collection/v1";
+import { addSourceReference, attachToSource, captureSource, detachFromSource, isOriginalSourceCollectionDocument, reducer, utils } from "../../compat/v1/index.js";
+import { AddSourceReferenceInputSchema, AttachToSourceInputSchema, CaptureSourceInputSchema, DetachFromSourceInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("CaptureOperations", () => {

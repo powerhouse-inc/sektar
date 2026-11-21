@@ -1,11 +1,5 @@
-/**
- * Small helpers shared by the queue's panels.
- */
-import type { OsqCursor } from "document-models/original-source-queue";
-import {
-  isCollectionCursor,
-  isDateTimeCursor,
-} from "document-models/original-source-queue";
+import type { OsqCursor } from "../../../document-models/original-source-queue/compat/v1/schema.js";
+import { isCollectionCursor, isDateTimeCursor } from "../../../document-models/original-source-queue/compat/v1/index.js";
 
 /**
  * Render an `unknown` for display.

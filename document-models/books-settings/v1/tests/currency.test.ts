@@ -1,11 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isBooksSettingsDocument,
-  reducer,
-  setBaseCurrency,
-  SetBaseCurrencyInputSchema,
-  utils,
-} from "document-models/books-settings/v1";
+import { isBooksSettingsDocument, reducer, setBaseCurrency, utils } from "../../compat/v1/index.js";
+import { SetBaseCurrencyInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("CurrencyOperations", () => {

@@ -2,7 +2,8 @@
 // boards: who, how much, where it stands, and the invoice as the customer
 // reads it. Editing happens in the invoice editor, one click away.
 import { makeNodeSlug, openTarget } from "@powerhousedao/reactor-browser";
-import { computeTotals, type InvoiceDocument, type InvoiceState } from "document-models/invoice";
+import { computeTotals, type InvoiceDocument } from "../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceState } from "../../../document-models/invoice/compat/v2/schema.js";
 import { SEKTAR_DRIVE_SLUG } from "../kit/data.js";
 import type { InvoiceRow } from "../kit/finance-index.js";
 import { counterparty, fmtDate, INVOICE_STATUS, isOverdue, money, relativeDays } from "../kit/format.js";

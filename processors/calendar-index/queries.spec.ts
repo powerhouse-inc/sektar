@@ -6,7 +6,8 @@
  * `.spec.ts` so codegen never claims the filename.
  */
 import { PGlite } from "@electric-sql/pglite";
-import { utils, type CalendarEventState } from "document-models/calendar-event";
+import { utils } from "../../document-models/calendar-event/compat/v1/index.js";
+import { type CalendarEventState } from "../../document-models/calendar-event/compat/v1/schema.js";
 import {
   type DatabaseConnection,
   type Driver,

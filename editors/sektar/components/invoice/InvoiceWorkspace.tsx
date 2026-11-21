@@ -6,14 +6,8 @@
 // fixed, while payments and documents stay open.
 import { makeNodeSlug, openTarget, upgradeDocument } from "@powerhousedao/reactor-browser";
 import { generateId } from "document-model";
-import {
-  actions,
-  computeTotals,
-  type InvoiceAction,
-  type InvoiceDocument,
-  type InvoiceState,
-  type PaymentMethod,
-} from "document-models/invoice";
+import { actions, computeTotals, type InvoiceAction, type InvoiceDocument } from "../../../../document-models/invoice/compat/v2/index.js";
+import { type InvoiceState, type PaymentMethod } from "../../../../document-models/invoice/compat/v2/schema.js";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useFillHeight, useNarrow } from "../../../backfills/components/measure.js";
 import { duplicateInvoice, SEKTAR_DRIVE_SLUG } from "../../kit/data.js";

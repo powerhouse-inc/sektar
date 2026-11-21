@@ -1,19 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  isOriginalSourceQueueDocument,
-  pause,
-  PauseInputSchema,
-  reducer,
-  reset,
-  ResetInputSchema,
-  start,
-  StartInputSchema,
-  terminate,
-  TerminateInputSchema,
-  unpause,
-  UnpauseInputSchema,
-  utils,
-} from "document-models/original-source-queue/v1";
+import { isOriginalSourceQueueDocument, pause, reducer, reset, start, terminate, unpause, utils } from "../../compat/v1/index.js";
+import { PauseInputSchema, ResetInputSchema, StartInputSchema, TerminateInputSchema, UnpauseInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("LifecycleOperations", () => {

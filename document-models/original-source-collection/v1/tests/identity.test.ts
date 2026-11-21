@@ -1,17 +1,6 @@
 import { generateMock } from "document-model/mock";
-import {
-  addAlias,
-  AddAliasInputSchema,
-  isOriginalSourceCollectionDocument,
-  mergeSources,
-  MergeSourcesInputSchema,
-  reducer,
-  removeAlias,
-  RemoveAliasInputSchema,
-  splitSource,
-  SplitSourceInputSchema,
-  utils,
-} from "document-models/original-source-collection/v1";
+import { addAlias, isOriginalSourceCollectionDocument, mergeSources, reducer, removeAlias, splitSource, utils } from "../../compat/v1/index.js";
+import { AddAliasInputSchema, MergeSourcesInputSchema, RemoveAliasInputSchema, SplitSourceInputSchema } from "../../compat/v1/schema.js";
 import { describe, expect, it } from "vitest";
 
 describe("IdentityOperations", () => {
