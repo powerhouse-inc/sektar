@@ -36,7 +36,7 @@ function VatSettings() {
 
   if (!drive || loading)
     return <p className="sk-small sk-text-muted">Loading the books…</p>;
-  const country = profile.vatCountry ?? "BE";
+  const country = profile.vatCountry ?? profile.country;
 
   const save = (nextCountry: string, rates: number[] | null) => {
     setBusy(true);

@@ -27,7 +27,7 @@ import {
   type MatchKind,
   type TransactionCategory,
 } from "document-models/bank-account";
-import { actions as booksSettingsActions, type EInvoiceMode } from "document-models/books-settings";
+import { actions as booksSettingsActions, type EInvoiceMode, type SetBusinessInput } from "document-models/books-settings";
 import { actions as currencyPairActions } from "document-models/currency-pair";
 import {
   actions as contactActions,
@@ -46,6 +46,7 @@ import {
   type InvoiceState,
   type PaymentMethod,
   type SetBuyerInput,
+  type SetPaymentInstructionsInput,
   type SetSellerInput,
   type VatCategory,
 } from "document-models/invoice";
@@ -362,8 +363,10 @@ export type NewInvoice = {
   direction: InvoiceDirection;
   /** The other party: the buyer of a sales invoice, the seller of a bill. */
   party: SetBuyerInput;
-  /** Our own details; defaults to the ones on the latest invoice in the same direction. */
+  /** Our own details; callers default to the business details, else the latest invoice's in the same direction. */
   us?: SetSellerInput;
+  /** Our bank details (the business settings'): the payment instructions of a new sales invoice. */
+  payment?: SetPaymentInstructionsInput | null;
   currency?: string;
   subject?: string | null;
   reference?: string | null;
@@ -400,8 +403,8 @@ export function ourParty(state: InvoiceState): InvoiceParty {
   return state.direction === "OUTGOING" ? state.seller : state.buyer;
 }
 
-// Our details for a new invoice (the latest invoice's, there being no
-// company profile yet) come from the finance index: `useLatestOurParty`.
+// Our details for a new invoice come from the business details (Settings →
+// Business), else the latest invoice's, from the finance index: `useLatestOurParty`.
 
 export function newLineAction(line: NewInvoiceLine) {
   return invoiceActions.addLine({
@@ -440,6 +443,9 @@ export async function createInvoice(
         : invoiceActions.setSeller(input.party),
       ...(input.us
         ? [outgoing ? invoiceActions.setSeller(input.us) : invoiceActions.setBuyer(input.us)]
+        : []),
+      ...(outgoing && input.payment
+        ? [invoiceActions.setPaymentInstructions(input.payment)]
         : []),
       ...input.lines.map(newLineAction),
     ],
@@ -925,6 +931,25 @@ export async function setVat(
 ): Promise<string> {
   const id = await booksSettingsId(drive, settingsId);
   await dispatchActions(booksSettingsActions.setVat({ country, rates }), id);
+  return id;
+}
+
+/**
+ * Sets your business details on the books' settings document, creating it on
+ * the first call. Only the fields in `patch` change; null or blank clears one.
+ */
+export async function setBusiness(
+  drive: DocumentDriveDocument,
+  settingsId: string | null,
+  patch: SetBusinessInput,
+): Promise<string> {
+  const id = await booksSettingsId(drive, settingsId);
+  // A rejected action only shows in `onErrors`; without it the call resolves.
+  let rejected: Error | undefined;
+  await dispatchActions(booksSettingsActions.setBusiness(patch), id, (errors) => {
+    rejected = errors[0];
+  });
+  if (rejected) throw rejected;
   return id;
 }
 

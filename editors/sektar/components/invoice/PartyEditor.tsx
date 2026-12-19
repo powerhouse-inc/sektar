@@ -14,6 +14,7 @@ import {
   useContactOptions,
   useLatestOurParty,
 } from "../../kit/finance-index.js";
+import { ourDetails, useBusiness } from "../../kit/business.js";
 import { SCHEMES } from "../../kit/invoice.js";
 import { Button, cx, Field, Icon, Input, Modal, Select } from "../../kit/ui.js";
 
@@ -200,9 +201,11 @@ function PartyModal({
   const current = state[which];
   const ours = (which === "seller") === (state.direction === "OUTGOING");
   const [draft, setDraft] = useState<Record<PartyKey, string>>(() => toDraft(current));
-  // The active contacts and our details on the latest invoice, from the finance index.
+  // The active contacts, and the latest invoice's details as the fallback for ours, from the finance index.
   const pool = useContactOptions();
-  const last = useLatestOurParty(state.direction);
+  const { business } = useBusiness();
+  const lastInvoice = useLatestOurParty(state.direction);
+  const last = ourDetails(business, lastInvoice);
   const set = (key: PartyKey) => (e: { target: { value: string } }) =>
     setDraft((d) => ({ ...d, [key]: e.target.value }));
   // Copies what the source has; fields it leaves out keep what was typed.
@@ -259,7 +262,7 @@ function PartyModal({
         )}
         {ours && last && (
           <div className="sk-inv-form__wide sk-inv-hintbar">
-            <span className="sk-small">Your details as on your last invoice: {last.name}</span>
+            <span className="sk-small">{business?.name ? "Your business details" : "Your details as on your last invoice"}: {last.name}</span>
             <Button size="sm" variant="soft" onClick={() => fill(last)}>
               Use them
             </Button>
